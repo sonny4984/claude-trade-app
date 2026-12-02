@@ -59,3 +59,11 @@
 | Föll (Kiel) Defects / Electronic Materials | tf.uni-kiel.de/matwis/amat/def_en, elmat_en | 심화: 결함 B9, 반도체 B17 |
 | HyperPhysics | hyperphysics.phy-astr.gsu.edu | 개념 지도식 빠른 확인 |
 - 한국어 무료: KOCW 강의 자료(차시별 PDF 있는 경우), EBS 교재. Callister 등 상업 교재는 불법 PDF 대신 도서관.
+
+## v6 (12/2 동하: "공부를 해도 머리에 남는 게 없어")
+- 진단: 하루에 입력만 많음(유튜브+PDF+페이지+KOCW+책), 1강 퀴즈 안 끝났는데 7강 필기로 점프, 꺼내기 연습 없음.
+- 처방 = 토익에서 효과 본 방식 그대로(백지 재풀이, To/From 규칙 → 13/14):
+  1. 하루 질문 카드 3장만. 새 내용은 그것뿐.
+  2. 시작할 때 어제 카드부터 안 보고 말하기 (당일→1일→3일→7일).
+  3. 입력은 유튜브 8분 + 강의 페이지 1개까지. KOCW·원서는 막힐 때만.
+  4. 정답보다 '꺼내보기'가 먼저. 틀려도 됨.
