@@ -28,3 +28,4 @@
 - 매핑: 1차시(원자구조와 결합)→B1·2·3 / 2~3차시(결정구조·방향과 면)→B7·8 / 4(결함)→B9 / 5(확산) / 6(응력-변형)→B12 / 7~8(전위·강화기구)→B10·11 / 9~10(상태도·상변태)→B15 / 11(파괴·피로·크립) / 12(부식)
 - 예비: 한양대 최덕균 재료과학1 (KOCW), 확산및상변태 kemId=1531480
 - 1강 PDF 배포 12/2 (Lecture01_atom.pdf, scratchpad lec/) — 퀴즈 채점 대기
+- 12/2 1강 '넘기는 페이지' 버전: https://claude.ai/artifact/Y7M2ZR25auwmZgo1rhsF6T (원본 data/lectures/lecture01.html). 동하가 PDF vs 페이지 중 고르면 이후 형식 확정.
