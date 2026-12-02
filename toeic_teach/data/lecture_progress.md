@@ -29,3 +29,9 @@
 - 예비: 한양대 최덕균 재료과학1 (KOCW), 확산및상변태 kemId=1531480
 - 1강 PDF 배포 12/2 (Lecture01_atom.pdf, scratchpad lec/) — 퀴즈 채점 대기
 - 12/2 1강 '넘기는 페이지' 버전: https://claude.ai/artifact/Y7M2ZR25auwmZgo1rhsF6T (원본 data/lectures/lecture01.html). 동하가 PDF vs 페이지 중 고르면 이후 형식 확정.
+
+## 예습용 유튜브 (12/2 동하 제안, 확인함)
+- Gwajang Kim 「[비전공자를 위한 재료과학]」 21개, 각 6~9분 (총 약 2.7시간). Callister 장 번호 그대로.
+  https://youtube.com/playlist?list=PLTieiplvVjKez8kGf4UgU_GKSOC6yqMcm
+- 용도: 훑기(예습). 깊이는 KOCW + B강의. 하루 루틴 = 유튜브 1장(8분) → B 페이지 → KOCW 차시 → 퀴즈 말로.
+- 매핑: 2장→B1~3 / 3장→B7·8 / 4장→B9 / 6장→B12 / 7장→B10·11 / 8장 파손 / 9장→B15 / 10장 상변태 / 12·14장→B4(세라믹·고분자) / 18장→B16·17 / 5·11·13·15~17·19~21은 후순위
