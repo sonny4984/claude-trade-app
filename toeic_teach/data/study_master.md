@@ -45,3 +45,17 @@
 - 추가(인천대 공대 실제 질문 반영): 물리 기초 강 — 스칼라·벡터/속력·속도, 힘·부력, 원운동(접선 방향), 에너지 보존. stress-strain은 우선순위 상향.
 - 공통 질문 추가: "왜 우리 학교(인천대)?", "학교생활 어려움 해결법".
 - 진도표: data/lecture_progress.md
+
+## 무료·합법 PDF/온라인 교재 (12/2 확인, 전부 접속 OK)
+| 자료 | 링크 | 쓸 부분 → B강 |
+|---|---|---|
+| OpenStax Chemistry 2e (PDF 무료) | openstax.org/details/books/chemistry-2e | Ch6 전자구조·주기성, Ch7 결합 → B1~3 / 10.6 결정격자 → B7 |
+| OpenStax University Physics Vol.1 | openstax.org/details/books/university-physics-volume-1 | Ch2 벡터, Ch4 원운동, Ch8 에너지보존, Ch14 부력 → B5·6 / Ch12 탄성·응력 → B12 |
+| OpenStax University Physics Vol.2 | openstax.org/details/books/university-physics-volume-2 | Ch3 열역학1법칙, Ch4 2법칙·카르노 → B13·14 |
+| OpenStax University Physics Vol.3 | openstax.org/details/books/university-physics-volume-3 | Ch9 응집물질(에너지띠·반도체·도핑) → B16·17 |
+| OpenStax Calculus Vol.1 | openstax.org/details/books/calculus-volume-1 | Ch3 미분 → B19 |
+| DoITPoMS (Cambridge) TLP | doitpoms.ac.uk/tlplib/index.php (LibreTexts에 PDF판) | 결정구조·밀러지수·전위·상태도·반도체 애니메이션 → B7~17 |
+| MIT OCW 3.091 고체화학 | ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/ | 강의노트·문제 (결합·결정·결함·반도체) |
+| Föll (Kiel) Defects / Electronic Materials | tf.uni-kiel.de/matwis/amat/def_en, elmat_en | 심화: 결함 B9, 반도체 B17 |
+| HyperPhysics | hyperphysics.phy-astr.gsu.edu | 개념 지도식 빠른 확인 |
+- 한국어 무료: KOCW 강의 자료(차시별 PDF 있는 경우), EBS 교재. Callister 등 상업 교재는 불법 PDF 대신 도서관.
