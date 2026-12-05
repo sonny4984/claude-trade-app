@@ -1,0 +1,109 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>기호 사전</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+</head><body>
+<div class="page">
+<h1>기호 사전 · 책상 옆에 두고 보기</h1>
+<div class="sub">모르는 기호가 나오면 여기서 찾기 · 소문자 = 양(무엇) / 대문자 = 단위(크기 재는 자)</div>
+
+<h2>① 글자 기호 — "이 글자는 무엇의 줄임말?"</h2>
+<table>
+<tr><th>기호</th><th>읽기</th><th>뜻 (영어)</th><th>단위</th><th>단위 읽기</th><th>"~당" 정의</th></tr>
+<tr><td><b>q</b>, Q</td><td>큐</td><td>전하 (quantity)</td><td>C</td><td>쿨롬</td><td>전기의 양 그 자체</td></tr>
+<tr><td><b>i</b>, I</td><td>아이</td><td>전류 (intensité)</td><td>A</td><td>암페어</td><td><b>1초당</b> 지나간 전하</td></tr>
+<tr><td><b>v</b>, V</td><td>브이</td><td>전압 (voltage)</td><td>V</td><td>볼트</td><td><b>1 C당</b> 에너지 차</td></tr>
+<tr><td><b>w</b>, W</td><td>더블유</td><td>에너지 (work)</td><td>J</td><td>줄</td><td>일을 할 수 있는 양</td></tr>
+<tr><td><b>p</b>, P</td><td>피</td><td>전력 (power)</td><td>W</td><td>와트</td><td><b>1초당</b> 에너지</td></tr>
+<tr><td><b>t</b></td><td>티</td><td>시간 (time)</td><td>s</td><td>초</td><td></td></tr>
+<tr><td><b>R</b></td><td>알</td><td>저항 (resistance)</td><td>Ω</td><td>옴</td><td><b>1 A당</b> 걸리는 전압 (V/A)</td></tr>
+<tr><td><b>e</b></td><td>이</td><td>전자 1개의 전하</td><td>C</td><td></td><td>−1.6×10⁻¹⁹ C</td></tr>
+</table>
+<div class="warn">⚠ <b>W 두 개 주의</b>: 기울임 <i>W</i>(에너지, 양) vs 똑바른 W(와트, 단위). "W = 5 J"은 에너지가 5줄, "P = 5 W"는 전력이 5와트.<br>
+⚠ <b>V 두 개 주의</b>: V(전압, 양) = 5 V(볼트, 단위). "전압이 5볼트"라고 읽기.</div>
+
+<h2>② 모양 기호 — "이 표시는 어떻게 읽어?"</h2>
+<table>
+<tr><th>표시</th><th>읽는 법</th><th>뜻</th><th>예</th></tr>
+<tr><td>q(t)</td><td>큐 오브 티</td><td>시간에 따라 바뀌는 q</td><td>q(3) = 3초일 때 전하</td></tr>
+<tr><td>V<sub>AB</sub></td><td>브이 에이비</td><td>B를 기준으로 본 A의 전압 (뒤 글자 = 기준)</td><td>V<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub></td></tr>
+<tr><td>dq/dt</td><td>디큐 디티</td><td>q를 t로 미분 = <b>순간</b> 변화 속도 = 기울기</td><td>i = dq/dt</td></tr>
+<tr><td>∫ p dt</td><td>인테그랄 피 디티</td><td>p를 시간으로 적분 = 그래프 아래 <b>넓이</b></td><td>w = ∫ p dt</td></tr>
+<tr><td>×10⁻¹⁹</td><td>곱하기 10의 마이너스 19승</td><td>소수점을 왼쪽으로 19칸 = 0.000…(18개)1</td><td>1.6×10⁻¹⁹</td></tr>
+<tr><td>[ ]</td><td>단위</td><td>괄호 안은 단위라는 표시</td><td>[J] = [V]·[C]</td></tr>
+<tr><td>· 또는 ×</td><td>곱하기</td><td></td><td>V·Q</td></tr>
+<tr><td>≈</td><td>약</td><td>거의 같음</td><td>1 C ≈ 6.24×10¹⁸개</td></tr>
+</table>
+
+<h2>③ 공식 "소리 내서 읽기" (이게 이해의 시작)</h2>
+<table>
+<tr><th>공식</th><th>한국어 문장으로</th></tr>
+<tr><td>i = dq/dt</td><td>전류는 전하가 시간에 따라 변하는 속도다</td></tr>
+<tr><td>v = dw/dq</td><td>전압은 전하 1 C당 에너지다</td></tr>
+<tr><td>W = V·Q</td><td>에너지 = 전압 × 전하 (1 V에서 1 C 옮기면 1 J)</td></tr>
+<tr><td>p = v·i</td><td>전력 = 전압 × 전류</td></tr>
+<tr><td>w = p·t</td><td>에너지 = 전력 × 시간 (전력이 일정할 때)</td></tr>
+<tr><td>V = R·I</td><td>전압 = 저항 × 전류 (옴의 법칙)</td></tr>
+</table>
+<div class="foot">기호 사전 · 1/2</div>
+</div>
+
+<div class="page">
+<h1>④ 회로 그림 기호</h1>
+<svg width="100%" height="560" viewBox="0 0 700 560">
+ <g font-size="15">
+  <!-- wire -->
+  <line x1="40" y1="40" x2="160" y2="40" stroke="#1b2430" stroke-width="3"/><text x="200" y="46">도선 — 전기가 지나가는 길 (저항 0으로 봄)</text>
+  <!-- resistor -->
+  <polyline points="40,110 70,110 78,95 94,125 110,95 126,125 134,110 160,110" fill="none" stroke="#1b2430" stroke-width="3"/><text x="200" y="116">저항 R — 에너지를 열로 소모 (네모 □로도 그림)</text>
+  <!-- battery -->
+  <line x1="40" y1="180" x2="88" y2="180" stroke="#1b2430" stroke-width="3"/><line x1="88" y1="160" x2="88" y2="200" stroke="#1b2430" stroke-width="4"/><line x1="100" y1="168" x2="100" y2="192" stroke="#1b2430" stroke-width="6"/><line x1="100" y1="180" x2="160" y2="180" stroke="#1b2430" stroke-width="3"/>
+  <text x="80" y="155" fill="#d33">+</text><text x="102" y="158" fill="#2f6fe0">−</text>
+  <text x="200" y="186">전지 — 긴 선 = +극, 짧고 굵은 선 = −극</text>
+  <!-- voltage source -->
+  <line x1="40" y1="260" x2="72" y2="260" stroke="#1b2430" stroke-width="3"/><circle cx="100" cy="260" r="28" fill="#fff" stroke="#1b2430" stroke-width="3"/><line x1="128" y1="260" x2="160" y2="260" stroke="#1b2430" stroke-width="3"/>
+  <text x="82" y="266" fill="#d33">+</text><text x="106" y="266" fill="#2f6fe0">−</text>
+  <text x="200" y="266">독립 전압원 (원 안에 + −) — 전압을 일정하게 유지</text>
+  <!-- current source -->
+  <line x1="40" y1="340" x2="72" y2="340" stroke="#1b2430" stroke-width="3"/><circle cx="100" cy="340" r="28" fill="#fff" stroke="#1b2430" stroke-width="3"/><line x1="128" y1="340" x2="160" y2="340" stroke="#1b2430" stroke-width="3"/>
+  <line x1="84" y1="340" x2="112" y2="340" stroke="#1b2430" stroke-width="3"/><polygon points="120,340 108,333 108,347" fill="#1b2430"/>
+  <text x="200" y="346">독립 전류원 (원 안에 화살표) — 전류를 일정하게 유지</text>
+  <!-- dependent -->
+  <polygon points="100,395 130,425 100,455 70,425" fill="#fff" stroke="#1b2430" stroke-width="3"/><line x1="40" y1="425" x2="70" y2="425" stroke="#1b2430" stroke-width="3"/><line x1="130" y1="425" x2="160" y2="425" stroke="#1b2430" stroke-width="3"/>
+  <text x="200" y="431">종속 전원 (마름모) — 값이 회로의 다른 곳에 따라 바뀜</text>
+  <!-- ground -->
+  <line x1="100" y1="480" x2="100" y2="505" stroke="#1b2430" stroke-width="3"/><line x1="75" y1="505" x2="125" y2="505" stroke="#1b2430" stroke-width="3"/><line x1="85" y1="515" x2="115" y2="515" stroke="#1b2430" stroke-width="3"/><line x1="95" y1="525" x2="105" y2="525" stroke="#1b2430" stroke-width="3"/>
+  <text x="200" y="511">접지 — 기준점 = 0 V (높이의 "해수면")</text>
+ </g>
+</svg>
+
+<h2>⑤ 그림 속 표시</h2>
+<table>
+<tr><th>표시</th><th>뜻</th></tr>
+<tr><td>화살표 + i</td><td>전류 방향 (+전하가 가는 방향, 전자는 반대)</td></tr>
+<tr><td>+ / − (소자 옆)</td><td>전압의 높은 쪽 / 낮은 쪽</td></tr>
+<tr><td>점 ●</td><td>도선이 연결된 곳 (노드)</td></tr>
+</table>
+<div class="box"><b>공부할 때 규칙</b>: 강의에서 모르는 기호가 나오면 → ① 이 표에서 찾기 → ② 없으면 노트 여백에 ? 표시 → ③ 나한테 사진으로 보내기. 그냥 넘어가지 않기.</div>
+<div class="foot">기호 사전 · 2/2</div>
+</div>
+</body></html>
