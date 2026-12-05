@@ -5,6 +5,7 @@
 | 12/4 | KOCW 김명식 회로이론1 1강 회로에 대한 기본 개념 (lid=1128008) | circuit_01_note.pdf (3쪽) | circuit_01_charge_current_voltage.md | 전류vs전압 ⓒ → 배터리 꼬리 ⓑ |
 | 12/4 | 2강 용어의 정의 1.4~1.6 (lid=1128009) | circuit_02_note.pdf (3쪽) | circuit_02_voltage_power_elements.md | 확인 3문제 ⓑ (6 W 계산 ❌, "전하를 사용" ❌) |
 | 12/4 | — | **circuit_symbols.pdf 기호 사전 (2쪽)** | — | 동하: "기호를 몰라서 이해가 안 된다" → 제작 |
+| 12/5 | 2강 끝(전원) + 3강 저항·옴의 법칙 (lid=1128010), 물성 부분 건너뜀 | **circuit_03_note.pdf (3쪽)** | circuit_03_sources_resistor.md | 필기 어려웠음 → 보강 노트. 220V 60W → 807 Ω |
 | 12/5 | 아침 꺼내기 3문제 (노트 안 보고) | — | 아래 '12/5 꺼내기' | 전류 ⓑ · 전압 ⓓ · 배터리 **ⓔ** · 전력/에너지 ⓒ |
 
 ## 다음 (12/5 아침)
