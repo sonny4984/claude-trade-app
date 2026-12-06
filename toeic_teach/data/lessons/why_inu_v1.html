@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>
+.seg{border-radius:5px;padding:1px 3px}
+.s1{background:#fff1c2}.s2{background:#dff3e4}.s3{background:#e3ebfa}.s4{background:#fde2e2}.s5{background:#efe3fa}
+.script{font-size:14.5px;line-height:1.95;border:2px solid #2f6fe0;border-radius:8px;padding:9px 13px;background:#fff}
+.tl td{text-align:left;font-size:12px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+.tl th{font-size:12.5px}
+.small{font-size:11.5px;color:#555}
+</style>
+<div class="page">
+<h1>왜 인천대 — 연구실·과목 근거로</h1>
+<div class="sub">12/6 · 근거: 인천대 전자공학부 홈페이지·교과목 트리·연구실 홈페이지 10곳·학과NEWS (12/6 직접 조회)</div>
+<div class="warn" style="font-size:12.5px"><b>진짜 이유(집 가까움·친구들)는?</b> 친구 얘기는 <b>절대 X</b>. 집 가까움은 주 이유로 말하면 "아무 데나 붙으면 가는 사람"으로 들려. → 마지막 한 줄로만, "연구실 활동에 시간을 쓸 수 있다"로 바꿔서 쓸 수 있음(선택).</div>
+<h2>논리 한 줄</h2>
+<p style="font-size:13.5px">내 지원동기 = <b>"AI를 더 적은 전기로 돌리는 칩"</b> → 그 전기는 세 군데서 샘 → <b>인천대엔 세 군데를 다 연구하는 연구실이 있고, 3학년 학부생이 실제로 거기서 연구함</b> → 편입생(3학년 시작)에게 딱 맞음</p>
+<table class="tl">
+<tr><th style="width:120px">전기가 새는 곳</th><th>쉬운 말 (물 비유)</th><th>인천대에서 하는 연구 (분야로 말하기)</th></tr>
+<tr><td>① 데이터 운반</td><td>계산은 빠른데 창고(메모리)에서 재료 가져오는 데 힘이 훨씬 많이 듦. 계산 한 번보다 메모리에서 가져오기가 수백~수천 배 에너지</td><td><b>메모리 안에서 바로 계산하는 회로</b>(CIM·PIM) — 2026 논문: 메모리 안에서 AND/OR 계산해 에너지를 약 절반으로</td></tr>
+<tr><td>② 메모리↔칩 연결</td><td>창고를 계산기 바로 옆에 쌓고(HBM) 길을 넓힘 → 그 길로 신호를 빠르고 적은 전력으로 보내는 회로가 필요</td><td><b>HBM·메모리 인터페이스 회로</b> — 2026.8 HBM 인터페이스 과제, ISSCC 2027(반도체 회로의 올림픽) 논문 채택</td></tr>
+<tr><td>③ 소자 자체</td><td>스위치(트랜지스터) 하나하나가 켜고 끌 때 먹는 전기</td><td><b>초저전력 트랜지스터·배선·3D NAND 소자</b> — 2026 Nano Letters, 11월 SK하이닉스 산학과제</td></tr>
+</table>
+<h2>30초 답 — "왜 인천대인가요?"</h2>
+<div class="script">
+<span class="seg s4">제가 공부하고 싶은 건 AI를 더 적은 전력으로 돌리는 칩입니다.</span>
+<span class="seg s3">인천대 전자공학부에는 이 문제를 세 곳에서 푸는 연구가 다 있습니다. 메모리 안에서 바로 계산해 데이터 이동을 줄이는 회로, 메모리와 프로세서를 빠르게 잇는 HBM 인터페이스, 그리고 전력을 덜 쓰는 반도체 소자 연구입니다.</span>
+<span class="seg s2">또 3학년 학부생들이 학부연구생으로 이런 연구에 참여하고 학회에서 발표하는 것을 보고,</span>
+<span class="seg s5">편입해서 3학년부터 반도체소자와 전자회로를 배우면서 연구실 경험까지 쌓을 수 있는 곳이라고 생각해 지원했습니다.</span>
+</div>
+<p style="font-size:12.5px"><b>(선택) 마지막 한 줄:</b> "인천에 살고 있어서 학기 중에도 연구실 활동에 시간을 충분히 쓸 수 있습니다." — 교수님이 "다른 학교는?" 물을 때 쓰면 자연스러움</p>
+<div class="fix" style="font-size:12.5px"><b>교수 이름은 먼저 말하지 않기.</b> 면접관이 그 교수님일 수 있고, 이름을 대면 그 분야를 깊게 파고듦. "관심 있는 연구실 있어요?"라고 <b>물어보면</b> 그때 분야 + 연구실 이름까지만 (p.3).</div>
+<div class="foot">why_inu v1 · p.1</div></div>
+
+<div class="page">
+<h1 style="font-size:20px">근거 ① 연구실 — 학부생이 실제로 하는 일</h1>
+<div class="sub">각 연구실 홈페이지·학과NEWS 기준 (12/6). 교수·학생 연락처는 일부러 안 옮김</div>
+<table class="tl">
+<tr><th style="width:105px">연구실</th><th>하는 연구 (쉬운 말)</th><th>학부생 증거</th><th style="width:120px">내 동기와 연결</th></tr>
+<tr><td>SVC Lab<br><span class="small">반도체·집적회로</span></td><td>저전력 메모리(SRAM·MRAM·DRAM 읽기 회로), <b>메모리 안 계산(CIM·PIM)</b>, 칩 보안. LLM 연구용 장비도 보유</td><td><b>3학년 학부연구생 2명</b>(2025.3~, 2025.9~). 학부생 때 들어와 석사로 이어진 학생 다수. 2020 학부생 SCI 논문 → "인천대를 빛낸 학생" 표창. 졸업생: 삼성 파운드리·메모리, DB하이텍, 시놉시스</td><td>①번 = <b>가장 직접</b></td></tr>
+<tr><td>ICS Lab<br><span class="small">집적회로·시스템</span></td><td>메모리·디스플레이·데이터센터용 <b>초고속 연결 회로</b>, 전원 관리 회로(LDO), 차량 배터리 관리</td><td><b>학부연구생 7명 이상</b>(전원 관리·인터페이스·클럭 회로). 2025 '내 칩 경진대회' 서울대 총장상, 대학생 반도체 설계 경진대회 은상</td><td>②번 HBM</td></tr>
+<tr><td>IC Lab<br><span class="small">2026.3 신설</span></td><td>엣지 AI 칩: 센서 신호 → 디지털 변환(ADC) → 전원 → <b>메모리 안 계산</b>(2026 JSSC). 15개 칩 직접 제작</td><td><b>학부연구생 5명</b>(LDO·ADC·디지털 회로), 2026 하계 학회 학부생 발표</td><td>①번 + 회로설계</td></tr>
+<tr><td>MDT Lab<br><span class="small">재료·소자 이론</span></td><td>컴퓨터 시뮬레이션으로 <b>저전력 트랜지스터·배선·3D NAND</b> 연구, SK하이닉스 과제</td><td>학부 2학년부터 지원 가능, 코딩 실력 없어도 됨. <b>학부생 2명</b> 국제학회 포스터. AI/ML 활용 시뮬레이션</td><td>③번 소자<br>+ AI 활용</td></tr>
+<tr><td>차세대 반도체·디스플레이</td><td>반도체·디스플레이 소자와 공정</td><td>2026.11 전기전자재료학회 <b>학부생 경진대회 최우수상·우수상</b></td><td>③번 공정</td></tr>
+<tr><td>ICSL<br><span class="small">통신·센싱</span></td><td>AI 기반 6G 무선통신, 레이더 센싱</td><td><b>3학년 이상</b> 학부연구생 모집, 2026 학부연구생 5명 합류</td><td>(예비) AI</td></tr>
+</table>
+<h2>근거 ② 학과 환경</h2>
+<p style="font-size:12.5px">• 2024년 전자공학부로 개편, <b>전자공학전공 + 반도체융합전공</b> 신설 → "반도체 교육 특성화 학부"가 학과 공식 목표 · 2025~26 신임 교수 4명(회로·소자·통신·제어) · 12/2 학과 <b>반도체 공정 교육</b> 공지(신청자 많아 조기 마감)<br>
+• <b>RISE</b> 과목(전공심화 3학점) = 연구실에서 연구하고 학점 받음 (2026-1 RISE 수강생 모집한 연구실 있음). 편입생은 학기당 전공 18학점이 빠듯해서(ee_curriculum_2026.md) <b>연구를 학점으로 인정받는 길</b>이 특히 중요<br>
+• 인천 = 앰코·스태츠칩팩 등 반도체 후공정(패키징) 기업 기반, 2026.11 인천시 'AI 첨단 패키징' 워크숍 (단, 인천대와 직접 협력은 확인 못 함 → 면접에서 강하게 말하지 말 것)</p>
+<h2>근거 ③ 내가 들을 과목 (2026 전자공학전공 기준, 2027은 아직 미발표)</h2>
+<table class="tl">
+<tr><th style="width:70px">학기</th><th>과목</th><th>무엇과 연결</th></tr>
+<tr><td>3-1</td><td><b>반도체소자 · 전자회로</b> · 컴퓨터구조 · 인공지능</td><td>소자(③) + 회로(①②) 기초, 컴퓨터구조 = 메모리 장벽을 처음 배우는 과목</td></tr>
+<tr><td>3-2</td><td><b>디지털집적회로 · 전자회로설계 · 반도체공정기초</b> · 딥러닝</td><td>칩 설계 본격, 학부연구생 시작 시점</td></tr>
+<tr><td>4학년</td><td>캡스톤디자인 + RISE</td><td>저전력 회로를 주제로 캡스톤/연구</td></tr>
+<tr><td>입학 전</td><td>회로이론 · 전자기학 · 물리전자 (2학년 과목, 혼자)</td><td>3학년 과목의 선수과목 → <b>지금 공부가 바로 이것</b></td></tr>
+</table>
+<div class="foot">why_inu v1 · p.2</div></div>
+
+<div class="page">
+<h1 style="font-size:20px">1분 버전 + 꼬리질문</h1>
+<h2>1분 버전 (지원동기 다음에 이어서, 또는 학업계획)</h2>
+<div class="script" style="font-size:13.5px">
+<span class="seg s4">제가 공부하고 싶은 건 AI를 더 적은 전력으로 돌리는 칩입니다. AI가 쓰는 전기는 계산 자체보다 메모리에서 데이터를 가져오고 옮기는 데 더 많이 들어간다는 걸 알게 됐습니다.</span>
+<span class="seg s3">인천대 전자공학부에는 메모리 안에서 바로 계산하는 회로, 메모리와 프로세서를 잇는 고속 인터페이스, 저전력 반도체 소자까지, 이 문제를 회로와 소자 양쪽에서 연구하는 연구실이 있습니다.</span>
+<span class="seg s2">특히 3학년 학부생들이 학부연구생으로 참여해 학회에서 발표하고 수상하는 것을 보고, 편입생도 노력하면 연구까지 경험할 수 있는 곳이라고 생각했습니다.</span>
+<span class="seg s5">그래서 입학 전에는 회로이론과 반도체 기초를 끝내고, 3학년 1학기에 반도체소자와 전자회로, 2학기에 디지털집적회로를 들으면서 학부연구생에 지원하고, 4학년에는 RISE와 캡스톤으로 저전력 회로를 직접 다뤄 보고 싶습니다.</span>
+</div>
+<h2>꼬리질문 대비</h2>
+<table class="tl">
+<tr><td style="width:150px">메모리 안에서 계산한다는 게 뭔가요?</td><td>"보통은 메모리에서 데이터를 꺼내 프로세서로 옮겨 계산하는데, 이 운반에 전력이 많이 듭니다. 메모리 안에서 간단한 계산을 바로 하면 옮기는 양이 줄어 전력이 줄어듭니다."</td></tr>
+<tr><td>HBM이 뭔가요?</td><td>"메모리 칩을 여러 층으로 쌓아 GPU 바로 옆에 붙인 메모리입니다. 길을 아주 넓게 만들어 데이터를 한꺼번에 많이 보냅니다." (모르는 깊이는 "아직 거기까진 모릅니다, 입학해서 배우고 싶습니다")</td></tr>
+<tr><td>관심 있는 연구실은?</td><td>분야로 먼저: "메모리와 저전력 회로를 연구하는 반도체·집적회로 연구실(SVC 연구실)에 관심이 있습니다. 메모리 안에서 계산해 에너지를 줄이는 연구가 제 관심과 가장 가깝습니다." — 이름은 연구실명까지만</td></tr>
+<tr><td>학부연구생 하려면 뭘 준비?</td><td>"반도체소자·전자회로 기초, 그리고 C와 회로 시뮬레이션(SPICE) 사용법입니다. 지금 회로이론과 C를 먼저 공부하고 있습니다."</td></tr>
+<tr><td>다른 학교도 썼나요?</td><td>솔직히: "충북대·강원대도 지원했지만 1순위는 인천대입니다. 제 관심 분야 연구가 가장 잘 맞고, 인천에 살아서 연구실 활동에 시간을 쓰기도 좋습니다."</td></tr>
+<tr><td>반도체융합전공이 아니라 왜 전자공학전공?</td><td>"AI 칩은 회로와 소자를 둘 다 알아야 해서, 회로부터 넓게 배우는 전자공학전공을 골랐습니다. 학부 안 반도체 과목도 함께 듣고 싶습니다."</td></tr>
+<tr><td>경영 출신인데 3학년 과목 따라올 수 있나?</td><td>"2학년 과목인 회로이론·전자기학·물리전자를 입학 전까지 혼자 공부하고 있습니다. 지금 옴의 법칙, 반도체 원리까지 했고 1월까지 키르히호프, 다이오드·트랜지스터까지 하는 게 목표입니다."</td></tr>
+</table>
+<div class="warn" style="font-size:12px"><b>말하면 안 되는 것:</b> 친구들 다녀서 · 집 가까워서(주 이유로) · "교수님 논문 읽었다"(안 읽었으면 절대 X — 바로 내용 물어봄) · ISSCC·JSSC 같은 학회 이름 늘어놓기(아는 척으로 보임) · 인천대와 앰코 협력(확인 안 된 것)</div>
+<p class="small">자가비판: 연구실 홈페이지는 연구실이 직접 올린 자료라 최신이지만 자랑 위주. 학부연구생 선발 기준·편입생 참여 사례는 못 찾음 → "참여할 수 있다"가 아니라 "참여하고 싶다"로 말할 것. 숫자(에너지 절반, 수백~수천 배)는 면접에서 말하지 말고 이해용으로만.</p>
+<div class="foot">why_inu v1 · p.3</div></div>
+</body></html>
