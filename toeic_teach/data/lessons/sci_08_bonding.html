@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold;width:110px}</style>
+<div class="page">
+<h1>08강 이온 결합·공유 결합 — 필기 채점</h1>
+<div class="sub">12/6 저녁 · EBSi 통합과학1 08강 · 필기 2장 + 개념문제 p.55–56</div>
+<div class="box" style="font-size:13px"><b>총평: ⓑ</b> — 정의·예시는 거의 다 정확, 07강(받아쓰기만)보다 <b>"왜?"를 직접 적은 것</b>이 좋아짐. 대신 그 "왜"가 <b>"안정하고 싶어서"에서 멈춤</b> → 면접에선 "안정이 뭔데요?"가 바로 옴. 그리고 이 강의가 <b>반도체(Si)와 이어지는 지점</b>을 아직 못 잡음 = 아래 ④가 오늘 핵심.</div>
+<h2>고칠 것 4개</h2>
+<table class="tl">
+<tr><td>① "왜 결합?<br>안정하고 싶어서"</td><td>❌ 부족 → <b>가장 바깥 껍질 전자를 8개(H·He는 2개)로 채워 비활성 기체와 같은 배치가 되려고</b> = <span class="kw">옥텟 규칙</span>. 네가 쓴 "이미 8개 찬 원자는 결합할 필요 없다 = 비활성 기체"가 바로 이 말이야. 둘을 한 줄로 이어 붙이면 완성.</td></tr>
+<tr><td>② 이온 정의 빈칸</td><td>"이온 = " 뒤가 비었어 → <b>원자가 전자를 잃거나 얻어서 전하를 띠는 입자</b>. (원자 = 전기적 중성 ✓, 전자를 잃으면 + / 얻으면 −)</td></tr>
+<tr><td>③ 고체는 왜 전류 X?</td><td>"흐르지 않음"만 있고 이유 없음 → <b>이온이 결정 속 제자리에 묶여 움직이지 못해서</b>. 물에 녹으면 풀려나 움직임 → 흐름.<br>→ E1 연결: <b>전류 = 전하가 움직이는 것</b>. 전하가 있어도 못 움직이면 0.</td></tr>
+<tr><td>④ 공유결합 물질 = 전부 "분자"?</td><td>❌ 예외가 제일 중요 → <b>규소(Si)·다이아몬드</b>는 분자가 없고 원자들이 끝없이 공유결합으로 이어진 결정 (공유 결정). <b>반도체 칩의 재료 Si가 바로 이것.</b></td></tr>
+</table>
+<h2>★ 08강 → 10강 → 면접 E6 연결</h2>
+<svg viewBox="0 0 760 250" width="100%" style="font-family:sans-serif">
+<text x="10" y="18" font-size="14" font-weight="bold">순수 Si: 원자가 전자 4개 → 이웃 4개와 1개씩 공유</text>
+<g stroke="#2f6fe0" stroke-width="3">
+<line x1="60" y1="70" x2="190" y2="70"/><line x1="190" y1="70" x2="320" y2="70"/>
+<line x1="60" y1="170" x2="190" y2="170"/><line x1="190" y1="170" x2="320" y2="170"/>
+<line x1="60" y1="70" x2="60" y2="170"/><line x1="190" y1="70" x2="190" y2="170"/><line x1="320" y1="70" x2="320" y2="170"/>
+</g>
+<g fill="#fff1c2" stroke="#333"><circle cx="60" cy="70" r="24"/><circle cx="190" cy="70" r="24"/><circle cx="320" cy="70" r="24"/><circle cx="60" cy="170" r="24"/><circle cx="190" cy="170" r="24"/><circle cx="320" cy="170" r="24"/></g>
+<g font-size="15" text-anchor="middle"><text x="60" y="75">Si</text><text x="190" y="75">Si</text><text x="320" y="75">Si</text><text x="60" y="175">Si</text><text x="190" y="175">Si</text><text x="320" y="175">Si</text></g>
+<text x="190" y="225" font-size="13" text-anchor="middle">선 하나 = 전자쌍 1개 공유 → 전자가 다 묶임 → 전류 잘 안 흐름</text>
+<text x="400" y="18" font-size="14" font-weight="bold">인(P, 15족) 하나를 넣으면</text>
+<g stroke="#2f6fe0" stroke-width="3"><line x1="440" y1="70" x2="570" y2="70"/><line x1="570" y1="70" x2="700" y2="70"/><line x1="440" y1="170" x2="570" y2="170"/><line x1="570" y1="170" x2="700" y2="170"/><line x1="440" y1="70" x2="440" y2="170"/><line x1="570" y1="70" x2="570" y2="170"/><line x1="700" y1="70" x2="700" y2="170"/></g>
+<g fill="#fff1c2" stroke="#333"><circle cx="440" cy="70" r="24"/><circle cx="700" cy="70" r="24"/><circle cx="440" cy="170" r="24"/><circle cx="570" cy="170" r="24"/><circle cx="700" cy="170" r="24"/></g>
+<circle cx="570" cy="70" r="24" fill="#fde2e2" stroke="#c0392b" stroke-width="2"/>
+<g font-size="15" text-anchor="middle"><text x="440" y="75">Si</text><text x="570" y="75" fill="#c0392b">P</text><text x="700" y="75">Si</text><text x="440" y="175">Si</text><text x="570" y="175">Si</text><text x="700" y="175">Si</text></g>
+<circle cx="615" cy="35" r="8" fill="#c0392b"/><text x="628" y="40" font-size="13" fill="#c0392b">−  남는 전자 1개</text>
+<text x="570" y="225" font-size="13" text-anchor="middle">5개 중 4개는 공유결합, 1개는 자리 없음 → 자유전자 → n형</text>
+</svg>
+<p style="font-size:13px">• 붕소(B, 13족, 3개) 넣으면 결합 하나에 <b>전자 1개 모자람 = 빈자리(양공)</b> → p형<br>
+• 12/6 아침 E6 오답 "4개의 족이 아닌 5개의 족 → 혼합반도체" → 정답 말투: <b>"인은 원자가 전자가 5개라, 규소와 공유결합하고 1개가 남아 자유전자가 됩니다. 그래서 n형 반도체가 됩니다."</b> (족 = 주기율표 세로줄, 원자가 전자 = 바깥 껍질 전자 개수. 15족 → 5개)</p>
+<div class="foot">sci_08 · p.1</div></div>
+
+<div class="page">
+<h1 style="font-size:20px">꺼내기 — 필기 덮고 소리 내서</h1>
+<div class="qbox"><b>Q1.</b> 소금(고체)은 전기가 안 통하는데 소금물은 왜 통하나요? (이유 한 문장)<div class="lines" style="height:60px"></div></div>
+<div class="qbox"><b>Q2.</b> 설탕물은 왜 전기가 안 통하나요?<div class="lines" style="height:50px"></div></div>
+<div class="qbox"><b>Q3.</b> 원자들은 왜 결합하나요? ("안정" 말고 숫자로)<div class="lines" style="height:50px"></div></div>
+<div class="qbox"><b>Q4 ★면접형.</b> 순수한 규소에 인(P)을 넣으면 왜 전류가 잘 흐르나요? — <b>공유결합</b> 단어를 넣어서 30초<div class="lines" style="height:80px"></div></div>
+<div class="qbox"><b>Q5.</b> 개념문제 p.56 다시: ① 전자쌍 2개 공유 = ( ) 결합 ② 공유결합 물질을 물에 녹이면 전류가 흐른다 (O/X) ③ 수용액에 전원 연결 시 양이온은 ( )극으로</div>
+<h2>정답 (다 말한 뒤에 보기)</h2>
+<div class="ans" style="font-size:12.5px">
+Q1. 고체에선 이온이 제자리에 묶여 못 움직이고, 물에 녹으면 이온이 풀려나 자유롭게 움직이기 때문 (전류 = 전하의 이동)<br>
+Q2. 설탕은 공유결합 물질이라 물에 녹아도 이온으로 나뉘지 않고 전기적으로 중성인 분자로 있어서, 움직이는 전하가 없음<br>
+Q3. 가장 바깥 껍질 전자를 8개(H·He는 2개)로 채워 비활성 기체와 같은 전자 배치가 되려고 (옥텟 규칙)<br>
+Q4. 규소는 원자가 전자 4개로 이웃과 공유결합해서 전자가 묶여 있어 전류가 잘 안 흐릅니다. 인은 원자가 전자가 5개라 4개는 공유결합에 쓰고 1개가 남아 자유전자가 됩니다. 이 전자가 움직여 전류가 잘 흐르고, 이것이 n형 반도체입니다.<br>
+Q5. ① 이중 ② X ③ (−)극
+</div>
+<h2>채점 기준 (ⓐ–ⓔ)</h2>
+<p style="font-size:12.5px">ⓐ 필기 안 보고 Q1–Q4 이유까지 · ⓑ 이유 1개 빠짐 · ⓒ 정의는 되는데 이유가 "안정" 수준 · ⓓ 정의 헷갈림 · ⓔ 못 꺼냄 → 결과 보내주면 질문 목록(E28·E6)에 기록</p>
+<div class="warn" style="font-size:12.5px"><b>다음 강의:</b> 계획상 통합과학은 07·08·10 → 다음은 2권 23·24·25(발전·송전·전력). 08강 끝났으니 오늘 남은 시간은 <b>미적분 시작(극한 → 미분의 정의)</b> 쪽이 우선.</div>
+<div class="foot">sci_08 · p.2</div></div>
+</body></html>
