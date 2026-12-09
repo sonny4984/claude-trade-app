@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<!-- PAGE 1 -->
+<div class="page">
+<h1>회로 기초 ③ 전원 · 저항 · 옴의 법칙</h1>
+<div class="sub">KOCW 김명식 「회로이론1」 2강 끝(전원) + 3강 저항 · 동하 노트(12/5)에 설명 덧붙임 · 물리(저항체의 물성)는 p.3 박스로만</div>
+
+<h2>0. 먼저 기호 vs 단위 (네가 노트에 적은 그거)</h2>
+<table><tr><th>글자</th><th>기호(변수)일 때 — 기울임</th><th>단위일 때 — 바로 섬</th><th>읽는 법</th></tr>
+<tr><td>V</td><td><i>v</i>, <i>V</i> = 전압이라는 <b>양</b></td><td>V = 볼트 (volt)</td><td>"전압 v는 5 볼트"</td></tr>
+<tr><td>I</td><td><i>i</i>, <i>I</i> = 전류라는 <b>양</b></td><td>A = 암페어</td><td>"전류 i는 5 암페어"</td></tr>
+<tr><td>R</td><td><i>R</i> = 저항이라는 <b>양</b></td><td>Ω = 옴 (ohm)</td><td>"저항 R은 10 옴"</td></tr></table>
+<p style="font-size:12.5px">→ <b>v = 5 V</b> : 앞 v는 "전압", 뒤 V는 "볼트". 같은 글자지만 역할이 다르다.</p>
+
+<h2>1. 전원 = 회로에 에너지를 넣는 소자</h2>
+<div class="row"><div>
+<div class="box"><p><b>독립 전원</b> (동그라미 ◯)</p><p>값이 <b>스스로 정해져</b> 있음. 회로에 뭐가 붙든 그대로.</p><p>예: 건전지 "항상 5 V"</p></div>
+</div><div>
+<div class="box" style="border-color:#e08a00;background:#fff7e8"><p><b>종속 전원</b> (마름모 ◇)</p><p>값이 <b>회로의 다른 곳</b>(어떤 전압 v<sub>x</sub>나 전류 i<sub>x</sub>)에 <b>따라</b> 정해짐.</p><p>예: "v<sub>x</sub>의 5배" → 트랜지스터·op-amp 모델</p></div>
+</div></div>
+
+<svg width="100%" height="150" viewBox="0 0 700 150">
+  <circle cx="70" cy="70" r="30" fill="none" stroke="#1b2430" stroke-width="3"/><line x1="70" y1="10" x2="70" y2="40" stroke="#1b2430" stroke-width="3"/><line x1="70" y1="100" x2="70" y2="135" stroke="#1b2430" stroke-width="3"/>
+  <text x="62" y="64" font-size="18">+</text><text x="64" y="90" font-size="18">−</text><text x="108" y="76" font-size="16">5 V</text><text x="25" y="148" font-size="13">독립 전압원</text>
+  <circle cx="250" cy="70" r="30" fill="none" stroke="#1b2430" stroke-width="3"/><line x1="250" y1="10" x2="250" y2="40" stroke="#1b2430" stroke-width="3"/><line x1="250" y1="100" x2="250" y2="135" stroke="#1b2430" stroke-width="3"/>
+  <line x1="250" y1="88" x2="250" y2="55" stroke="#d33" stroke-width="3"/><polygon points="250,48 243,60 257,60" fill="#d33"/><text x="288" y="76" font-size="16">5 A</text><text x="205" y="148" font-size="13">독립 전류원</text>
+  <polygon points="450,38 482,70 450,102 418,70" fill="none" stroke="#e08a00" stroke-width="3"/><line x1="450" y1="10" x2="450" y2="38" stroke="#1b2430" stroke-width="3"/><line x1="450" y1="102" x2="450" y2="135" stroke="#1b2430" stroke-width="3"/>
+  <text x="443" y="64" font-size="16">+</text><text x="445" y="88" font-size="16">−</text><text x="490" y="76" font-size="16">5v<tspan font-size="11" dy="4">x</tspan></text><text x="400" y="148" font-size="13">종속 전압원</text>
+  <polygon points="620,38 652,70 620,102 588,70" fill="none" stroke="#e08a00" stroke-width="3"/><line x1="620" y1="10" x2="620" y2="38" stroke="#1b2430" stroke-width="3"/><line x1="620" y1="102" x2="620" y2="135" stroke="#1b2430" stroke-width="3"/>
+  <line x1="620" y1="88" x2="620" y2="55" stroke="#d33" stroke-width="3"/><polygon points="620,48 613,60 627,60" fill="#d33"/><text x="656" y="76" font-size="16">5i<tspan font-size="11" dy="4">x</tspan></text><text x="575" y="148" font-size="13">종속 전류원</text>
+</svg>
+<p style="font-size:12.5px;text-align:center">모양 = 무엇을 정하나 (안에 <b>+ −</b> → 전압을 정함 / 안에 <b>화살표</b> → 전류를 정함) · 테두리 = 독립(◯) / 종속(◇)</p>
+
+<h2>2. 종속 전원 4종 — 이름 = "무엇이 제어해서 무엇을 만드나"</h2>
+<table><tr><th>이름 (영어 줄임말)</th><th>식</th><th>네 노트 예시</th><th>계수 단위</th></tr>
+<tr><td>전압제어 전압원 <b>VCVS</b><br><span style="font-size:11px">Voltage-Controlled Voltage Source</span></td><td>v = μ·v<sub>x</sub></td><td>v = 5v<sub>x</sub> → v<sub>x</sub>=3 V면 <b>15 V</b>, 2 V면 <b>10 V</b></td><td>V/V = 없음</td></tr>
+<tr><td>전류제어 전압원 <b>CCVS</b></td><td>v = r·i<sub>x</sub></td><td>v = 5×10³·i<sub>x</sub> → i<sub>x</sub>=1 mA면 <b>5 V</b></td><td>V/A = <b>Ω</b></td></tr>
+<tr><td>전압제어 전류원 <b>VCCS</b></td><td>i = g·v<sub>x</sub></td><td>i = 5v<sub>x</sub></td><td>A/V = <b>S</b> (p.3)</td></tr>
+<tr><td>전류제어 전류원 <b>CCCS</b></td><td>i = β·i<sub>x</sub></td><td>i = 5i<sub>x</sub></td><td>A/A = 없음</td></tr></table>
+<p style="font-size:12.5px">읽는 순서: <b>앞 두 글자 = 원인(제어하는 것)</b>, <b>뒤 두 글자 = 결과(만드는 것)</b>. CCVS = Current가 Controlled해서 Voltage Source.</p>
+<div class="foot">circuit_03 · p.1</div></div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<h2 style="margin-top:0">3. 특성곡선 = "이 소자는 v와 i를 어떤 관계로 묶나" 그래프</h2>
+<div class="row"><div>
+<svg width="100%" height="200" viewBox="0 0 220 200">
+  <line x1="20" y1="170" x2="210" y2="170" stroke="#555" stroke-width="2"/><line x1="40" y1="190" x2="40" y2="15" stroke="#555" stroke-width="2"/>
+  <text x="195" y="188" font-size="14">v</text><text x="22" y="22" font-size="14">i</text>
+  <line x1="140" y1="25" x2="140" y2="170" stroke="#2f6fe0" stroke-width="4"/><text x="128" y="186" font-size="13">5 V</text>
+  <text x="60" y="60" font-size="12" fill="#2f6fe0">i가 얼마든</text><text x="60" y="76" font-size="12" fill="#2f6fe0">v = 5 V 고정</text>
+</svg><p style="text-align:center"><b>전압원 5 V</b> → 세로선</p></div><div>
+<svg width="100%" height="200" viewBox="0 0 220 200">
+  <line x1="20" y1="170" x2="210" y2="170" stroke="#555" stroke-width="2"/><line x1="40" y1="190" x2="40" y2="15" stroke="#555" stroke-width="2"/>
+  <text x="195" y="188" font-size="14">v</text><text x="22" y="22" font-size="14">i</text>
+  <line x1="40" y1="80" x2="205" y2="80" stroke="#d33" stroke-width="4"/><text x="8" y="85" font-size="13">5 A</text>
+  <text x="90" y="120" font-size="12" fill="#d33">v가 얼마든</text><text x="90" y="136" font-size="12" fill="#d33">i = 5 A 고정</text>
+</svg><p style="text-align:center"><b>전류원 5 A</b> → 가로선</p></div><div>
+<svg width="100%" height="200" viewBox="0 0 220 200">
+  <line x1="20" y1="170" x2="210" y2="170" stroke="#555" stroke-width="2"/><line x1="40" y1="190" x2="40" y2="15" stroke="#555" stroke-width="2"/>
+  <text x="195" y="188" font-size="14">v</text><text x="22" y="22" font-size="14">i</text>
+  <line x1="40" y1="170" x2="200" y2="40" stroke="#1a8a3a" stroke-width="4"/>
+  <text x="105" y="150" font-size="12" fill="#1a8a3a">기울기 = 1/R</text><text x="105" y="166" font-size="12" fill="#1a8a3a">원점 지나는 직선</text>
+</svg><p style="text-align:center"><b>저항 R</b> → 비스듬한 직선</p></div></div>
+<p style="font-size:12.5px">축을 반대로(가로 i, 세로 v) 그리면 세로선↔가로선이 바뀐다. <b>그래프 볼 때 축 이름부터 확인.</b> (네 노트는 축이 섞여 있었음)</p>
+
+<h2>4. 저항과 옴의 법칙 (Ohm's law)</h2>
+<div class="row"><div style="flex:0 0 200px">
+<svg width="200" height="200" viewBox="0 0 200 200">
+  <line x1="70" y1="10" x2="70" y2="45" stroke="#1b2430" stroke-width="3"/>
+  <polyline points="70,45 90,55 50,70 90,85 50,100 90,115 50,130 70,140" fill="none" stroke="#1b2430" stroke-width="3"/>
+  <line x1="70" y1="140" x2="70" y2="190" stroke="#1b2430" stroke-width="3"/>
+  <line x1="95" y1="15" x2="95" y2="38" stroke="#d33" stroke-width="3"/><polygon points="95,44 89,32 101,32" fill="#d33"/><text x="104" y="32" font-size="16" fill="#d33">i</text>
+  <text x="20" y="55" font-size="20">+</text><text x="22" y="98" font-size="18">v</text><text x="22" y="140" font-size="20">−</text><text x="104" y="98" font-size="18">R</text>
+</svg></div><div>
+<div class="box"><div class="formula">v = R · i</div>
+<p>"전압은 저항 곱하기 전류" · 단위: <b>1 Ω = 1 V / 1 A</b></p>
+<p>뜻: 같은 전압을 걸어도 <b>R이 클수록 전류가 덜 흐른다</b> (i = v/R)</p></div>
+<p><b>원인→결과로 읽기</b> (오늘 아침 고친 것과 연결!)</p>
+<p>전압 v(원인) 를 걸면 → 저항 R이 막는 정도만큼 → 전류 i(결과) 가 흐른다</p>
+<p style="font-size:12.5px;color:#667">조건: 전류 i가 <b>+ 단자로 들어가는</b> 방향(수동 부호 규약). 반대면 v = −Ri.</p>
+</div></div>
+
+<h2>5. 저항이 먹는 전력 — 식 3개가 왜 같은지</h2>
+<div class="box">
+<p>출발: <b>p = v · i</b> (2강) &nbsp; 여기에 v = Ri 를 넣거나, i = v/R 를 넣으면 끝.</p>
+<table><tr><th>모르는 걸 지운다</th><th>대입</th><th>결과</th><th>언제 쓰나</th></tr>
+<tr><td>v를 지움</td><td>p = (Ri)·i</td><td class="blue">p = i²R</td><td>전류·저항을 알 때</td></tr>
+<tr><td>i를 지움</td><td>p = v·(v/R)</td><td class="blue">p = v²/R</td><td>전압·저항을 알 때</td></tr></table></div>
+<div class="warn"><b>★ 저항은 항상 p ≥ 0 → 항상 흡수(소모)</b><br>i²도 v²도 음수가 될 수 없고 R &gt; 0 이니까. → 저항은 에너지를 <b>열</b>로 바꿔 버리는 소자. 절대 에너지를 내놓지 않는다.<br>
+<span style="font-size:12.5px">(네 노트 "p&gt;0 : 에너지 소모" ✅ — 단, 소모되는 건 <b>에너지</b>. 전하는 그대로 지나간다)</span></div>
+<div class="foot">circuit_03 · p.2</div></div>
+
+<!-- PAGE 3 -->
+<div class="page">
+<h2 style="margin-top:0">6. 예제: 220 V, 60 W 백열전구의 저항은? (네 노트 □Ω 채우기)</h2>
+<div class="row"><div>
+<p><b>① 라벨 해석</b>: "220 V 걸면 60 W 먹는다"</p>
+<p><b>② 아는 것</b>: v = 220 V, p = 60 W → 모르는 것 R</p>
+<p><b>③ 식 고르기</b>: v와 p만 있으니 <b>p = v²/R</b> → <b>R = v²/p</b></p>
+<div class="box"><div class="formula">R = 220² / 60 = 48400 / 60 ≈ 807 Ω</div></div>
+<p><b>④ 검산</b>: i = p/v = 60/220 ≈ 0.27 A → v = Ri = 807 × 0.27 ≈ 220 V ✅</p>
+</div><div style="flex:0 0 220px">
+<div class="warn" style="margin-top:0"><b>실제 저항 vs 모델링 저항</b><br>
+전구는 "저항기"가 아닌데도 <b>저항 R 하나로 모델링</b>했다.<br>→ 회로이론은 실제 물건을 <b>v–i 관계가 같은 이상적 소자</b>로 바꿔서 푼다.<br>
+<span style="font-size:12px">(실제론 필라멘트가 뜨거워지면 R이 커져서 근사값)</span></div></div></div>
+
+<h2>7. 컨덕턴스 G — 저항을 뒤집은 것</h2>
+<div class="row"><div>
+<div class="box"><div class="formula">G = 1/R &nbsp;&nbsp;→&nbsp;&nbsp; i = G · v</div>
+<p>R = "얼마나 <b>막나</b>" / G = "얼마나 <b>잘 통하나</b>" (conduct = 전도하다)</p></div></div><div>
+<table><tr><th>양</th><th>단위</th><th>읽는 법</th></tr>
+<tr><td>R</td><td>Ω</td><td>옴 (ohm)</td></tr>
+<tr><td>G</td><td><b>S</b> = ℧</td><td>지멘스 (Siemens)<br>= 모 (mho, ohm 거꾸로)</td></tr></table>
+<p style="font-size:12.5px">네 노트의 ℧ = <b>Ω를 뒤집은 모양</b>, 이름도 ohm 거꾸로 mho. 1 S = 1 A/V</p></div></div>
+<p>p도 G로: <b>p = v²G = i²/G</b> &nbsp;(R 자리에 1/G 넣은 것뿐 — 외울 필요 없음)</p>
+
+<div class="fix"><b>건너뛴 부분 (저항체의 물성) — 면접용 딱 3줄만</b><br>
+<b>R = ρ · L / A</b> &nbsp; (ρ 로: 비저항, 재료 고유값 [Ω·m] · L: 길이 · A: 단면적)<br>
+① 길수록 R↑ (전하가 지나갈 길이 김) ② 굵을수록 R↓ (길이 넓음) ③ 재료가 정함: 구리 ρ 작음(도체), 고무 ρ 큼(절연체)<br>
+<span style="font-size:12px">— 물리전자·반도체 과목(인천대 친구 족보)에서 다시 나오니 나중에 그때 깊게.</span></div>
+
+<h2>8. 안 보고 답하기 (내일 아침)</h2>
+<table><tr><th style="width:52%">질문</th><th>내 답 (여기 손으로)</th></tr>
+<tr><td style="text-align:left">① 독립 전원과 종속 전원의 차이를 한 문장씩</td><td style="height:44px"></td></tr>
+<tr><td style="text-align:left">② CCVS를 풀어 말하고, 계수 단위는?</td><td style="height:44px"></td></tr>
+<tr><td style="text-align:left">③ 저항이 흡수하는 전력이 항상 0 이상인 이유</td><td style="height:44px"></td></tr>
+<tr><td style="text-align:left">④ 100 W, 220 V 전구의 저항은? (60 W보다 큰가 작은가 먼저 예상)</td><td style="height:44px"></td></tr>
+<tr><td style="text-align:left">⑤ G의 뜻과 단위</td><td style="height:44px"></td></tr></table>
+<div class="box" style="font-size:13px"><b>면접 30초</b> — "옴의 법칙을 설명해 보세요"<br>
+옴의 법칙은 저항 양단의 전압이 흐르는 전류에 비례한다는 관계로 v = Ri이며, 비례상수가 저항 R[Ω = V/A]입니다. 저항은 전력 p = i²R = v²/R ≥ 0이므로 항상 에너지를 흡수해 열로 소모하는 수동 소자이고, 저항의 역수를 컨덕턴스 G[S]라 하여 i = Gv로도 표현합니다.</div>
+<div class="foot">circuit_03 · p.3</div></div>
+</body></html>

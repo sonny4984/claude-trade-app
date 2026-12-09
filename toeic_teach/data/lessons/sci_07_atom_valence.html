@@ -1,0 +1,129 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<!-- PAGE 1 -->
+<div class="page">
+<h1>원자 ① 원자 구조 · 전자 배치 · 원자가 전자</h1>
+<div class="sub">EBSi 50일 통합과학1 07강 「원소의 주기성」 · 동하 필기(12/5) 교정 + 빠진 "왜?" 보충 · 핵심: 족 번호 = 원자가 전자 수 → 반도체(10강)로 연결</div>
+
+<h2>1. 원자의 구조 — 왜 원자는 전기적으로 중성인가</h2>
+<div class="row"><div style="flex:0 0 260px">
+<svg width="260" height="230" viewBox="0 0 260 230">
+  <circle cx="120" cy="115" r="95" fill="none" stroke="#9aa8bf" stroke-width="2"/>
+  <circle cx="120" cy="115" r="50" fill="none" stroke="#9aa8bf" stroke-width="2"/>
+  <circle cx="120" cy="115" r="22" fill="#ffe1e1" stroke="#d33" stroke-width="2"/><text x="107" y="121" font-size="15" fill="#d33">8+</text>
+  <g fill="#2f6fe0"><circle cx="120" cy="65" r="6"/><circle cx="120" cy="165" r="6"/>
+  <circle cx="120" cy="20" r="6"/><circle cx="215" cy="115" r="6"/><circle cx="25" cy="115" r="6"/><circle cx="187" cy="48" r="6"/><circle cx="53" cy="182" r="6"/><circle cx="187" cy="182" r="6"/></g>
+  <text x="140" y="70" font-size="11" fill="#2f6fe0">1번 껍질 2개</text>
+  <text x="150" y="215" font-size="11" fill="#2f6fe0">2번 껍질 6개</text>
+  <text x="70" y="228" font-size="12">산소(O) 원자번호 8</text>
+</svg></div><div>
+<table><tr><th>입자</th><th>위치</th><th>전하</th></tr>
+<tr><td>양성자</td><td>원자핵</td><td>+</td></tr><tr><td>중성자</td><td>원자핵</td><td>0</td></tr><tr><td>전자</td><td>핵 주위 껍질</td><td>−</td></tr></table>
+<p>① <b>양성자 수 = 전자 수</b> → (+)와 (−)가 같아서 <b>중성</b></p>
+<p>② <b>양성자 수 = 원자 번호</b> → 원소의 종류를 정함</p>
+<div class="fix" style="font-size:12.5px"><b>교정</b> 네 필기 "원자 번호와 화학적 성질을 기준으로 배열" → 주기율표는 <b>원자 번호 순</b>으로 배열, 그랬더니 <b>성질이 비슷한 원소가 같은 세로줄(족)</b>에 모임. 기준은 원자 번호 하나.</div>
+</div></div>
+
+<h2>2. 전자 배치 — 껍질마다 정원이 있다</h2>
+<p>전자 껍질 = 핵 주위에서 전자가 있을 수 있는 <b>특정 에너지 층</b> (아무 데나 있을 수 없음 → 나중에 반도체 "에너지띠"의 출발점)</p>
+<p>정원(고등 범위, 원자번호 20까지): <b>1번 2개 → 2번 8개 → 3번 8개</b>, 안쪽부터 채움</p>
+
+<h2>3. ★ 원자가 전자 = 가장 바깥 껍질의 전자 → 반응·결합에 쓰임</h2>
+<div class="warn"><b>교정</b> 네 필기 "원자가 전자 = 화학 반응에 관여하는 전자" → <b>"가장 바깥 껍질에 있는 전자"</b>가 정의, 반응에 관여하는 건 그 결과. 정의를 먼저 말해야 함.</div>
+<table><tr><th>족</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr>
+<tr><td><b>원자가 전자</b></td><td>1</td><td>2</td><td>3</td><td class="blue">4</td><td>5</td><td>6</td><td>7</td><td>0 (안정)</td></tr>
+<tr><td>예</td><td>Li Na K</td><td>Mg</td><td class="red">B (붕소)</td><td class="blue">Si, Ge</td><td class="red">P (인)</td><td>O</td><td>F Cl</td><td>He Ne</td></tr></table>
+<p style="text-align:center;font-size:15px"><b>규칙: 족 번호의 끝자리 = 원자가 전자 수</b> &nbsp;(13족 → 3, 15족 → 5)</p>
+<div class="box" style="text-align:center"><b>10강과 연결</b>: Si(14족, 4개)에 P(15족, 5개) → 1개 남음 = <b>n형</b> / B(13족, 3개) → 1개 모자람 = <b>p형</b><br>→ 07강을 알아야 10강 답에 <b>숫자 4·5·3</b>을 넣을 수 있다</div>
+<div class="foot">sci_07 · p.1 정리</div></div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<h1 style="font-size:19px">원자 ② 왜 그런 성질이 나오나 — 18족이 목표</h1>
+<h2>4. 18족(비활성 기체)이 기준: 바깥 껍질이 꽉 차면 안정</h2>
+<div class="row"><div>
+<div class="box"><p><b>알칼리 금속 (1족: Li, Na, K)</b></p><p>원자가 전자 <b>1개</b> → 1개만 <b>버리면</b> 18족처럼 안정</p><p>→ 전자를 잘 잃음 = <b>반응성 큼</b> → 물·산소와 격렬히 반응 (물 + Na → 수소 기체)</p><p style="font-size:12.5px">무르고(칼로 잘림), 은백색 광택, 밀도 작음 — 필기 ✅</p></div></div><div>
+<div class="box" style="border-color:#e08a00;background:#fff7e8"><p><b>할로젠 (17족: F, Cl, Br, I)</b></p><p>원자가 전자 <b>7개</b> → 1개만 <b>얻으면</b> 18족처럼 안정</p><p>→ 전자를 잘 얻음 = <b>반응성 큼</b>, 두 원자가 짝지어 F₂, Cl₂로 존재</p><p style="font-size:12.5px">실온: F₂ Cl₂ 기체, Br₂ 액체, I₂ 고체 — 필기 ✅</p></div></div></div>
+<div class="fix"><b>네 필기에 빠진 것 = "왜?"</b> 알칼리 금속 "반응성이 크다", 할로젠 성질을 <b>적기만</b> 하고 이유(원자가 전자 1개/7개 → 18족처럼 되려고)가 없음. 면접은 "왜?"를 묻는다.</div>
+
+<h2>5. 금속 vs 비금속 — 전기와 연결</h2>
+<table><tr><th></th><th>금속</th><th>비금속</th></tr>
+<tr><td>전기·열</td><td><b>잘 통함</b> — 원자가 전자가 원자에서 떨어져 나와 <b>자유전자</b>로 돌아다니기 때문</td><td>잘 안 통함 (흑연 예외)</td></tr>
+<tr><td>모양</td><td>두드리면 펴지고 늘어남 (부서지지 않음)</td><td>고체는 잘 부서짐, 실온에서 기체도 많음</td></tr>
+<tr><td>전자</td><td>잃기 쉬움 → 양이온</td><td>얻기 쉬움 → 음이온</td></tr></table>
+<p style="font-size:12.5px">→ 10강 "도체 = 자유전자 많음"의 이유가 여기. 금속은 원자가 전자를 쉽게 내놓는다.</p>
+
+<h2>6. 전기력 (필기 ✅)</h2>
+<svg width="100%" height="70" viewBox="0 0 780 70">
+  <circle cx="60" cy="35" r="16" fill="#ffe1e1" stroke="#d33" stroke-width="2"/><text x="54" y="41" font-size="16">+</text>
+  <circle cx="140" cy="35" r="16" fill="#ffe1e1" stroke="#d33" stroke-width="2"/><text x="134" y="41" font-size="16">+</text>
+  <text x="15" y="40" font-size="18">←</text><text x="165" y="40" font-size="18">→</text><text x="200" y="40" font-size="14">같은 전하 → 밀어냄 (척력)</text>
+  <circle cx="440" cy="35" r="16" fill="#ffe1e1" stroke="#d33" stroke-width="2"/><text x="434" y="41" font-size="16">+</text>
+  <circle cx="540" cy="35" r="16" fill="#e3ebfa" stroke="#2f6fe0" stroke-width="2"/><text x="535" y="41" font-size="16">−</text>
+  <text x="465" y="40" font-size="18">→ ←</text><text x="570" y="40" font-size="14">다른 전하 → 당김 (인력)</text>
+</svg>
+<p>원자핵(+)이 전자(−)를 붙잡는 힘 = 이 인력. 바깥 껍질 전자일수록 핵에서 멀어 덜 붙잡힘 → 그래서 <b>바깥 전자(원자가 전자)가 반응·전류에 쓰인다</b>.</p>
+<p style="font-size:12.5px">필기 "[전류] = 전하의 흐름, 단위 A, 기본량" ✅ — 아까 01강 질문 답을 스스로 적어 옴.</p>
+<div class="foot">sci_07 · p.2 정리</div></div>
+
+<!-- PAGE 3 질문지 -->
+<div class="page">
+<h1 style="font-size:20px">✍ 질문지 — 정리 페이지 덮고 답하기</h1>
+<div class="sub">1차: 오늘 밤 (보면서 OK) · 2차: 내일 아침 (안 보고) → p.4 대조 → 핵심어 개수 → 사진</div>
+<div class="qbox"><div class="q">Q1. 원자는 무엇으로 이루어져 있고, 왜 전기적으로 중성인가요?</div><div class="lines"></div></div>
+<div class="qbox"><div class="q">Q2. 원자가 전자란 무엇인가요? 규소(Si), 인(P), 붕소(B)는 각각 몇 개인가요?</div><div class="lines"></div></div>
+<div class="qbox"><div class="q">Q3. 알칼리 금속과 할로젠은 왜 반응성이 큰가요? (각각 몇 개, 어떻게)</div><div class="lines" style="height:104px"></div></div>
+<div class="qbox"><div class="q">Q4. 금속은 왜 전기가 잘 통하나요?</div><div class="lines" style="height:52px"></div></div>
+<div class="qbox"><div class="q">Q5. 주기율표는 무엇을 기준으로 배열하고, 같은 족 원소는 왜 성질이 비슷한가요?</div><div class="lines"></div></div>
+<div class="qbox"><div class="q">Q6. (꼬리 · 10강 연결) 반도체를 n형으로 만들 때 왜 하필 15족 원소를 넣나요?</div><div class="lines" style="height:52px"></div></div>
+<div class="foot">sci_07 · p.3 질문지</div></div>
+
+<!-- PAGE 4 답안 -->
+<div class="page">
+<h1 style="font-size:20px">✅ 답안 — 핵심어 체크 · 개수 세기</h1>
+<div class="sub">핵심어 전부 ○ · 절반 이상 △ · 절반 미만 X · ○ 3번 연속 = 졸업</div>
+<p><b>Q1</b> <span class="kw">원자핵(양성자+중성자)</span><span class="kw">전자</span><span class="kw">양성자 수 = 전자 수</span><span class="kw">+와 −가 같음</span></p>
+<div class="ans">원자는 양성자와 중성자로 된 원자핵과, 그 주위의 전자로 이루어져 있습니다. 양성자 수와 전자 수가 같아서 (+)와 (−)가 상쇄되므로 전기적으로 중성입니다.</div>
+<p><b>Q2</b> <span class="kw">가장 바깥 껍질의 전자</span><span class="kw">반응·결합에 쓰임</span><span class="kw">Si 4</span><span class="kw">P 5</span><span class="kw">B 3</span></p>
+<div class="ans">원자가 전자는 가장 바깥 전자 껍질에 있는 전자로, 화학 결합과 반응에 쓰입니다. 족 번호 끝자리와 같아서 14족 규소는 4개, 15족 인은 5개, 13족 붕소는 3개입니다.</div>
+<p><b>Q3</b> <span class="kw">18족처럼 안정하려고</span><span class="kw">알칼리 1개 → 잃음</span><span class="kw">할로젠 7개 → 1개 얻음</span></p>
+<div class="ans">원자는 바깥 껍질이 꽉 찬 18족처럼 안정해지려고 합니다. 알칼리 금속은 원자가 전자가 1개라 그것만 잃으면 되고, 할로젠은 7개라 1개만 얻으면 돼서, 둘 다 전자를 쉽게 주고받아 반응성이 큽니다.</div>
+<p><b>Q4</b> <span class="kw">원자가 전자가 떨어져 나옴</span><span class="kw">자유전자</span><span class="kw">자유전자가 전류를 나름</span></p>
+<div class="ans">금속은 원자가 전자가 원자에서 쉽게 떨어져 나와 자유전자로 돌아다니고, 이 자유전자가 전류를 나르기 때문에 전기가 잘 통합니다.</div>
+<p><b>Q5</b> <span class="kw">원자 번호(양성자 수) 순</span><span class="kw">같은 족 = 원자가 전자 수 같음</span></p>
+<div class="ans">원자 번호 순으로 배열합니다. 같은 족은 원자가 전자 수가 같은데, 반응에 쓰이는 게 원자가 전자라서 화학적 성질이 비슷합니다.</div>
+<p><b>Q6</b> <span class="kw">15족 원자가 전자 5</span><span class="kw">Si 4개와 결합</span><span class="kw">1개 남음 → 자유전자</span></p>
+<div class="ans">15족은 원자가 전자가 5개라서, 4개인 규소와 공유 결합하고 전자 1개가 남습니다. 이 남는 전자가 자유전자가 되어 전류를 나르기 때문입니다.</div>
+<div class="fix miss"><b>동하 필기에서 교정한 것</b> — 원자가 전자 정의를 "반응에 관여하는 전자"로만 씀(→ 가장 바깥 껍질) · 주기율표 기준에 "화학적 성질" 섞음(→ 원자 번호 하나) · 알칼리·할로젠 성질만 적고 이유 없음 · 족 번호 = 원자가 전자 연결 없음 → 10강 숫자 4·5·3을 못 댄 원인</div>
+<div class="foot">sci_07 · p.4 답안</div></div>
+</body></html>
