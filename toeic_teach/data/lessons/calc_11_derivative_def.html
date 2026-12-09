@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:7px 12px;margin:6px 0}
+.lines{background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.q{color:#666;background:#f2f2f2;border-left:4px solid #aaa;padding:3px 10px;margin:4px 0;font-size:12.5px}
+.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+.f{font-size:15px;text-align:center;margin:4px 0;color:#123c8c}
+</style>
+<div class="page">
+<h1>미적분Ⅰ 11강 — 미분계수의 정의 (보강 필기)</h1>
+<div class="sub">EBSi 핵심개념쏙쏙 미적분Ⅰ · 동하 필기 12/9 · <span style="color:#888">회색 = 동하 원문</span> · <span class="red">빨강 = 고친 곳</span></div>
+<h2>1. 평균변화율 = 두 점 잇는 선(할선)의 기울기</h2>
+<div class="q">x의 변화 → f(x)의 변화 · 닫힌 구간 [a, b] · A(a, f(a)), B(b, f(b)) · Δy/Δx = {f(b) − f(a)} ÷ (b − a) = {f(a + Δx) − f(a)} ÷ Δx ✓</div>
+<div class="row"><div style="flex:0 0 330px">
+<svg viewBox="0 0 330 230" width="100%">
+<line x1="20" y1="200" x2="320" y2="200" stroke="#333"/><line x1="40" y1="215" x2="40" y2="10" stroke="#333"/>
+<path d="M50 190 Q150 170 290 30" fill="none" stroke="#333" stroke-width="2.5"/>
+<line x1="70" y1="198" x2="300" y2="44" stroke="#2f6fe0" stroke-width="2"/>
+<line x1="60" y1="175" x2="240" y2="140" stroke="#d33" stroke-width="2.5"/>
+<circle cx="100" cy="165" r="5" fill="#123c8c"/><circle cx="250" cy="70" r="5" fill="#123c8c"/>
+<line x1="100" y1="165" x2="100" y2="200" stroke="#999" stroke-dasharray="4 3"/><line x1="250" y1="70" x2="250" y2="200" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="100" y1="165" x2="250" y2="165" stroke="#999" stroke-dasharray="4 3"/>
+<text x="95" y="216" font-size="13">a</text><text x="235" y="216" font-size="13">a + h</text>
+<text x="160" y="182" font-size="12" fill="#555">h (= Δx)</text><text x="256" y="125" font-size="12" fill="#555">Δy</text>
+<text x="200" y="40" font-size="12" fill="#2f6fe0">할선: 평균변화율</text>
+<text x="52" y="160" font-size="12" fill="#d33">접선: 미분계수</text>
+</svg></div><div>
+<p>• <b>평균</b>변화율 = 구간 전체에서 평균 기울기 (두 점)</p>
+<p>• h를 0으로 좁히면 B가 A로 미끄러져 와서 파란 할선 → <b class="red">빨간 접선</b></p>
+<p>• 그 접선의 기울기 = <b>순간변화율 = 미분계수 f′(a)</b></p>
+<p style="font-size:12.5px;color:#555">숫자 (y = x², a = 1): h = 1 → 3 · h = 0.1 → 2.1 · h = 0.01 → 2.01 → <b>2</b></p>
+</div></div>
+<h2>2. 미분계수 = 평균변화율의 극한 (식 2개, 같은 말)</h2>
+<div class="q">x = a에서 f(x)의 순간변화율 · 고정 (a, f(a)), 움직임 (x, f(x)) · f′(a) = lim<sub>x→a</sub> {f(x) − f(a)} ÷ (x − a) = lim<sub>h→0</sub> {f(a + h) − f(a)} ÷ h ✓ · 분수식 → 변화율, 극한식 → 미분계수 ✓</div>
+<table class="tl">
+<tr><td style="width:120px">x → a 꼴</td><td>움직이는 점을 <b>x</b>로 → 분모 = x − a</td></tr>
+<tr><td>h → 0 꼴</td><td>움직이는 점을 <b>a + h</b>로 → 분모 = (a + h) − a = h. <b>인천대 기출(미분의 정의)은 이쪽으로 쓰기</b></td></tr>
+<tr><td>규칙 하나</td><td><b>분자에서 더한 것 = 분모</b>. f(a + □) − f(a) 이면 분모도 □ → 그래야 f′(a)</td></tr>
+</table>
+<div class="box"><b>왜?</b> 0 ÷ 0이라 그냥 못 넣음 → 극한으로 "가까워지는 값". <b>전자 연결:</b> 전류 i = dq/dt (전하가 1초에 얼마나 변하나), 속도 = 위치의 순간변화율 → 12강에서 이게 함수(도함수)가 됨</div>
+<div class="foot">calc_11 · p.1</div></div>
+
+<div class="page">
+<h2 style="margin-top:0">3. 강의 유형 — 동하 필기 따라가기</h2>
+<table class="tl">
+<tr><th style="width:150px">문제</th><th>풀이</th></tr>
+<tr><td>lim<sub>x→1</sub> {f(x) − 5} ÷ (x − 1) = 3</td><td><span class="q" style="display:block">f(1) = 5, f′(1) = 3 } ?</span>
+<b>"?" 답:</b> x → 1이면 분모 → 0. 그런데 답이 3(숫자)으로 나왔다 → 분자도 0으로 가야만 가능 (분자가 0이 아니면 ÷ 0 → 발산). 그래서 f(1) − 5 = 0 → <b>f(1) = 5</b>. 그러면 식이 {f(x) − f(1)} ÷ (x − 1) = 미분계수 → <b>f′(1) = 3</b><br>
+<b>규칙:</b> 분모 → 0이고 극한값이 있으면 <b>분자 → 0</b></td></tr>
+<tr><td>lim<sub>x→1</sub> {f(x) − f(1)} ÷ (x² − 1)</td><td>x² − 1 = (x − 1)(x + 1)로 쪼갬 → {f(x) − f(1)} ÷ (x − 1) × 1/(x + 1) → f′(1) × <b>1/2</b> ✓</td></tr>
+<tr><td>lim<sub>h→0</sub> {f(−1 + 6h) − f(−1)} ÷ 2h</td><td>분자에 6h 더함 → 분모를 6h로 맞춤: × 6/2 → <b>3 f′(−1)</b> ✓</td></tr>
+<tr><td>f(x) = 2x² − x,<br>lim<sub>x→1</sub> {f(x) − 1} ÷ (x − 1)</td><td>방법 ① 인수분해: (2x + 1)(x − 1) ÷ (x − 1) → 2·1 + 1 = <b>3</b> ✓<br>방법 ② f(1) = 1이라 = f′(1). f′(x) = 4x − 1 → <b>3</b> ✓ (같은 답 = 검산)</td></tr>
+<tr><td>f(1 + h) − f(1) 가 h에 대한 식일 때</td><td><span class="q" style="display:block">= h² + 2h + 3 · lim<sub>h→0</sub>(h² + 2h + 3) = 0</span>
+<span class="red">✗ h = 0을 넣으면 0 + 0 + 3 = 3</span>. 0이 되는 건 h가 붙은 항뿐, <b>상수 3은 남음</b>.<br>
+그리고 ⅓h³ + h² + 3h를 h로 나누면 <b>⅓h² + h + 3</b> (각 항 차수 1씩 내림) → h → 0이면 <b>3</b>. 문제 식 다시 확인</td></tr>
+<tr><td>lim {f(1 + 2h) − 4} ÷ h = 6,<br>lim {f(1 + h) − 4} ÷ h = 3</td><td>분모 → 0 → 분자 → 0 → <b>f(1) = 4</b> → 두 번째 식 = f′(1) = <b>3</b> ✓ (첫 식 = 2 f′(1) = 6 으로 검산 ✓)</td></tr>
+</table>
+<h2>4. 면접용 한 줄 (E13★ 미분의 정의)</h2>
+<div class="ans">"미분계수는 평균변화율의 극한입니다. x = a에서 h만큼 떨어진 두 점을 잇는 직선의 기울기 {f(a + h) − f(a)} ÷ h에서 h를 0으로 보내면 그 점의 접선 기울기, 즉 순간변화율이 됩니다. 예를 들어 y = x²는 x = 1에서 2입니다. 회로에서는 전하를 시간으로 미분한 것이 전류입니다."</div>
+<div class="foot">calc_11 · p.2</div></div>
+
+<div class="page">
+<h1 style="font-size:20px">필기 채점 + 꺼내기 (12강 가기 전 관문)</h1>
+<div class="warn" style="font-size:13px"><b>채점 ⓑ</b> — 평균변화율 → 극한 → 미분계수 흐름, 식 두 개(x → a, h → 0), 분모 맞추기, 두 가지 풀이 다 맞음. 그래프로 할선을 그린 것 좋음.<br>
+<b>틀림 1:</b> lim(h² + 2h + 3) = 0 → <b>3</b> (상수는 안 사라짐) · <b>물음표 1:</b> f(1) = 5인 이유 → "분모 → 0이면 분자 → 0" (p.2)<br>
+<b>빠진 것:</b> "왜?" 한 줄 (0 ÷ 0이라 극한 필요) · "어디랑 연결?" 한 줄 (전류 = 전하의 순간변화율)</div>
+<div class="qbox"><b>Q1.</b> 평균변화율과 미분계수의 차이를 그림 말로 한 줄<div class="lines" style="height:28px"></div></div>
+<div class="qbox"><b>Q2.</b> y = x² 의 x = 2에서 미분계수를 정의로: {(2 + h)² − 4} ÷ h → ?<div class="lines" style="height:40px"></div></div>
+<div class="qbox"><b>Q3.</b> lim<sub>h→0</sub> (h² + 5h + 7) = ?<div class="lines" style="height:26px"></div></div>
+<div class="qbox"><b>Q4.</b> lim<sub>x→2</sub> {f(x) − 3} ÷ (x − 2) = 4 이면 f(2) = ? f′(2) = ?<div class="lines" style="height:26px"></div></div>
+<div class="qbox"><b>Q5.</b> lim<sub>h→0</sub> {f(1 + 3h) − f(1)} ÷ h 를 f′(1)로 쓰면?<div class="lines" style="height:26px"></div></div>
+<h2>정답</h2>
+<div class="ans">Q1. 평균변화율 = 두 점 잇는 선(할선)의 기울기 · 미분계수 = 간격을 0으로 좁힌 한 점의 접선 기울기<br>
+Q2. (4 + 4h + h² − 4) ÷ h = 4 + h → h → 0이면 <b>4</b><br>
+Q3. <b>7</b> (h 붙은 항만 0)<br>
+Q4. 분모 → 0이니 분자 → 0 → <b>f(2) = 3</b>, <b>f′(2) = 4</b><br>
+Q5. 분모를 3h로 맞춤 → × 3 → <b>3 f′(1)</b></div>
+<div class="foot">calc_11 · p.3</div></div>
+</body></html>
