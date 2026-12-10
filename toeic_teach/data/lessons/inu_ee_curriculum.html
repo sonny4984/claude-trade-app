@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<style>
+.yr{display:flex;border:2px solid #c9d3e3;border-radius:10px;margin:7px 0;overflow:hidden}
+.yl{width:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:20px;text-align:center}
+.yl small{font-size:11px;font-weight:normal;margin-top:3px}
+.sem{flex:1;padding:6px 9px;border-left:1px dashed #c9d3e3}
+.sem .t{font-size:12px;color:#667;font-weight:bold;margin-bottom:3px}
+.c{display:inline-block;border-radius:11px;padding:2px 9px;margin:2px 2px;font-size:12.5px;border:1.5px solid}
+.k1{background:#e9f8ee;border-color:#1a8a3a;color:#135f29}
+.k2{background:#e6efff;border-color:#2f6fe0;color:#123c8c;font-weight:bold}
+.k3{background:#f4f4f6;border-color:#9aa;color:#334}
+.k4{background:#fff7e8;border-color:#e08a00;color:#8a5200}
+.star{outline:2.5px solid #d33;outline-offset:1px}
+.leg span{margin-right:8px}
+.me{background:#fff0f0;border:2px solid #d33;border-radius:8px;padding:5px 10px;font-size:13px;margin:6px 0}
+.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold;white-space:nowrap}
+</style>
+<div class="page">
+<h1>인천대 전자공학전공 — 학년별로 뭘 배우나</h1>
+<div class="sub">2026 교육과정 기준 (2027은 아직 안 나옴) · 출처: ee.inu.ac.kr 교육과정 12199·12200 · 학점은 대부분 3 (실험 1)</div>
+<p class="leg" style="font-size:12.5px"><span class="c k1">전공기초</span><span class="c k2">전공핵심 (필수급)</span><span class="c k3">전공심화 (선택)</span><span class="c k4">기초교양·과학</span> <span class="c k3 star">빨간 테 = 면접 단골</span></p>
+
+<div class="yr"><div class="yl" style="background:#8aa0c2">1학년<small>기초 다지기</small></div>
+<div class="sem"><div class="t">1학기</div><span class="c k1">소프트웨어입문</span><span class="c k4 star">대학수학(1) 미적분</span><span class="c k4">물리(1)</span><span class="c k4">선형대수학</span></div>
+<div class="sem"><div class="t">2학기</div><span class="c k2 star">디지털논리설계</span><span class="c k3 star">컴퓨터프로그래밍 (C)</span><span class="c k4">대학수학(2)</span><span class="c k4">물리(2)</span></div></div>
+<p style="font-size:12.5px;margin:0 0 0 6px">→ 미적분·물리·코딩 = 모든 전공의 언어. <b>지금 네가 EBSi 미적분 듣는 게 여기</b>.</p>
+
+<div class="yr"><div class="yl" style="background:#5b7fc7">2학년<small>회로·전자기 입문</small></div>
+<div class="sem"><div class="t">1학기</div><span class="c k1">스마트시스템입문</span><span class="c k2 star">회로이론</span><span class="c k2 star">전자기학</span><span class="c k2">디지털실험</span><span class="c k3">프로그래밍언어</span><span class="c k4">복소함수및벡터</span></div>
+<div class="sem"><div class="t">2학기</div><span class="c k1">확률과통계</span><span class="c k2">기초회로실험</span><span class="c k3 star">물리전자 (반도체 기초)</span><span class="c k3">회로망이론</span><span class="c k3">전자장</span><span class="c k3">데이터구조및알고리즘</span></div></div>
+<p style="font-size:12.5px;margin:0 0 0 6px">→ <b>오늘 한 직렬·병렬·키르히호프 = 회로이론 1~2주차</b>. 원자가 전자·n형/p형 = 물리전자.</p>
+
+<div class="yr" style="border-color:#d33"><div class="yl" style="background:#2f6fe0">3학년<small>★ 편입 시작</small></div>
+<div class="sem"><div class="t">1학기</div><span class="c k2 star">반도체소자</span><span class="c k2 star">전자회로</span><span class="c k2">전자회로실험</span><span class="c k3">신호및시스템</span><span class="c k3">인공지능</span><span class="c k3">컴퓨터구조</span><span class="c k3">전파공학</span><span class="c k3">통신네트워크</span><span class="c k3">통신이론</span></div>
+<div class="sem"><div class="t">2학기</div><span class="c k2">전자회로설계</span><span class="c k2">IoT응용실험</span><span class="c k3 star">디지털집적회로</span><span class="c k3">반도체 공정 기초</span><span class="c k3">딥러닝</span><span class="c k3">디지털신호처리</span><span class="c k3">디지털통신</span><span class="c k3">마이크로파공학</span></div></div>
+<p style="font-size:12.5px;margin:0 0 0 6px">→ 다이오드·트랜지스터(MOSFET)로 증폭기·칩 만들기. <b>"왜 인천대" 답의 3-1 반도체소자·전자회로, 3-2 디지털집적회로가 여기</b>.</p>
+
+<div class="yr"><div class="yl" style="background:#123c8c">4학년<small>설계·응용</small></div>
+<div class="sem"><div class="t">1학기</div><span class="c k2">캡스턴디자인1</span><span class="c k3">이동통신공학</span><span class="c k3">제어공학</span><span class="c k3">차세대통신</span></div>
+<div class="sem"><div class="t">2학기</div><span class="c k2">캡스턴디자인2</span><span class="c k3">광통신공학</span><span class="c k3">빅데이터공학</span><span class="c k3">생체전자공학</span><span class="c k3">제어시스템설계</span></div></div>
+<p style="font-size:12.5px;margin:0 0 0 6px">→ 캡스톤 = 팀으로 실제 작품 만들기 (1·2 중 하나 필수). + RISE·현장실습 언제든.</p>
+
+<h2>졸업하려면 (전자공학전공)</h2>
+<table><tr><th>전공 합계</th><th>전공기초</th><th>전공핵심</th><th>실험</th><th>캡스톤</th></tr>
+<tr><td><b>72학점↑</b></td><td>6↑ (2과목)</td><td>19↑</td><td>2과목↑</td><td>1·2 중 1개</td></tr></table>
+<div class="me"><b>편입생 현실:</b> 경영 과목은 전공 인정 거의 X → <b>2년(4학기) 동안 전공 72학점을 새로</b> = 학기당 18학점 전부 전공. 1·2학년 핵심(회로이론·전자기학·디지털논리)도 3학년 때 같이 들어야 함.</div>
+<div class="foot">inu_ee_curriculum · p.1</div></div>
+
+<div class="page">
+<h1 style="font-size:20px">과목끼리 어떻게 이어지나 + 네 2년 계획</h1>
+<svg width="690" height="250" viewBox="0 0 690 250">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#556"/></marker></defs>
+<g font-size="13">
+<rect x="5" y="20" width="110" height="34" rx="8" fill="#fff7e8" stroke="#e08a00" stroke-width="2"/><text x="18" y="42">미적분·물리</text>
+<rect x="160" y="20" width="110" height="34" rx="8" fill="#e6efff" stroke="#2f6fe0" stroke-width="2"/><text x="182" y="42">회로이론</text>
+<rect x="315" y="20" width="110" height="34" rx="8" fill="#f4f4f6" stroke="#99a" stroke-width="2"/><text x="330" y="42">회로망이론</text>
+<rect x="470" y="20" width="120" height="34" rx="8" fill="#f4f4f6" stroke="#99a" stroke-width="2"/><text x="480" y="42">신호및시스템</text>
+<rect x="315" y="80" width="110" height="34" rx="8" fill="#e6efff" stroke="#2f6fe0" stroke-width="2"/><text x="337" y="102">전자회로</text>
+<rect x="470" y="80" width="120" height="34" rx="8" fill="#e6efff" stroke="#2f6fe0" stroke-width="2"/><text x="485" y="102">전자회로설계</text>
+<rect x="160" y="140" width="110" height="34" rx="8" fill="#f4f4f6" stroke="#99a" stroke-width="2"/><text x="182" y="162">물리전자</text>
+<rect x="315" y="140" width="110" height="34" rx="8" fill="#e6efff" stroke="#2f6fe0" stroke-width="2"/><text x="337" y="162">반도체소자</text>
+<rect x="470" y="140" width="120" height="34" rx="8" fill="#f4f4f6" stroke="#99a" stroke-width="2"/><text x="477" y="162">반도체 공정 기초</text>
+<rect x="160" y="200" width="110" height="34" rx="8" fill="#e6efff" stroke="#2f6fe0" stroke-width="2"/><text x="170" y="222">디지털논리설계</text>
+<rect x="315" y="200" width="110" height="34" rx="8" fill="#e6efff" stroke="#2f6fe0" stroke-width="2"/><text x="337" y="222">디지털실험</text>
+<rect x="470" y="200" width="120" height="34" rx="8" fill="#f4f4f6" stroke="#99a" stroke-width="2"/><text x="477" y="222">디지털집적회로</text>
+</g>
+<g stroke="#556" stroke-width="2" fill="none" marker-end="url(#a)">
+<line x1="115" y1="37" x2="158" y2="37"/><line x1="270" y1="37" x2="313" y2="37"/><line x1="425" y1="37" x2="468" y2="37"/>
+<line x1="250" y1="54" x2="320" y2="82"/><line x1="425" y1="97" x2="468" y2="97"/>
+<line x1="60" y1="54" x2="160" y2="152"/><line x1="270" y1="157" x2="313" y2="157"/><line x1="425" y1="157" x2="468" y2="157"/>
+<line x1="370" y1="140" x2="370" y2="116"/>
+<line x1="270" y1="217" x2="313" y2="217"/><line x1="425" y1="217" x2="468" y2="217"/>
+</g>
+<text x="378" y="132" font-size="11" fill="#556">다이오드·트랜지스터</text>
+</svg>
+<p style="font-size:13px">세 줄기: <b>회로</b>(회로이론 → 전자회로) · <b>반도체</b>(물리전자 → 반도체소자) · <b>디지털</b>(논리설계 → 집적회로). 면접 전공 질문도 거의 이 세 줄기 맨 앞(옴·키르히호프, n형/p형·다이오드, 논리게이트)에서 나와.</p>
+<h2>네 2년 수강 계획 (예시 · 70학점)</h2>
+<table class="tl">
+<tr><th style="width:90px">학기</th><th>과목</th><th style="width:44px">학점</th></tr>
+<tr><td>3-1 (2027-1)</td><td>회로이론 · 전자기학 · 스마트시스템입문 · 인공지능 · 컴퓨터구조 · 통신네트워크</td><td>18</td></tr>
+<tr><td>3-2 (2027-2)</td><td>디지털논리설계 · 물리전자 · 회로망이론 · 기초회로실험 · 확률과통계 · 전자장 · 딥러닝</td><td>19</td></tr>
+<tr><td>4-1 (2028-1)</td><td>전자회로 · 전자회로실험 · 반도체소자 · 신호및시스템 · 디지털실험 · 캡스턴디자인1 · 통신이론</td><td>17</td></tr>
+<tr><td>4-2 (2028-2)</td><td>전자회로설계 · IoT응용실험 · 디지털신호처리 · 디지털통신 · 반도체 공정 기초 · 디지털집적회로</td><td>16</td></tr>
+</table>
+<div class="warn" style="font-size:13px"><b>72에서 2학점 부족</b> → 계절학기 1과목 or RISE(3) or 현장실습(6)으로 채움. 반도체소자·전자회로·신호및시스템은 선수과목이 2학기라 <b>4-1로 밀림</b>.</div>
+<h2>면접에서 이렇게 씀 (P6 학업계획)</h2>
+<div class="box" style="font-size:13.5px">"3학년 1학기에는 회로이론과 전자기학으로 기초를 먼저 다지고, 2학기에 물리전자와 회로망이론을 듣겠습니다. 4학년에는 반도체소자와 전자회로를 거쳐 디지털집적회로까지 이어서, 캡스톤디자인에서 저전력 회로를 직접 설계해 보고 싶습니다."</div>
+<p style="font-size:12px;color:#667">⚠ 편입생 인정학점·기초과학(물리·선형대수) 면제 여부·선수과목 제한은 공식 페이지에 없음 → 합격 후 학과 사무실에 확인 (12개 질문 목록: ee_curriculum_2026.md 7절).</p>
+<div class="foot">inu_ee_curriculum · p.2</div></div>
+</body></html>

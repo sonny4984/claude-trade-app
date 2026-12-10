@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<style>
+.st{border-radius:8px;padding:6px 12px;margin:6px 0;font-size:14px;line-height:1.6}
+.big{font-size:17px;font-weight:bold}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.lines{height:52px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+</style>
+<div class="page">
+<h1>직렬 vs 병렬 — 처음부터 자세히</h1>
+<div class="sub">회로 기초 · 12/10 · 어제 키르히호프(KCL·KVL)랑 이어짐</div>
+<h2>0. 먼저 단어 3개</h2>
+<table><tr><th style="width:90px">기호</th><th>뜻</th><th>물 비유</th></tr>
+<tr><td>V 전압 (볼트)</td><td>전기를 밀어주는 힘</td><td>물탱크 높이 (수압)</td></tr>
+<tr><td>I 전류 (암페어)</td><td>1초에 흐르는 전기 양</td><td>1초에 흐르는 물의 양</td></tr>
+<tr><td>R 저항 (옴, Ω)</td><td>흐름을 방해하는 정도</td><td>파이프가 좁은 정도</td></tr></table>
+<div class="formula">V = I × R &nbsp;→&nbsp; I = V ÷ R</div>
+<h2>1. 직렬 = 한 줄로 이어짐 (길이 하나)</h2>
+<div class="row"><div>
+<svg width="330" height="170" viewBox="0 0 330 170">
+<rect x="20" y="20" width="290" height="120" fill="none" stroke="#1b2430" stroke-width="2.5"/>
+<rect x="8" y="60" width="24" height="40" fill="#fff" stroke="#fff"/>
+<line x1="10" y1="70" x2="30" y2="70" stroke="#1b2430" stroke-width="3"/><line x1="14" y1="86" x2="26" y2="86" stroke="#1b2430" stroke-width="3"/>
+<text x="38" y="84" font-size="14" fill="#d33">10 V</text>
+<rect x="80" y="10" width="60" height="20" fill="#ffe08a" stroke="#1b2430" stroke-width="2"/><text x="96" y="25" font-size="13">2 Ω</text>
+<rect x="190" y="10" width="60" height="20" fill="#ffe08a" stroke="#1b2430" stroke-width="2"/><text x="206" y="25" font-size="13">3 Ω</text>
+<text x="92" y="52" font-size="13" fill="#2f6fe0">4 V</text><text x="202" y="52" font-size="13" fill="#2f6fe0">6 V</text>
+<text x="110" y="100" font-size="15" fill="#1a8a3a">어디서나 2 A</text>
+<polygon points="170,145 160,140 160,150" fill="#1a8a3a"/>
+</svg></div><div>
+<div class="st" style="background:#eaf1ff;border:2px solid #2f6fe0"><b>비유:</b> 좁은 구간이 2개 있는 <b>도로 한 줄</b>. 차는 한 줄로 지나가니까 어디서 세도 <b>1초에 지나가는 차 수는 같다</b> = 전류 같음.</div>
+<div class="st" style="background:#fff7e8;border:2px solid #e08a00"><b>예제 1</b> 10 V, 2 Ω + 3 Ω<br>① 합성 R = 2 + 3 = <b>5 Ω</b><br>② 전류 I = 10 ÷ 5 = <b>2 A</b> (전부 같음)<br>③ 각 전압 = I × R → 2×2 = <b>4 V</b>, 2×3 = <b>6 V</b><br>④ 검산 4 + 6 = 10 V ✔ (KVL)</div>
+</div></div>
+<div class="box"><span class="big">직렬 규칙 3줄</span><br>
+• 저항은 <b>더한다</b> → 많이 이을수록 전체 저항 ↑, 전류 ↓<br>
+• 전류는 <b>어디서나 같다</b><br>
+• 전압은 <b>나눠 가진다</b> — 큰 저항이 더 많이 가져감 (3 Ω이 6 V, 2 Ω이 4 V)</div>
+<div class="st" style="background:#f5f5f5;border:2px solid #999"><b>예제 2</b> (3개도 똑같음) 12 V, 1 Ω + 2 Ω + 3 Ω → R = 6 Ω → I = 2 A → 전압 2 V, 4 V, 6 V → 합 12 V ✔</div>
+<div class="warn"><b>단점:</b> 하나 끊기면 길이 끊겨서 <b>전부 꺼짐</b>. 옛날 크리스마스 전구 한 알 나가면 줄 전체가 꺼진 이유.</div>
+<div class="foot">series_parallel · p.1</div></div>
+
+<div class="page">
+<h1 style="font-size:20px">2. 병렬 = 갈림길 (길이 여럿)</h1>
+<div class="row"><div>
+<svg width="330" height="190" viewBox="0 0 330 190">
+<line x1="20" y1="20" x2="250" y2="20" stroke="#1b2430" stroke-width="2.5"/><line x1="20" y1="170" x2="250" y2="170" stroke="#1b2430" stroke-width="2.5"/>
+<line x1="20" y1="20" x2="20" y2="170" stroke="#1b2430" stroke-width="2.5"/>
+<rect x="8" y="75" width="24" height="40" fill="#fff" stroke="#fff"/>
+<line x1="10" y1="85" x2="30" y2="85" stroke="#1b2430" stroke-width="3"/><line x1="14" y1="101" x2="26" y2="101" stroke="#1b2430" stroke-width="3"/>
+<text x="36" y="98" font-size="14" fill="#d33">12 V</text>
+<line x1="140" y1="20" x2="140" y2="170" stroke="#1b2430" stroke-width="2.5"/><line x1="250" y1="20" x2="250" y2="170" stroke="#1b2430" stroke-width="2.5"/>
+<rect x="130" y="65" width="20" height="60" fill="#ffe08a" stroke="#1b2430" stroke-width="2"/><text x="156" y="92" font-size="13">2 Ω</text><text x="156" y="110" font-size="13" fill="#1a8a3a">6 A</text>
+<rect x="240" y="65" width="20" height="60" fill="#ffe08a" stroke="#1b2430" stroke-width="2"/><text x="266" y="92" font-size="13">6 Ω</text><text x="266" y="110" font-size="13" fill="#1a8a3a">2 A</text>
+<text x="56" y="14" font-size="13" fill="#1a8a3a">합 8 A →</text>
+<text x="56" y="160" font-size="13" fill="#2f6fe0">둘 다 12 V</text>
+</svg></div><div>
+<div class="st" style="background:#eaf1ff;border:2px solid #2f6fe0"><b>비유:</b> 마트 <b>계산대</b>. 계산대를 하나 더 열면(병렬 추가) 줄이 빨리 빠진다 = 전체 저항 ↓, 전체 전류 ↑. 느린 계산대(큰 저항)도 <b>안 여는 것보단 낫다</b>.</div>
+<div class="st" style="background:#fff7e8;border:2px solid #e08a00"><b>예제 3</b> 12 V, 2 Ω ∥ 6 Ω<br>① 각 길 전압 = <b>둘 다 12 V</b> (같은 두 점에 연결)<br>② 각 전류: 12÷2 = <b>6 A</b>, 12÷6 = <b>2 A</b><br>③ 전체 전류 = 6 + 2 = <b>8 A</b> (KCL)<br>④ 합성 R = 12 ÷ 8 = <b>1.5 Ω</b></div>
+</div></div>
+<div class="box"><span class="big">병렬 규칙 3줄</span><br>
+• 전압은 <b>어디서나 같다</b><br>
+• 전류는 <b>나눠 간다</b> — 작은 저항(넓은 길)으로 더 많이 (2 Ω에 6 A, 6 Ω에 2 A)<br>
+• 합성 저항은 <b>가장 작은 저항보다도 작다</b> (1.5 Ω &lt; 2 Ω)</div>
+<h2>합성 저항 구하는 법 2가지</h2>
+<table><tr><th style="width:150px">방법</th><th>계산 (2 Ω ∥ 6 Ω)</th></tr>
+<tr><td>역수 더하기 (공식)</td><td>1/R = 1/2 + 1/6 = 3/6 + 1/6 = 4/6 → R = 6/4 = <b>1.5 Ω</b></td></tr>
+<tr><td>2개일 땐 지름길</td><td>곱 ÷ 합 = (2×6) ÷ (2+6) = 12 ÷ 8 = <b>1.5 Ω</b></td></tr>
+<tr><td>똑같은 저항 n개</td><td>R ÷ n → 4 Ω 두 개 = <b>2 Ω</b>, 6 Ω 세 개 = <b>2 Ω</b></td></tr></table>
+<div class="st" style="background:#f5f5f5;border:2px solid #999"><b>예제 4</b> 12 V, 4 Ω ∥ 4 Ω → 같은 저항 2개 → R = 2 Ω → 각 길 12÷4 = 3 A → 전체 6 A ✔ (12÷2 = 6)</div>
+<div class="warn"><b>실생활:</b> 집 콘센트·멀티탭은 <b>병렬</b> → 모든 기기가 220 V를 똑같이 받고, 하나 꺼도 나머지 켜짐. 대신 많이 꽂을수록 전체 전류 ↑ → <b>멀티탭 과부하</b>로 뜨거워짐.</div>
+<div class="foot">series_parallel · p.2</div></div>
+
+<div class="page">
+<h1 style="font-size:20px">3. 한 장 비교 + 면접 답</h1>
+<table><tr><th style="width:110px"></th><th>직렬 (한 줄)</th><th>병렬 (갈림길)</th></tr>
+<tr><td>모양</td><td>앞뒤로 줄줄이</td><td>같은 두 점 사이에 나란히</td></tr>
+<tr><td>같은 것</td><td class="blue">전류 I</td><td class="red">전압 V</td></tr>
+<tr><td>나눠 갖는 것</td><td>전압 → KVL (합 = 전원)</td><td>전류 → KCL (합 = 전체)</td></tr>
+<tr><td>합성 저항</td><td>R₁ + R₂ (커짐)</td><td>1/R = 1/R₁ + 1/R₂ (작아짐)</td></tr>
+<tr><td>많이 붙이면</td><td>전체 전류 ↓</td><td>전체 전류 ↑</td></tr>
+<tr><td>하나 끊기면</td><td>전부 꺼짐</td><td>나머지는 그대로</td></tr>
+<tr><td>예</td><td>옛날 크리스마스 전구, 퓨즈</td><td>집 콘센트, 멀티탭</td></tr></table>
+<h2>헷갈림 방지 — 외우는 법</h2>
+<div class="st" style="background:#eaf1ff;border:2px solid #2f6fe0"><b>"직렬은 전류가 직진"</b> — 한 줄이라 갈 데가 없음 → 전류 같음 → 전압을 나눔<br><b>"병렬은 높이가 나란히"</b> — 양 끝이 같은 두 점 → 전압 같음 → 전류를 나눔</div>
+<div class="fix"><b>자주 하는 실수:</b> 병렬인데 저항을 그냥 더함 (2 + 6 = 8 Ω ✗). 병렬은 길이 늘어나니까 <b>작아져야</b> 정상. 계산 결과가 제일 작은 저항보다 크면 틀린 것.</div>
+<h2>면접 30초 답 (예상: "직렬과 병렬 차이 설명해 보세요")</h2>
+<div class="ans">"직렬은 소자를 한 줄로 연결한 것이라 <b>모든 소자에 같은 전류</b>가 흐르고, 전원 전압을 저항 크기에 비례해 <b>나눠 갖습니다</b>. 합성 저항은 저항을 더한 값입니다. 병렬은 같은 두 점 사이에 나란히 연결한 것이라 <b>모든 소자에 같은 전압</b>이 걸리고, 전류가 나뉘어 흐릅니다. 합성 저항은 역수의 합으로 구해서 가장 작은 저항보다 작아집니다. 예를 들어 가정용 콘센트는 병렬이라 모든 기기에 220 V가 걸립니다."</div>
+<p style="font-size:12.5px"><span class="kw">같은 전류 / 같은 전압</span><span class="kw">나눠 갖는 것</span><span class="kw">합성 저항 공식</span><span class="kw">실생활 예 1개</span></p>
+<p style="font-size:12.5px;color:#b5520a">꼬리 예상: "병렬로 저항을 계속 추가하면 전체 전류는?" → 늘어난다. 합성 저항이 계속 작아지니까 (I = V ÷ R).</p>
+<h2>관문 — 아침 p.3 그대로 (답 채팅)</h2>
+<div class="qbox" style="border:1.5px solid #9aa8bf;border-radius:8px;padding:7px 12px">A. 6 V에 1 Ω, 2 Ω <b>직렬</b> → 합성 R, 전류, 각 전압?<div class="lines"></div>
+B. 6 V에 2 Ω, 2 Ω <b>병렬</b> → 합성 R, 각 전류, 전체 전류?<div class="lines"></div></div>
+<div class="foot">series_parallel · p.3</div></div>
+</body></html>
