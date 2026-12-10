@@ -110,3 +110,4 @@
 - 직렬·병렬 관문 ✅ (A 3Ω 2A 2V 4V / B 1Ω 3A 3A 6A) → concept_series_parallel.pdf, inu_ee_curriculum.pdf 제작
 - 25강 속도·가속도 관문 ✅ (2t−6, −4 / t=3, a=2 / i=6t, 12A)
 - 말하기 0 (5일째 녹음 없음) · 강원대 미지원 결정 · 상명대 2027 요강 확인
+- **12/11부터 개념 칸 = bos_circuit_plan.md (BOS 회로이론, 하루 1~3편)**. 새벽 자료는 그날 편 기준으로 꺼내기·관문 구성.
