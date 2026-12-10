@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<style>.tl td{text-align:left;font-size:12px;vertical-align:top;padding:4px 6px}.tl td:first-child{text-align:center;font-weight:bold;white-space:nowrap}
+.k{color:#1a8a3a;font-weight:bold}.x{color:#d33;font-weight:bold}.c{color:#e08a00;font-weight:bold}
+.sat{background:#fff7e8}.big{background:#ffeef0}</style>
+
+<div class="page">
+<h1>인천대 전자 5주 플랜 (마누스 플랜 → 동하 버전)</h1>
+<div class="sub">기간: 12/11(금) ~ 1/13(수), 면접 1/14(목). 이후 1/15~1/17은 충북대(1/18) 버전으로 바꿔.</div>
+
+<h2>① 마누스 플랜은 어디가 너랑 안 맞나</h2>
+<table class="tl">
+<tr><th>항목</th><th>마누스 플랜</th><th>네 상황</th><th>바꾼 것</th></tr>
+<tr><td>기간</td><td>4주</td><td>면접까지 35일. 4일 뒤에 충북대 면접</td><td>5주 + 충북 3일</td></tr>
+<tr><td>시간</td><td>하루 6h × 주 6일 = 36h</td><td>알바가 주 14h (월~금)</td><td>알바일 4블록, 토 6블록, 일 3블록 (1블록 = 50분)</td></tr>
+<tr><td>자료</td><td>8곳 (K-MOOC, KOCW 등)</td><td>소스가 많으면 흔들림 (12/10 자기비판)</td><td>BOS 회로 + EBSi 수학 + 내 카드, <b>이 3개만</b></td></tr>
+<tr><td>순서</td><td>벡터·미분 → 전기장 → 회로</td><td>회로 1~3계단은 이미 끝남</td><td><b>전기 9계단</b>을 따라감. 안 배운 말은 안 씀</td></tr>
+<tr><td>학습법</td><td>강의 1개 → 정의 3 + 손풀이 2</td><td>강의가 머리에 안 남음</td><td>질문 먼저 → 1.0배속 → 영상 끄고 꺼내기 → 30초 말하기</td></tr>
+</table>
+
+<h2>② 마누스에서 가져온 것 / 버린 것</h2>
+<div class="row"><div class="box" style="border-color:#1a8a3a;background:#f2fbf4">
+<p class="k">가져옴 ✅</p>
+<p>· 답변 구조: 인정 → 행동 → 연결 → 보완</p>
+<p>· 녹음 4체크 (정의가 첫 문장 / 단위·방향 / 식과 말 일치 / 과장 X)</p>
+<p>· 토요일 누적 테스트와 점수 규칙 (60% 미만 / 75% 이상)</p>
+<p>· 밀렸을 때 규칙: 수면은 안 줄임</p>
+<p>· 면접 3일 전부터 새 단원 금지</p>
+<p>· "강의 시간 = 공부" 착각 금지</p>
+</div><div class="fix">
+<p class="x">버림 ❌</p>
+<p>· Python 실습, C, AI<br>→ 대신 "프로그래밍 해봤냐" 정직 답변 1개만 준비 (인천대 후기 #5에서 나온 질문)</p>
+<p>· 노드·메시 해석, 카르노맵</p>
+<p>· np = n<sub>i</sub>², MOSFET 동작영역, 밴드 깊게</p>
+<p>· 신호·필터 계산 → "주파수 = 1초에 몇 번 바뀌나" 한 줄만</p>
+<p>· K-MOOC 선형대수·전자기학, KOCW</p>
+<p>· 1.25배속, "오늘 09:00 시작" 72시간 안</p>
+</div></div>
+
+<div class="warn"><b>목표 (마누스 버전을 줄인 것)</b><br>
+1/14에 ① 인성 5개를 60초로 말하기 ② 전공 정의 10개를 30초 + 꼬리 1개까지 말하기 ③ 직병렬·키르히호프·전압분배를 손으로 풀고 말로 풀이하기 ④ 미분 정의와 확통 평균·분산 말하기</div>
+<div class="foot">plan_inu_5weeks · 1/4</div>
+</div>
+
+<div class="page">
+<h1>5주 지도</h1>
+<div class="sub">주차마다 회로·전기 / 수학 / 반도체·디지털 / 말하기 / 행정 5칸. 토요일 = 누적 테스트.</div>
+<table class="tl">
+<tr><th>주</th><th>회로·전기</th><th>수학</th><th>반도체·디지털</th><th>말하기 (매일)</th><th>행정</th></tr>
+<tr><td>1주<br>12/11~17</td><td>BOS 1·2·4 → 3·6 → 7 → 12·14 → 15 테브난·16 → 21<br>9계단 4 장 · 5 전기장→C</td><td>EBSi 미적Ⅰ 27·28·32·34 끝내기</td><td>—</td><td>인성: 지원동기, 전공 바꾼 이유<br>정의: 옴, 키르히호프, 직병렬</td><td>경북 결정 12/15<br><span class="red">충북 원서 12/16 18:00</span><br>충북 서류 12/18</td></tr>
+<tr><td>2주<br>12/18~24</td><td>9계단 6 자기장 · 7 유도 · 8 코일<br>→ BOS 22 C·L → 25 RC → 26 RL<br>9계단 9 교류·주파수 → BOS 31 (개념만)</td><td>확통 시작 (12/21~)</td><td>디지털 ① 이진수 ② 게이트·진리표</td><td>인성: 왜 인천대<br>정의: 테브난, RLC·주파수, 논리게이트</td><td>상명 결정 12/21<br>(지원하면 원서 12/22~28)</td></tr>
+<tr><td>3주<br>12/25~31</td><td>BOS 물리 기초는 전기 편만<br>회로 오답 재풀이</td><td>확통 평균·분산<br>미분 정의 말하기</td><td>n/p형 → 다이오드 (BOS 전자회로 1·2) → 트랜지스터<br>디지털 ③ 기억하는 회로(플립플롭) 개념</td><td>인성: 학업계획, 지금 뭐 하나<br>정의: n/p, 다이오드, 트랜지스터, 미분 의미</td><td>상명 원서 마감 12/28</td></tr>
+<tr class="sat"><td>4주<br>1/1~7</td><td colspan="3"><b>새 내용 거의 0.</b> 전 범위 오답 재풀이, 스칼라·벡터 카드 1장, 15문항 답변 완성</td><td>모의면접 1/2 (15분), 1/6 (20분, 압박)</td><td>1/7 인천대 면접 공지 확인</td></tr>
+<tr class="big"><td>5주<br>1/8~13</td><td colspan="3"><b>새 단원 금지.</b> 매일 전공 정의 10개 돌리기 + 계산 3문제</td><td>1/9 실전 모의, 1/12 최종 모의, 1/13 가볍게</td><td>준비물·서류 확인</td></tr>
+<tr><td>충북<br>1/15~17</td><td colspan="3">인천대에서 막힌 질문 보완</td><td>"왜 충북대", 학업계획을 충북 교육과정으로 바꾸기</td><td>면접 1/18</td></tr>
+</table>
+
+<h2>1~2주 날짜별 (BOS 계획 수정본)</h2>
+<table class="tl">
+<tr><th>날짜</th><th>개념 칸</th><th>수학 칸</th><th>날짜</th><th>개념 칸</th><th>수학 칸</th></tr>
+<tr><td>12/11 금</td><td>BOS 1·2·4 + 4계단 관문</td><td>27강</td><td>12/18 금</td><td>9계단 6 자기장</td><td>34강</td></tr>
+<tr class="sat"><td>12/12 토</td><td>BOS 3·6 + <b>테스트①</b></td><td>28강</td><td>12/19 토</td><td>9계단 7·8 + <b>테스트②</b></td><td>미적 총복습</td></tr>
+<tr><td>12/13 일</td><td>BOS 7 (전류분배)</td><td>—</td><td>12/20 일</td><td>BOS 22 C·L</td><td>—</td></tr>
+<tr><td>12/14 월</td><td>9계단 5 전기장→C</td><td>32강</td><td>12/21 월</td><td>BOS 25 RC</td><td>확통 1</td></tr>
+<tr><td>12/15 화</td><td>BOS 12·14</td><td>(밀린 강)</td><td>12/22 화</td><td>BOS 26 RL + 디지털①</td><td>확통 2</td></tr>
+<tr><td>12/16 수</td><td>BOS 15 테브난·16</td><td>—</td><td>12/23 수</td><td>9계단 9 + 디지털②</td><td>확통 3</td></tr>
+<tr><td>12/17 목</td><td>BOS 21</td><td>복습</td><td>12/24 목</td><td>BOS 31 (개념만)</td><td>확통 4</td></tr>
+</table>
+<p style="font-size:12px">· 바뀐 점: 다이오드(BOS 전자회로 1·2)는 12/14 → 3주차로 옮김. n/p형을 먼저 배워야 해서야.</p>
+<p style="font-size:12px">· BOS 22는 9계단 6~8 다음(12/20)으로 옮김.</p>
+<p style="font-size:12px">· 페이저 ①②와 BOS 30은 뺌.</p>
+<div class="foot">plan_inu_5weeks · 2/4</div>
+</div>
+
+<div class="page">
+<h1>하루 구조 · 테스트 · 밀렸을 때</h1>
+<h2>하루 블록 (1블록 = 50분, 시각 대신 순서만 정함)</h2>
+<table class="tl">
+<tr><th>순서</th><th>블록</th><th>알바일 (월~금)</th><th>토</th><th>일</th><th>산출물</th></tr>
+<tr><td>1</td><td>꺼내기: 어제 것 백지 + 30초 말하기</td><td>✅</td><td>✅</td><td>✅</td><td>꺼내기 점수</td></tr>
+<tr><td>2</td><td>개념 칸: BOS / 9계단 카드 / 반도체·디지털 카드</td><td>✅</td><td>✅✅</td><td>✅</td><td>정의 1줄·예 1개·왜 1줄 + 관문</td></tr>
+<tr><td>3</td><td>수학 칸: EBSi 1강 + 같은 유형 2문제</td><td>✅</td><td>✅</td><td>—</td><td>손풀이 사진</td></tr>
+<tr><td>4</td><td>말하기 칸: 인성 1개 + 정의 1개 녹음</td><td>✅</td><td>✅</td><td>✅</td><td>녹음 2개 + 4체크</td></tr>
+<tr><td>5</td><td>토요 누적 테스트</td><td>—</td><td>✅</td><td>—</td><td>점수</td></tr>
+<tr><td></td><td><b>합계</b></td><td><b>4블록</b></td><td><b>6블록</b></td><td><b>3블록</b></td><td>주 ≈ 29블록 (≈ 24h)</td></tr>
+</table>
+<p style="font-size:12px">실제로 할 수 있는 블록 수가 다르면 말해줘. 그럼 블록 수만 바꿀게. 순서는 그대로야.</p>
+
+<h2>토요 누적 테스트 (60분짜리, 마누스 90분을 줄인 것)</h2>
+<table>
+<tr><th>파트</th><th>시간</th><th>내용</th><th>배점</th></tr>
+<tr><td>정의 백지</td><td>20분</td><td>그 주 정의 5개를 쓰고 1개당 30초 말하기</td><td>30%</td></tr>
+<tr><td>계산</td><td>25분</td><td>그 주 유형 6문제</td><td>50%</td></tr>
+<tr><td>구두</td><td>15분</td><td>인성 1 + 전공 2 (채팅 모의면접)</td><td>20%</td></tr>
+</table>
+<div class="row"><div class="fix"><b>60% 미만</b> → 다음 주 새 내용 하루치 빼고, 오답을 개념·단위·식 중 무엇 때문인지 나눠서 다시 풀기</div>
+<div class="box"><b>75% 이상</b> → 범위는 그대로 두고, 말하는 속도와 정확도 올리기</div></div>
+
+<h2>밀렸을 때 (위에서부터 적용)</h2>
+<table class="tl">
+<tr><th>상황</th><th>규칙</th></tr>
+<tr><td>하루 밀림</td><td>새 강의는 빼. 꺼내기 + 말하기는 무조건 해. 수면은 안 줄여.</td></tr>
+<tr><td>이틀 밀림</td><td>반도체·디지털 카드를 1개 줄여. 회로·말하기는 유지.</td></tr>
+<tr><td>알바·피곤한 날</td><td>최소 2블록: 꺼내기 + 말하기 (0블록인 날은 없음)</td></tr>
+<tr><td>수학이 막힘</td><td>유도는 멈춰. "미분 = 순간 변화율"이랑 계산 2유형만 남겨.</td></tr>
+<tr><td>말하기 점수 ⓒ 이하 2번</td><td>다음 날 개념 칸 절반을 그 답변 고치기로 바꿔.</td></tr>
+<tr><td>1/11 이후</td><td>새 단원 0. 오답, 정의, 60~90초 답변만.</td></tr>
+</table>
+<div class="foot">plan_inu_5weeks · 3/4</div>
+</div>
+
+<div class="page">
+<h1>면접 답변 구조 + 15문항 준비 시점</h1>
+<h2>전환 질문 답변 공식 (마누스 것)</h2>
+<div class="box"><p class="formula" style="font-size:17px">인정 → 행동 → 연결 → 보완</p>
+<p>① <b>인정</b>: "경영 전공이라 회로·물리 기초가 부족했습니다."</p>
+<p>② <b>행동</b>: "직병렬·키르히호프부터 손으로 풀고, 개념을 30초로 말하는 연습을 했습니다." (실제로 한 것만)</p>
+<p>③ <b>연결</b>: 하고 싶은 분야(반도체 등)와 경영 관점의 연결</p>
+<p>④ <b>보완</b>: "입학 후 수학·회로를 먼저 보강하겠습니다." (인천대 1~2학년 과목명 넣기)</p>
+<p class="miss">금지: "취업 잘 돼서"로 끝내기, 친구·집 때문이라고 하기, 경영 경험이 기술 판단을 대신한다고 하기</p></div>
+
+<h2>예상 15문항 → 언제 준비되나</h2>
+<table class="tl">
+<tr><th>#</th><th>질문</th><th>준비 주</th><th>#</th><th>질문</th><th>준비 주</th></tr>
+<tr><td>1</td><td>왜 경영 → 전자?</td><td>1주</td><td>9</td><td>다이오드 정류</td><td>3주</td></tr>
+<tr><td>2</td><td>기초 부족한데 따라오나?</td><td>1주</td><td>10</td><td>트랜지스터 역할</td><td>3주</td></tr>
+<tr><td>3</td><td>왜 컴공이 아니라 전자?</td><td>2주</td><td>11</td><td>전기장 vs 전위</td><td>2주 (9계단 5 후)</td></tr>
+<tr><td>4</td><td>왜 인천대?</td><td>2주</td><td>12</td><td>게이트 vs 플립플롭</td><td>3주</td></tr>
+<tr><td>5</td><td>경영이 어떤 도움?</td><td>1주</td><td>13</td><td>관심 분야</td><td>3주</td></tr>
+<tr><td>6</td><td>전압 vs 전류</td><td>1주 ✅ 거의 됨</td><td>14</td><td>입학 후 학업 관리</td><td>3주</td></tr>
+<tr><td>7</td><td>키르히호프</td><td>1주 (BOS 3)</td><td>15</td><td>마지막 말</td><td>4주</td></tr>
+<tr><td>8</td><td>C·L이 하는 일</td><td>2주 (<span class="red">9계단 8 후에만</span>)</td><td>+</td><td>프로그래밍 해봤나 · 스칼라/벡터 · 미분 정의</td><td>4주</td></tr>
+</table>
+<div class="warn">마누스의 8번 답("전기장·자기장에 에너지 저장")은 지금 외우지 마. 9계단 5~8을 배우고 나서 네 말로 다시 만들 거야. 안 배운 단어로 된 답을 외우면 꼬리질문 하나에 무너져.</div>
+<h2>이번 주 바로 할 것</h2>
+<p>1) 4계단 '장' 관문 3개 → 2) 12/11 BOS 1·2·4 (새 방식) → 3) 12/12 토요 테스트①</p>
+<div class="foot">plan_inu_5weeks · 4/4</div>
+</div>
+</body></html>
