@@ -3,3 +3,7 @@
 - 매일 채팅으로 면접 예상 질문 3개를 1문항씩 1:1로 진행: 질문 → 동하 답 → 등급(ⓐ~ⓓ) + 빠진 점 1줄 + 꼬리 1개 → 동하 말투 모범답안.
 - 순환: 인성 1 + 전공 1 + (그날 배운 개념 or 약한 문항) 1. 핵심 15문항(interview_bank) 기준, 등급은 README 진행 기록에 남김.
 - 새벽 자료 p.2 말하기 칸 = 그날 3문항으로 고정.
+
+## 12/12 동하 요청: 해설지 디자인 = 교재 스타일 고정
+- 해설지는 Hayt 『Engineering Circuit Analysis』 예제 레이아웃을 참고: EXAMPLE 띠 제목 → 문제 → ■ 그림 N 캡션 → ■ 풀이 번호 단계 → 오른쪽 여백 메모 → PRACTICE 박스 + Ans.
+- 회로 그림은 전선마다 높이 색(빨강 V₁, 파랑 V₂, 회색 0)과 전류 화살표+식 라벨. 템플릿: toeic_teach/data/lessons/sol_template/ (head.html, circuit_gen.py).
