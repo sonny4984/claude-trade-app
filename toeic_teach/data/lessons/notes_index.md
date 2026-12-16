@@ -45,3 +45,4 @@
 | 12/16 | circuit_1216_bos15_thevenin_p1.png / p2.png | BOS 15 테브난 콘센트 비유 · [1]분리 [2]Vth(7Ω 전류0, 3:6 전압 나누기 → 8V) [3]Rth(전원→전선, 3∥6=2 +7 = 9Ω) |
 | 12/16 | prac_1216_thevenin.png | PRACTICE 4 (12V, 6Ω, 6Ω, 1Ω) 그림 문제 — 답 별도 |
 | 12/16 | circuit_1216_bos15_step5.png | 테브난 ⑤ 다시 꽂기 = 직렬 전류 하나 (8V+9Ω+7Ω → 0.5A) + PRACTICE 4 ⑤ 빈칸 그림 |
+| 12/16 | circuit_1216_bos15_fix2.png | PRACTICE 4 ② 오답 고치기: 직렬 12V 반반 → 6V (2A 아님, 1A) · 전압/전류 나누기 구분 |
