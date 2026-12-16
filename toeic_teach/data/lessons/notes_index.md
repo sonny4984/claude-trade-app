@@ -40,3 +40,4 @@
 | 12/16 | prac_1216_current_divider.png | 그림 문제: 3A → 6Ω·3Ω 전류 나누기 (답 1A·2A, 6V) |
 | 12/16 | circuit_1216_bos14_source_transform.png | BOS 14 노란 식: 전류 나누기(상대편 저항/합) × RL, 15V+3Ω ⟺ 5A∥3Ω 둘 다 RL 6Ω에 10V |
 | 12/16 | prac_1216_source_transform.png | 그림 문제: 2A∥4Ω → □V + □Ω (답 8V, 4Ω) |
+| 12/16 | circuit_1216_bos14_slow.png | BOS 14 천천히: 12V·2Ω·4Ω 직렬 → 6Ω → 2A → 8V (V=IR 두 번) + 그림 문제 10V·1Ω·4Ω (답 2A, 8V) |
