@@ -42,3 +42,5 @@
 | 12/16 | prac_1216_source_transform.png | 그림 문제: 2A∥4Ω → □V + □Ω (답 8V, 4Ω) |
 | 12/16 | circuit_1216_bos14_slow.png | BOS 14 천천히: 12V·2Ω·4Ω 직렬 → 6Ω → 2A → 8V (V=IR 두 번) + 그림 문제 10V·1Ω·4Ω (답 2A, 8V) |
 | 12/16 | prac_1216_bos14_ex_q/_a.png | BOS 14 사진 모양 예시 2개: 12V·4Ω·2Ω 직렬 (6Ω·2A·4V) / 6A∥2Ω·4Ω (2:1·2A·8V) + 전원변환 짝 3A∥4Ω |
+| 12/16 | circuit_1216_bos15_thevenin_p1.png / p2.png | BOS 15 테브난 콘센트 비유 · [1]분리 [2]Vth(7Ω 전류0, 3:6 전압 나누기 → 8V) [3]Rth(전원→전선, 3∥6=2 +7 = 9Ω) |
+| 12/16 | prac_1216_thevenin.png | PRACTICE 4 (12V, 6Ω, 6Ω, 1Ω) 그림 문제 — 답 별도 |
