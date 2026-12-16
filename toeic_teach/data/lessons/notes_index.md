@@ -46,3 +46,4 @@
 | 12/16 | prac_1216_thevenin.png | PRACTICE 4 (12V, 6Ω, 6Ω, 1Ω) 그림 문제 — 답 별도 |
 | 12/16 | circuit_1216_bos15_step5.png | 테브난 ⑤ 다시 꽂기 = 직렬 전류 하나 (8V+9Ω+7Ω → 0.5A) + PRACTICE 4 ⑤ 빈칸 그림 |
 | 12/16 | circuit_1216_bos15_fix2.png | PRACTICE 4 ② 오답 고치기: 직렬 12V 반반 → 6V (2A 아님, 1A) · 전압/전류 나누기 구분 |
+| 12/16 | prac_1216_thevenin2.png | PRACTICE 5 테브난 전체 (9V, 3Ω, 6Ω, 4Ω, RL 6Ω) — 답: 0A / 1:2, 3칸, 3V, 6V, Vth 6V / 단락, 2Ω, Rth 6Ω / 0.5A |
