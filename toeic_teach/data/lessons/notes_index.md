@@ -38,3 +38,5 @@
 | 12/16 | prac_1216_superposition1.png | 그림 문제: 4A·1A → 3Ω 하나씩 켜기 (답 12·3·15) |
 | 12/16 | circuit_1216_bos13_ratio.png | BOS 13: 전압원 단락 → 10Ω:15Ω → 전류 15:10=3:2, 5칸×0.4 → 0.8A, 5Ω 0A(옆 전선) / 전류원 개방 → 3.5÷25=0.14 → 합 0.66A |
 | 12/16 | prac_1216_current_divider.png | 그림 문제: 3A → 6Ω·3Ω 전류 나누기 (답 1A·2A, 6V) |
+| 12/16 | circuit_1216_bos14_source_transform.png | BOS 14 노란 식: 전류 나누기(상대편 저항/합) × RL, 15V+3Ω ⟺ 5A∥3Ω 둘 다 RL 6Ω에 10V |
+| 12/16 | prac_1216_source_transform.png | 그림 문제: 2A∥4Ω → □V + □Ω (답 8V, 4Ω) |
