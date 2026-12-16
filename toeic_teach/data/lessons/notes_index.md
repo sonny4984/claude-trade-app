@@ -48,3 +48,4 @@
 | 12/16 | circuit_1216_bos15_fix2.png | PRACTICE 4 ② 오답 고치기: 직렬 12V 반반 → 6V (2A 아님, 1A) · 전압/전류 나누기 구분 |
 | 12/16 | prac_1216_thevenin2.png | PRACTICE 5 테브난 전체 (9V, 3Ω, 6Ω, 4Ω, RL 6Ω) — 답: 0A / 1:2, 3칸, 3V, 6V, Vth 6V / 단락, 2Ω, Rth 6Ω / 0.5A |
 | 12/16 | prac_1216_thevenin3.png | PRACTICE 5 채점(18÷9=2, 분자=Vth) + PRACTICE 6 (12V, 6Ω, 3Ω, 2Ω, RL 4Ω) — 답: 6:3=2:1, 3칸, 4V, Vth 4V / 단락, 18÷9=2Ω, Rth 4Ω / 4÷8=0.5A |
+| 12/16 | circuit_1216_bos15_why.png | 왜 Vth·Rth? "가짜 상자 시험 2개": ① 전압계(전류 0 → 가짜 저항 0V 강하 → 구멍 = 건전지) ② 전원 끄고 저항계(가짜 = 저항 1개) |
