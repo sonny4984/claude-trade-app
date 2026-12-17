@@ -1,0 +1,96 @@
+@appendix A | 수학 기초 | Mathematical Background
+@intro
+이 책의 본문은 미분의 뜻, 삼각함수와 지수함수의 미분, 복소수를 조금씩 쓴다. 이 부록은 그 내용을 한곳에 모아 본문에서 필요할 때 찾아볼 수 있게 한 것이다. 특히 A.1의 미분의 정의와 A.2의 sin, cos 미분 유도는 공대 면접에서 칠판에 직접 써 보라고 하는 경우가 많으므로, 식을 보지 않고 처음부터 끝까지 써 볼 수 있어야 한다.
+
+@section A.1 | 극한과 미분의 정의
+@sub 평균변화율과 순간변화율
+@mn 전기에서의 예: 전하 $q(t)$의 평균변화율은 그 시간 동안의 평균 전류, 순간변화율은 그 순간의 전류 $i = dq/dt$이다.
+함수 $f(x)$에서 $x$가 $a$에서 $a + h$로 변할 때
+
+$$\frac{f(a + h) - f(a)}{h}$$
+
+를 [[평균변화율|average rate of change]]이라 한다. 그래프에서는 두 점을 잇는 직선(할선)의 기울기다. 이제 $h$를 점점 0에 가깝게 하면 두 점이 가까워지면서 할선은 점 $a$에서의 접선에 가까워진다(그림 A.1). 그 극한값이 [[순간변화율|instantaneous rate of change]], 즉 [[미분계수|derivative]]이다.
+
+@keq A.1 | f'(a) = \lim_{h\to0}\dfrac{f(a + h) - f(a)}{h}
+
+@fig A.1 | secant | $h$가 0에 가까워지면 할선(점선)이 접선(실선)에 가까워진다.
+
+@sub 왜 극한이 필요한가
+@mn [[극한|limit]]: $x$가 어떤 값에 한없이 가까워질 때 함수값이 한없이 가까워지는 값. 그 점에서 함수가 정의되지 않아도 극한은 있을 수 있다.
+식 (A.1)에 $h = 0$을 그냥 넣으면 $\dfrac{0}{0}$이 되어 값이 정해지지 않는다. 그래서 "$h$가 0은 아니지만 0에 한없이 가까워질 때 이 분수가 어떤 값에 가까워지는가"를 묻는 것이며, 이것이 극한이다.
+
+@example A.1
+$f(x) = x^2$의 $x = 1$에서의 미분계수를 정의로 구하라.
+@sol
+1) $f(1 + h) - f(1) = (1 + 2h + h^2) - 1 = 2h + h^2$.
+2) $h$로 나누면 $\dfrac{2h + h^2}{h} = 2 + h$ ($h \neq 0$이므로 나눌 수 있다).
+3) $h \to 0$이면 $2 + h \to 2$. 따라서 $f'(1) = 2$.
+@endex
+
+@sub 자주 쓰는 미분 공식
+@table A.1 기본 미분 공식
+| 함수 | 도함수 | 쓰이는 곳 |
+| $x^n$ | $nx^{n-1}$ | 예제 1.2 |
+| $\sin x$ | $\cos x$ | 7.4절 (A.2에서 유도) |
+| $\cos x$ | $-\sin x$ | 7.4절 (A.2에서 유도) |
+| $e^x$ | $e^x$ | 6장 (A.3) |
+| $\ln x$ | $1/x$ | A.3 |
+| $f(ax)$ | $a\,f'(ax)$ | $\sin\omega t$, $e^{-t/\tau}$ |
+@endtable
+
+마지막 줄은 [[합성함수의 미분|chain rule]]의 가장 간단한 경우다. 안쪽이 $ax$이면 바깥 함수를 미분한 뒤 $a$를 곱한다. 예를 들어 $(\sin\omega t)' = \omega\cos\omega t$, $(e^{-t/\tau})' = -\dfrac{1}{\tau}e^{-t/\tau}$이다.
+
+@section A.2 | sin과 cos의 미분 유도
+@sub 두 개의 기본 극한
+@mn 작은 각에서 $\sin h \approx h$인 이유: 반지름 1인 원에서 각 $h$에 대한 호의 길이는 $h$이고, 높이 $\sin h$는 각이 작을수록 호의 길이와 거의 같아진다.
+sin과 cos의 미분은 다음 두 극한에서 나온다(각은 라디안).
+
+@eq A.2 | \lim_{h\to0}\dfrac{\sin h}{h} = 1,\qquad \lim_{h\to0}\dfrac{\cos h - 1}{h} = 0
+
+첫째 극한은 그림 A.2에서 보듯, 각이 작아지면 높이 $\sin h$와 호의 길이 $h$가 거의 같아지기 때문이다. 둘째 극한은 첫째에서 나온다. 분자와 분모에 $(\cos h + 1)$을 곱하면
+
+$$\frac{\cos h - 1}{h} = \frac{\cos^2h - 1}{h(\cos h + 1)} = -\frac{\sin h}{h}\cdot\frac{\sin h}{\cos h + 1} \;\to\; -1\cdot\frac{0}{2} = 0$$
+
+@fig A.2 | unit_circle | 반지름 1인 원. 각 $h$가 작으면 $\sin h$(높이)와 $h$(호의 길이)가 거의 같다.
+
+@sub sin의 미분
+덧셈정리 $\sin(x + h) = \sin x\cos h + \cos x\sin h$를 정의에 넣는다.
+
+$$\begin{aligned}(\sin x)' &= \lim_{h\to0}\frac{\sin x\cos h + \cos x\sin h - \sin x}{h}\\ &= \sin x\cdot\lim_{h\to0}\frac{\cos h - 1}{h} + \cos x\cdot\lim_{h\to0}\frac{\sin h}{h}\\ &= \sin x\cdot0 + \cos x\cdot1 = \cos x\end{aligned}$$
+
+@sub cos의 미분
+@mn 면접에서는 이 유도를 "정의 → 덧셈정리 → 두 극한 → 결과" 네 단계로 말하면 된다.
+덧셈정리 $\cos(x + h) = \cos x\cos h - \sin x\sin h$를 넣는다.
+
+$$\begin{aligned}(\cos x)' &= \lim_{h\to0}\frac{\cos x\cos h - \sin x\sin h - \cos x}{h}\\ &= \cos x\cdot\lim_{h\to0}\frac{\cos h - 1}{h} - \sin x\cdot\lim_{h\to0}\frac{\sin h}{h}\\ &= \cos x\cdot0 - \sin x\cdot1 = -\sin x\end{aligned}$$
+
+@box 정리
+$(\sin x)' = \cos x$, $(\cos x)' = -\sin x$. 정현파를 미분해도 정현파이며, 위상만 90° 앞선다. 그래서 커패시터와 인덕터가 있는 교류 회로에서도 모든 전압과 전류가 같은 주파수의 정현파로 남는다(7장).
+@endbox
+
+@section A.3 | 지수함수와 자연로그
+@mn $e = 2.71828\ldots$는 $\left(1 + \tfrac1n\right)^n$에서 $n$을 한없이 크게 할 때의 극한이기도 하다. 복리 이자 계산에서 처음 발견되었다.
+[[자연상수|Euler's number]] $e \approx 2.718$은 **미분해도 자기 자신이 되는 지수함수**의 밑이다.
+
+@keq A.3 | \dfrac{d}{dx}e^x = e^x,\qquad \dfrac{d}{dt}e^{at} = a\,e^{at}
+
+따라서 "변화 속도가 현재 값에 비례하는" 모든 현상, 즉 $\dfrac{dx}{dt} = a\,x$ 꼴의 식은 해가 $x = x_0e^{at}$이다. RC 방전($a = -1/RC$), 방사성 붕괴, 인구 증가가 모두 이 꼴이다.
+
+$e^x$의 역함수가 [[자연로그|natural logarithm]] $\ln x$이다. 즉 $e^{\ln x} = x$, $\ln e^x = x$이다. 예제 6.1처럼 지수식에서 시간을 구할 때 쓴다: $e^{-t/\tau} = \tfrac12$이면 $t = \tau\ln2 \approx 0.693\tau$. $\ln x$의 도함수는 $1/x$이다.
+
+@section A.4 | 복소수와 오일러 공식
+@sub 복소수의 계산
+@mn $j$를 곱하면 화살표가 90° 돌아간다: $j\cdot1 = j$ (90°), $j\cdot j = -1$ (180°), $j\cdot(-1) = -j$ (270°).
+$j^2 = -1$만 기억하면 복소수는 보통의 다항식처럼 계산한다.
+
+- 덧셈: $(a + jb) + (c + jd) = (a + c) + j(b + d)$
+- 곱셈: $(3 + j4)(1 + j) = 3 + 3j + 4j + 4j^2 = -1 + 7j$
+- 크기: $|3 + j4| = \sqrt{9 + 16} = 5$, 각도: $\tan^{-1}(4/3) \approx 53.1^\circ$
+
+@sub 오일러 공식
+지수함수, 삼각함수, 복소수를 하나로 잇는 공식이다.
+
+@keq A.4 | e^{j\theta} = \cos\theta + j\sin\theta
+
+$e^{j\theta}$는 크기가 1이고 각도가 $\theta$인 복소수, 즉 단위원 위의 점이다. $\theta = \omega t$로 놓으면 시간이 지남에 따라 원을 따라 도는 화살표가 되고, 그 실수부가 $\cos\omega t$이다. 이것이 7.3절 페이저의 근거다. 또 $\dfrac{d}{dt}e^{j\omega t} = j\omega\,e^{j\omega t}$이므로, 정현파를 미분하는 것은 $j\omega$를 곱하는 것과 같다.
+@endchapter

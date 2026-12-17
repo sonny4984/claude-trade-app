@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>기초 회로이론과 전자소자</title>
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-kr/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-kr/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/900.css">
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<style>
+:root{ --spot:#1f4e9c; --tint:#eaf0f9; --tint2:#f4f7fc; --ink:#1a1a1a; --gray:#666; }
+@page{ size:188mm 257mm; margin:21mm 18mm 19mm 18mm; }
+@page :right{ margin-left:18mm; margin-right:50mm;
+  @top-left{ content:string(section); font:500 7.6pt 'Noto Sans KR'; color:#555; vertical-align:bottom; padding-bottom:2.2mm; border-bottom:0.4pt solid #999; }
+  @top-right-corner{ content:counter(page); font:700 9pt 'Noto Sans KR'; color:var(--spot); vertical-align:bottom; text-align:right; padding-right:12mm; padding-bottom:2mm; border-bottom:0.4pt solid #999; }
+}
+@page :left{ margin-left:50mm; margin-right:18mm;
+  @top-left-corner{ content:counter(page); font:700 9pt 'Noto Sans KR'; color:var(--spot); vertical-align:bottom; text-align:left; padding-left:12mm; padding-bottom:2mm; border-bottom:0.4pt solid #999; }
+  @top-right{ content:string(chapter); font:500 7.6pt 'Noto Sans KR'; color:#555; vertical-align:bottom; text-align:right; padding-bottom:2.2mm; border-bottom:0.4pt solid #999; }
+}
+@page cover{ margin:0; @top-left{content:none} @top-right{content:none} @top-left-corner{content:none} @top-right-corner{content:none} }
+@page front{ @top-left{content:none} @top-right{content:none} @top-left-corner{content:none} @top-right-corner{content:none}
+  @bottom-center{ content:counter(page, lower-roman); font:400 8pt 'Noto Sans KR'; color:#777; } }
+.cover{ page:cover; }
+.front{ page:front; }
+.pagedjs_page:has(.opener) .pagedjs_margin-top .pagedjs_margin-content{ visibility:hidden; }
+.pagedjs_page:has(.opener) .pagedjs_margin-top > div{ border-bottom:none !important; }
+
+html{ font-size:9.5pt; }
+body{ font-family:'Noto Serif KR', serif; color:var(--ink); line-height:1.72; margin:0; -webkit-font-smoothing:antialiased; }
+p{ margin:0 0 0.5em; text-align:justify; word-break:normal; line-break:strict; orphans:2; widows:2; position:relative; }
+b{ font-weight:700; }
+.term{ color:var(--spot); }
+.en{ font-size:0.86em; color:#555; margin-left:1px; font-style:italic; font-family:'KaTeX_Main', serif; }
+.arr{ font-family:'Noto Sans KR'; }
+.katex{ font-size:1.08em; }
+.pb{ break-after:page; }
+
+/* ---------- 표지 ---------- */
+.cover{ width:188mm; height:257mm; position:relative; overflow:hidden; background:#fff; }
+.cover .band{ position:absolute; left:0; top:0; width:188mm; height:166mm; background:var(--spot); }
+.cover .grid{ position:absolute; left:0; top:0; width:188mm; height:166mm; opacity:.16; }
+.cover .tt{ position:absolute; left:18mm; top:62mm; color:#fff; font:900 31pt/1.25 'Noto Sans KR'; letter-spacing:-0.5pt; }
+.cover .st{ position:absolute; left:18mm; top:103mm; color:#dbe6f7; font:italic 12pt 'KaTeX_Main', serif; }
+.cover .ed{ position:absolute; left:18mm; top:30mm; color:#fff; font:700 9pt 'Noto Sans KR'; letter-spacing:3pt; border:1pt solid #fff; padding:1.2mm 3mm; }
+.cover .cv{ position:absolute; right:16mm; top:116mm; } .cover .cv svg{ width:60mm; height:auto; }
+.cover .low{ position:absolute; left:18mm; top:182mm; width:120mm; font:400 9.5pt/1.8 'Noto Sans KR'; color:#333; }
+.cover .low b{ color:var(--spot); }
+.cover .pub{ position:absolute; left:18mm; bottom:16mm; font:700 9pt 'Noto Sans KR'; color:var(--spot); letter-spacing:1pt; }
+.cover .pub span{ color:#888; font-weight:400; margin-left:3mm; }
+
+/* ---------- 머리말·차례 ---------- */
+.front h1, .tochead{ font:900 20pt 'Noto Sans KR'; color:var(--ink); margin:6mm 0 7mm; padding-bottom:3mm; border-bottom:2pt solid var(--spot); }
+.front h2{ font:700 11.5pt 'Noto Sans KR'; color:var(--spot); margin:5mm 0 2mm; }
+.toc{ page:front; break-before:page; }
+.toc ul{ list-style:none; padding:0; margin:0; }
+.toc li a{ display:flex; color:inherit; text-decoration:none; align-items:baseline; }
+.toc li a::after{ content:target-counter(attr(href), page); font-family:'Noto Sans KR'; }
+.toc .lead{ flex:1; border-bottom:0.6pt dotted #999; margin:0 2mm; transform:translateY(-2.5pt); }
+.toc .t1{ margin-top:4mm; font:700 10.5pt 'Noto Sans KR'; }
+.toc .t1 .tn{ color:var(--spot); width:15mm; }
+.toc .t1 a::after{ color:var(--spot); font-weight:700; }
+.toc .t2{ font-size:9.3pt; margin-left:15mm; line-height:1.85; }
+.toc .t2 .tn{ width:10mm; font-family:'Noto Sans KR'; color:#555; font-size:8.6pt; }
+.feat{ display:grid; grid-template-columns:30mm 1fr; gap:2.5mm 4mm; margin:3mm 0 4mm; }
+.feat .k{ font:700 8.8pt 'Noto Sans KR'; color:#fff; background:var(--spot); padding:1.5mm 2mm; text-align:center; align-self:start; }
+.feat .v{ font-size:9pt; line-height:1.6; }
+.plan{ width:100%; border-collapse:collapse; font-size:8.6pt; margin:2mm 0 3mm; }
+.plan th{ font:700 8.4pt 'Noto Sans KR'; background:var(--spot); color:#fff; padding:1.4mm 2mm; text-align:left; }
+.plan td{ border-bottom:0.5pt solid #bbb; padding:1.4mm 2mm; vertical-align:top; }
+.plan tr:nth-child(even) td{ background:var(--tint2); }
+
+/* ---------- 장 표제지 ---------- */
+.chapter{ break-before:page; }
+.opener{ position:relative; margin:0 0 6mm; padding-top:2mm; }
+.chlabel{ font:700 8pt 'Noto Sans KR'; letter-spacing:4pt; color:var(--spot); }
+.chnum{ font:900 64pt/0.95 'Noto Sans KR'; color:var(--spot); margin:1mm 0 3mm; }
+.chtitle{ font:900 22pt/1.25 'Noto Sans KR'; margin:0; string-set:chapter content(text); letter-spacing:-0.3pt; }
+.chen{ font:italic 11pt 'KaTeX_Main', serif; color:#666; margin-top:1.5mm; padding-bottom:4mm; border-bottom:2pt solid var(--spot); }
+.opener.small .chnum{ font-size:40pt; }
+.concepts{ position:absolute; width:34mm; top:0; font:400 7.6pt/1.5 'Noto Sans KR'; color:#333; }
+.pagedjs_right_page .concepts, .pagedjs_right_page .mn{ left:calc(100% + 6.5mm); }
+.pagedjs_left_page .concepts, .pagedjs_left_page .mn{ right:calc(100% + 6.5mm); text-align:right; }
+.concepts .ch{ font:700 8pt 'Noto Sans KR'; color:#fff; background:var(--spot); padding:1mm 2mm; margin-bottom:2mm; letter-spacing:1pt; }
+.concepts ul{ list-style:none; padding:0; margin:0; }
+.concepts li{ padding:1mm 0; border-bottom:0.4pt solid #ccd6e8; }
+.objectives{ background:var(--tint); padding:3mm 4mm 2.5mm; margin:0 0 5mm; border-top:1.5pt solid var(--spot); }
+.objectives .oh{ font:700 9pt 'Noto Sans KR'; color:var(--spot); margin-bottom:1mm; }
+.objectives ul{ margin:0; padding-left:4.5mm; font-size:9pt; line-height:1.6; }
+.objectives li::marker{ color:var(--spot); }
+.introh{ font:700 11pt 'Noto Sans KR'; color:var(--ink); margin:0 0 2mm; }
+
+/* ---------- 절·소절 ---------- */
+h2.sec{ font:700 13pt/1.35 'Noto Sans KR'; margin:7mm 0 3mm; padding-bottom:1.6mm; border-bottom:0.7pt solid var(--spot); string-set:section content(text); break-after:avoid; position:relative; }
+h2.sec .sno{ color:var(--spot); margin-right:1.5mm; }
+h3.sub{ font:700 10pt 'Noto Sans KR'; color:var(--spot); margin:4.5mm 0 1.5mm; break-after:avoid; position:relative; }
+.blist{ margin:0.2em 0 0.7em; padding-left:5mm; position:relative; }
+.blist li{ margin-bottom:0.25em; text-align:justify; }
+ul.blist li::marker{ color:var(--spot); }
+ol.blist li::marker{ font-family:'Noto Sans KR'; font-weight:700; color:var(--spot); font-size:0.9em; }
+
+/* ---------- 수식 ---------- */
+.eq{ display:flex; align-items:center; justify-content:center; margin:2.2mm 0 2.6mm; position:relative; break-inside:avoid; }
+.eq .em{ flex:1; text-align:center; }
+.eq .eno{ font-family:'KaTeX_Main', serif; font-size:9.5pt; color:var(--ink); margin-left:3mm; }
+.eq .katex-display{ margin:0; }
+.eq.key{ background:var(--tint); border-left:2.2pt solid var(--spot); padding:1.2mm 3mm; }
+
+/* ---------- 그림·표 ---------- */
+.fig{ margin:3.5mm 0 4mm; text-align:center; break-inside:avoid; position:relative; }
+.fig-row{ display:flex; justify-content:center; align-items:flex-end; gap:5mm; flex-wrap:wrap; }
+.fig svg{ max-width:100%; height:auto; overflow:visible; }
+figcaption{ font:400 8.2pt/1.5 'Noto Sans KR'; color:#333; margin-top:1.5mm; text-align:left; padding:0 4mm; }
+.flab{ font-weight:700; color:var(--spot); margin-right:1.5mm; }
+.tbl{ width:100%; border-collapse:collapse; margin:3mm 0 4mm; font-size:8.6pt; line-height:1.5; break-inside:avoid; position:relative; }
+.tbl caption{ font:400 8.2pt 'Noto Sans KR'; text-align:left; margin-bottom:1.5mm; caption-side:top; }
+.tbl thead th{ font:700 8.3pt 'Noto Sans KR'; background:var(--tint); border-top:1.2pt solid var(--ink); border-bottom:0.6pt solid var(--ink); padding:1.3mm 1.8mm; text-align:left; }
+.tbl td{ padding:1.2mm 1.8mm; border-bottom:0.4pt solid #bbb; vertical-align:top; }
+.tbl tbody tr:last-child td{ border-bottom:1.2pt solid var(--ink); }
+
+/* ---------- 여백 메모 ---------- */
+.mn{ display:none; position:absolute; top:0.2em; width:34mm; font:400 7.5pt/1.5 'Noto Sans KR'; color:#2b2b2b; text-indent:0; text-align:left; border-top:1pt solid var(--spot); padding-top:1mm; letter-spacing:-0.1pt; }
+
+/* ---------- 예제 ---------- */
+.example{ margin:5mm 0 4mm; border-top:1.6pt solid var(--spot); position:relative; }
+.exh{ break-after:avoid; display:inline-block; background:var(--spot); color:#fff; font:700 8.6pt 'Noto Sans KR'; padding:0.8mm 3mm 0.9mm; letter-spacing:0.5pt; }
+.exh .exn{ font-weight:900; margin-left:1.2mm; }
+.exb{ padding-top:2mm; }
+.exb p:last-child{ margin-bottom:1.5mm; }
+.sol{ border-top:0.5pt dashed #9fb3d6; padding-top:1.5mm; }
+.solh{ font:700 8.8pt 'Noto Sans KR'; color:var(--spot); margin-bottom:1mm; }
+.solh{ break-after:avoid; }
+.sol > :not(.solh):last-child::after{ content:'\25A0'; color:var(--spot); font-size:8pt; margin-left:2mm; }
+.sol > .fig:last-child::after, .sol > .eq:last-child::after{ content:none; }
+
+/* ---------- 연습 ---------- */
+.practice{ background:var(--tint2); border-left:2.2pt solid var(--spot); padding:2mm 4mm 2mm; margin:3mm 0 5mm; font-size:9.1pt; break-inside:avoid; position:relative; }
+.prh{ font:700 8.4pt 'Noto Sans KR'; color:var(--spot); letter-spacing:1pt; margin-bottom:1mm; }
+.prb p{ margin-bottom:0.3em; }
+.pans{ text-align:right; font-size:8.8pt; color:#333; margin-top:1mm; }
+.pans b{ font-family:'Noto Sans KR'; color:var(--spot); }
+
+/* ---------- 상자 ---------- */
+.kbox{ border:0.8pt solid var(--spot); margin:4mm 0; padding:0 4mm 2mm; break-inside:avoid; position:relative; }
+.kbh{ font:700 8.8pt 'Noto Sans KR'; color:var(--spot); background:var(--tint); margin:0 -4mm 2mm; padding:1.4mm 4mm; border-bottom:0.6pt solid var(--spot); }
+
+/* ---------- 장 끝 ---------- */
+h2.endh{ font:900 11.5pt 'Noto Sans KR'; color:#fff; background:var(--spot); padding:1.5mm 3.5mm; margin:8mm 0 3mm; break-after:avoid; }
+ul.summary{ list-style:none; padding:0; margin:0; }
+ul.summary li{ position:relative; padding-left:5mm; margin-bottom:1.3mm; text-align:justify; }
+ul.summary li::before{ content:''; position:absolute; left:0.5mm; top:0.55em; width:2.2mm; height:2.2mm; border:0.8pt solid var(--spot); }
+ol.review{ padding-left:6mm; margin:0; }
+ol.review > li{ margin-bottom:2mm; break-inside:avoid; }
+ol.review > li::marker{ font:700 9pt 'Noto Sans KR'; color:var(--spot); }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:0 4mm; font-size:9pt; }
+.rans{ font:400 8.4pt 'Noto Sans KR'; color:#333; border-top:0.5pt solid #999; padding-top:1.5mm; margin-top:2mm; }
+.psec{ font:700 9pt 'Noto Sans KR'; color:var(--spot); margin:4mm 0 1.5mm; padding-bottom:0.8mm; border-bottom:0.4pt solid #9fb3d6; break-after:avoid; }
+.prob{ margin:0 0 2mm; padding-left:7mm; text-indent:-7mm; text-align:justify; break-inside:avoid; }
+.pno{ font:700 9pt 'Noto Sans KR'; color:var(--spot); display:inline-block; width:7mm; text-indent:0; }
+.problems .fig{ margin:1mm 0 3mm; }
+.ansch{ font:700 10pt 'Noto Sans KR'; color:var(--spot); margin:4mm 0 1.5mm; border-bottom:0.6pt solid var(--spot); }
+.anslist{ column-count:2; column-gap:6mm; font-size:8.7pt; line-height:1.55; }
+.ai{ break-inside:avoid; margin-bottom:1.3mm; }
+.ai b{ font-family:'Noto Sans KR'; color:var(--spot); margin-right:1.5mm; }
+.ready .mn{ display:block; }
+</style>
+<script>
+window.PagedConfig = { auto: false };
+</script>
+<script src="node_modules/pagedjs/dist/paged.polyfill.js"></script>
+<script>
+window.addEventListener('load', async () => {
+  await document.fonts.ready;
+  await new Promise(r => setTimeout(r, 300));
+  await document.fonts.ready;
+  await window.PagedPolyfill.preview();
+  document.body.classList.add('ready');
+  await new Promise(r => setTimeout(r, 50));
+  document.querySelectorAll('.pagedjs_page').forEach(pg => {
+    const area = pg.querySelector('.pagedjs_page_content');
+    if (!area) return;
+    const ab = area.getBoundingClientRect();
+    const notes = [...pg.querySelectorAll('.mn')].map(n => ({ n, def: parseFloat(getComputedStyle(n).top) || 0 }));
+    notes.forEach(o => { o.n.style.top = '-3000px'; });
+    notes.forEach(o => { const r = o.n.getBoundingClientRect(); o.h = r.height; o.cb = r.top + 3000; o.top0 = o.cb + o.def; });
+    notes.sort((a, b) => a.top0 - b.top0);
+    let prev = -1e9;
+    for (const o of notes) { let t = o.top0; if (t < prev + 7) t = prev + 7; o.t = t; prev = t + o.h; }
+    let limit = ab.bottom;
+    for (let k = notes.length - 1; k >= 0; k--) { const o = notes[k]; if (o.t + o.h > limit) o.t = limit - o.h; limit = o.t - 7; }
+    notes.forEach(o => { o.n.style.top = (o.t - o.cb) + 'px'; });
+  });
+  window.__paged_done = true;
+});
+</script>
+</head><body>
