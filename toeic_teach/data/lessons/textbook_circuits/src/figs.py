@@ -617,7 +617,7 @@ def rc_dis():
     c.wire((0, 0), (1, 0)); c.switch((1, 0), (2.2, 0)); c.text((1.6, 0), '*t* = 0', dy=-22, size=12)
     c.wire((2.2, 0), (3, 0)); c.R((3, 0), (3, 2), '*R*'); c.wire((3, 2), (0, 2))
     c.arrow((3, 0.05), (3, 0.55), '*i*', side='l')
-    return c.svg(0.8)
+    return c.svg(0.95)
 
 @fig
 def rc_decay():
@@ -937,7 +937,7 @@ def halfwave():
 
 @fig
 def transistor():
-    s = _svg(330, 150, 0.8)
+    s = _svg(330, 150, 0.95)
     s += f'<rect x="20" y="40" width="70" height="50" fill="#fff" stroke="{INK}"/><rect x="90" y="40" width="30" height="50" fill="{SPOT}" fill-opacity=".14" stroke="{INK}"/><rect x="120" y="40" width="70" height="50" fill="#fff" stroke="{INK}"/>'
     s += _t(55, 70, 'n', 'middle', 14) + _t(105, 70, 'p', 'middle', 14) + _t(155, 70, 'n', 'middle', 14)
     s += f'<path d="M55,90 L55,112 M105,90 L105,112 M155,90 L155,112" stroke="{INK}"/>'
@@ -995,4 +995,343 @@ def unit_circle():
     s += _t(px - 6, (py + oy) / 2 + 4, 'sin *h*', 'end', 12, INK) + _t(ox + R + 6, oy - 30, '호 *h*', 'start', 12, SPOT)
     s += f'<path d="M{ox+30},{oy} A30,30 0 0 0 {ox+30*math.cos(h):.1f},{oy-30*math.sin(h):.1f}" fill="none" stroke="{INK}"/>' + _t(ox + 36, oy - 6, '*h*', 'start', 12)
     s += _t(80, oy - 60, '1', 'middle', 12)
+    return s + '</svg>'
+
+# ------------------------------------------------------------------ 5장 (전기장·자기장)
+def _ar(x1, y1, x2, y2, color=INK, w=1.4, head=7):
+    a = math.atan2(y2 - y1, x2 - x1)
+    hx1, hy1 = x2 - head * math.cos(a - 0.4), y2 - head * math.sin(a - 0.4)
+    hx2, hy2 = x2 - head * math.cos(a + 0.4), y2 - head * math.sin(a + 0.4)
+    return (f'<path d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}" stroke="{color}" stroke-width="{w}" fill="none"/>'
+            f'<path d="M{x2:.1f},{y2:.1f} L{hx1:.1f},{hy1:.1f} L{hx2:.1f},{hy2:.1f} Z" fill="{color}"/>')
+
+def _chg(x, y, sgn, r=15, lab=None):
+    fill = SPOT if sgn == '+' else '#fff'
+    tc = '#fff' if sgn == '+' else INK
+    s = f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{SPOT if sgn == "+" else INK}" stroke-width="1.5"/>'
+    s += _t(x, y + 6, '+' if sgn == '+' else '−', 'middle', 18, tc)
+    if lab:
+        s += _t(x, y + r + 17, lab, 'middle', 12)
+    return s
+
+@fig
+def coulomb():
+    def one(sa, sb, rep):
+        s = _svg(240, 104, 0.78)
+        s += _chg(80, 40, sa, lab='*q*_{1}') + _chg(160, 40, sb, lab='*q*_{2}')
+        if rep:
+            s += _ar(62, 40, 22, 40, SPOT, 2) + _ar(178, 40, 218, 40, SPOT, 2)
+            s += _t(30, 30, '*F*', 'middle', 13, SPOT) + _t(210, 30, '*F*', 'middle', 13, SPOT)
+        else:
+            s += _ar(97, 40, 115, 40, SPOT, 2) + _ar(143, 40, 125, 40, SPOT, 2)
+        s += f'<path d="M80,94 L160,94 M80,89 L80,99 M160,89 L160,99" stroke="#777"/>' + _t(120, 90, '*r*', 'middle', 12, '#555')
+        return s + '</svg>'
+    return row(sub(one('+', '+', True), '(a) 척력'), sub(one('+', '−', False), '(b) 인력'))
+
+@fig
+def field_lines():
+    def radial(sgn):
+        s = _svg(150, 150, 0.7)
+        cx = cy = 75
+        for k in range(8):
+            a = k * math.pi / 4 + math.pi / 8
+            x1, y1 = cx + 22 * math.cos(a), cy + 22 * math.sin(a)
+            x2, y2 = cx + 68 * math.cos(a), cy + 68 * math.sin(a)
+            s += _ar(x1, y1, x2, y2, INK, 1.2) if sgn == '+' else _ar(x2, y2, x1, y1, INK, 1.2)
+        return s + _chg(cx, cy, sgn) + '</svg>'
+    s = _svg(200, 150, 0.7)
+    s += f'<rect x="30" y="22" width="140" height="7" fill="{SPOT}"/><rect x="30" y="121" width="140" height="7" fill="{INK}"/>'
+    for k in range(6):
+        x = 42 + k * 23
+        s += _t(x, 16, '+', 'middle', 13, SPOT) + _t(x, 144, '−', 'middle', 13)
+        s += _ar(x, 33, x, 116, SPOT, 1.2)
+    s += _t(184, 80, '*E*', 'start', 14, SPOT)
+    s += f'<path d="M14,29 L14,121 M9,29 L19,29 M9,121 L19,121" stroke="#777"/>' + _t(8, 80, '*d*', 'end', 13, '#555')
+    s += '</svg>'
+    return row(sub(radial('+'), '(a)'), sub(radial('−'), '(b)'), sub(s, '(c)'))
+
+@fig
+def wire_field():
+    s = _svg(200, 200, 0.75)
+    cx = 100
+    s += f'<path d="M{cx},190 L{cx},12" stroke="{INK}" stroke-width="2.6"/>'
+    s += _ar(cx, 40, cx, 14, INK, 2.6, 9) + _t(cx + 8, 26, '*I*', 'start', 14)
+    for y, rx in ((70, 44), (110, 66), (150, 86)):
+        ry = rx * 0.3
+        s += f'<path d="M{cx-rx},{y} A{rx},{ry} 0 0 0 {cx+rx},{y}" fill="none" stroke="{SPOT}" stroke-width="1.5"/>'
+        s += f'<path d="M{cx+rx},{y} A{rx},{ry} 0 0 0 {cx-rx},{y}" fill="none" stroke="{SPOT}" stroke-width="1.2" stroke-dasharray="3,3"/>'
+        px, py = cx + 0.6 * rx, y + 0.8 * ry
+        dx, dy = 0.8 * rx, -0.6 * ry; n = math.hypot(dx, dy); dx, dy = dx / n, dy / n
+        s += _ar(px - 6 * dx, py - 6 * dy, px + 4 * dx, py + 4 * dy, SPOT, 1.5, 8)
+    s += _t(cx + 90, 150, '*B*', 'start', 14, SPOT)
+    s += '</svg>'
+    # 솔레노이드
+    t = _svg(300, 230, 0.75)
+    x0, x1, cy, r = 70, 230, 115, 34
+    # 바깥 자기력선
+    for k, h in ((1, 118), (1, 150)):
+        t += f'<path d="M{x1},{cy} C{x1+70},{cy-h} {x0-70},{cy-h} {x0},{cy}" fill="none" stroke="{SPOT}" stroke-width="1.1" stroke-dasharray="4,3"/>'
+        t += f'<path d="M{x1},{cy} C{x1+70},{cy+h} {x0-70},{cy+h} {x0},{cy}" fill="none" stroke="{SPOT}" stroke-width="1.1" stroke-dasharray="4,3"/>'
+    for k in range(9):
+        x = x0 + 8 + k * 18
+        t += f'<path d="M{x},{cy-r} C{x+8},{cy-r} {x+8},{cy+r} {x},{cy+r}" fill="none" stroke="{INK}" stroke-width="1.8"/>'
+        t += f'<path d="M{x},{cy+r} C{x-6},{cy+r} {x+12},{cy-r} {x+18},{cy-r}" fill="none" stroke="#999" stroke-width="1"/>'
+    for dy in (-14, 0, 14):
+        t += _ar(x0 - 10, cy + dy, x1 + 14, cy + dy, SPOT, 1.4)
+    t += _t(x1 + 30, cy + 5, 'N', 'start', 16, SPOT) + _t(x0 - 26, cy + 5, 'S', 'end', 16, SPOT)
+    for k, h in ((1, 118), (1, 150)):
+        ytop = cy - 0.75 * h
+        t += _ar(156, ytop, 144, ytop, SPOT, 1.1, 7)
+    t += '</svg>'
+    return row(sub(s, '(a) 직선 도선'), sub(t, '(b) 코일'))
+
+@fig
+def faraday():
+    s = _svg(380, 190, 0.78)
+    # 자석
+    s += f'<rect x="20" y="60" width="50" height="34" fill="#fff" stroke="{INK}" stroke-width="1.4"/><rect x="70" y="60" width="50" height="34" fill="{SPOT}" fill-opacity=".85" stroke="{INK}" stroke-width="1.4"/>'
+    s += _t(45, 83, 'S', 'middle', 15) + _t(95, 83, 'N', 'middle', 15, '#fff')
+    s += _ar(70, 112, 122, 112, SPOT, 2) + _t(96, 130, '이동', 'middle', 11, SPOT)
+    # 코일
+    x0, cy, r = 160, 77, 30
+    for k in range(7):
+        x = x0 + k * 20
+        s += f'<path d="M{x},{cy-r} C{x+9},{cy-r} {x+9},{cy+r} {x},{cy+r}" fill="none" stroke="{INK}" stroke-width="1.8"/>'
+        s += f'<path d="M{x},{cy+r} C{x-6},{cy+r} {x+14},{cy-r} {x+20},{cy-r}" fill="none" stroke="#999" stroke-width="1"/>'
+    xe = x0 + 140
+    s += f'<path d="M{x0},{cy+r} L{x0},160 L{(x0+xe)/2-18},160 M{(x0+xe)/2+18},160 L{xe},160 L{xe},{cy-r}" fill="none" stroke="{INK}" stroke-width="1.4"/>'
+    gx = (x0 + xe) / 2
+    s += f'<circle cx="{gx}" cy="160" r="18" fill="#fff" stroke="{INK}" stroke-width="1.4"/><path d="M{gx},168 L{gx+8},150" stroke="{SPOT}" stroke-width="1.6"/>'
+    s += _t(gx, 190, '전류계', 'middle', 11)
+    s += _ar(x0, 118, x0, 145, SPOT, 1.8, 7) + _t(x0 + 8, 136, '유도 전류', 'start', 10.5, SPOT)
+    s += _t(x0 + 70, 32, '코일 (감은 수 *N*)', 'middle', 11.5)
+    return s + '</svg>'
+
+@fig
+def transformer():
+    s = _svg(360, 180, 0.8)
+    s += f'<path d="M110,30 H250 V150 H110 Z M135,55 H225 V125 H135 Z" fill="#d9d9d9" fill-rule="evenodd" stroke="{INK}" stroke-width="1.2"/>'
+    s += f'<rect x="122" y="66" width="116" height="48" rx="10" fill="none" stroke="{SPOT}" stroke-width="1.3" stroke-dasharray="5,3"/>'
+    s += _ar(200, 66, 214, 66, SPOT, 1.3, 7) + _t(180, 98, 'Φ', 'middle', 15, SPOT)
+    for side, xL in (('L', 110), ('R', 225)):
+        for k in range(5):
+            y = 62 + k * 13
+            s += f'<path d="M{xL-8},{y} L{xL+33},{y+6}" stroke="{INK}" stroke-width="2"/>'
+    s += f'<path d="M102,62 H40 M102,114 H40" stroke="{INK}" stroke-width="1.4"/><circle cx="40" cy="62" r="3" fill="#fff" stroke="{INK}"/><circle cx="40" cy="114" r="3" fill="#fff" stroke="{INK}"/>'
+    s += f'<path d="M258,62 H320 M258,120 H320" stroke="{INK}" stroke-width="1.4"/><circle cx="320" cy="62" r="3" fill="#fff" stroke="{INK}"/><circle cx="320" cy="120" r="3" fill="#fff" stroke="{INK}"/>'
+    s += _t(30, 93, '*v*_{1}', 'end', 13) + _t(330, 96, '*v*_{2}', 'start', 13)
+    s += _t(85, 145, '1차 *N*_{1}', 'middle', 12) + _t(285, 145, '2차 *N*_{2}', 'middle', 12)
+    s += _t(180, 172, '철심', 'middle', 11, '#555')
+    return s + '</svg>'
+
+@fig
+def em_wave():
+    s = _svg(420, 210, 0.8)
+    x0, x1, cy = 40, 360, 100
+    L = 150
+    kx, ky = -0.55, 0.45
+    for t in range(0, 301, 12):
+        b = 42 * math.sin(2 * math.pi * t / L)
+        s += f'<path d="M{x0+t},{cy} L{x0+t+kx*b:.1f},{cy+ky*b:.1f}" stroke="#999" stroke-width="0.6"/>'
+        e = 55 * math.sin(2 * math.pi * t / L)
+        s += f'<path d="M{x0+t},{cy} L{x0+t},{cy-e:.1f}" stroke="{SPOT}" stroke-width="0.6" opacity=".6"/>'
+    pb = ' L'.join(f'{x0 + t + kx*42*math.sin(2*math.pi*t/L):.1f},{cy + ky*42*math.sin(2*math.pi*t/L):.1f}' for t in range(0, 301, 3))
+    s += f'<path d="M{pb}" fill="none" stroke="{INK}" stroke-width="1.5"/>'
+    pe = ' L'.join(f'{x0 + t:.1f},{cy - 55 * math.sin(2 * math.pi * t / L):.1f}' for t in range(0, 301, 3))
+    s += f'<path d="M{pe}" fill="none" stroke="{SPOT}" stroke-width="2"/>'
+    s += _ar(x0, cy, x1 + 40, cy, INK, 1.2) + _t(x1 + 50, cy - 24, '진행 방향 (속력 *c*)', 'end', 11)
+    s += _t(x0 + 20, 40, '전기장 *E*', 'end', 12, SPOT) + _t(x0 + 10, cy + 40, '자기장 *B*', 'end', 12)
+    s += f'<path d="M{x0+37.5},18 L{x0+187.5},18 M{x0+37.5},13 L{x0+37.5},23 M{x0+187.5},13 L{x0+187.5},23" stroke="#777"/>' + _t(x0 + 112, 12, '파장 λ', 'middle', 12)
+    return s + '</svg>'
+
+# ------------------------------------------------------------------ 10장 (디지털 논리)
+def _gate(kind, x, y, h=36, w=44):
+    """x = 몸통 왼쪽, y = 가운데. 반환: (svg, [입력 접점들], 출력 접점)"""
+    s = ''
+    base = kind.replace('N', '', 1) if kind in ('NAND', 'NOR') else kind
+    bub = kind in ('NOT', 'NAND', 'NOR')
+    st = f'fill="#fff" stroke="{INK}" stroke-width="1.6"'
+    if base == 'NOT':
+        s += f'<path d="M{x},{y-h/2} L{x+w*0.75},{y} L{x},{y+h/2} Z" {st}/>'
+        out = x + w * 0.75; ins = [(x, y)]
+    elif base == 'AND':
+        L = w - h / 2
+        s += f'<path d="M{x},{y-h/2} H{x+L} A{h/2},{h/2} 0 0 1 {x+L},{y+h/2} H{x} Z" {st}/>'
+        out = x + w; ins = [(x, y - h / 4), (x, y + h / 4)]
+    else:  # OR, XOR
+        s += f'<path d="M{x},{y-h/2} Q{x+0.6*w},{y-h/2} {x+w},{y} Q{x+0.6*w},{y+h/2} {x},{y+h/2} Q{x+12},{y} {x},{y-h/2} Z" {st}/>'
+        if base == 'XOR':
+            s += f'<path d="M{x-7},{y-h/2} Q{x+5},{y} {x-7},{y+h/2}" fill="none" stroke="{INK}" stroke-width="1.6"/>'
+        out = x + w; ins = [(x + 4.5, y - h / 4), (x + 4.5, y + h / 4)]
+        if base == 'XOR':
+            ins = [(x - 2.5, y - h / 4), (x - 2.5, y + h / 4)]
+    if bub:
+        s += f'<circle cx="{out+4.5}" cy="{y}" r="4.2" fill="#fff" stroke="{INK}" stroke-width="1.5"/>'
+        out += 9
+    return s, ins, (out, y)
+
+def _ln(*pts, color=INK, w=1.4):
+    return f'<path d="M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + f'" fill="none" stroke="{color}" stroke-width="{w}"/>'
+
+def _jd(x, y):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.8" fill="{INK}"/>'
+
+@fig
+def gates():
+    s = _svg(480, 230, 0.8)
+    for k, kind in enumerate(['NOT', 'AND', 'OR', 'NAND', 'NOR', 'XOR']):
+        cx = 30 + (k % 3) * 160; cy = 55 + (k // 3) * 110
+        g, ins, out = _gate(kind, cx + 30, cy)
+        s += g
+        labs = ['*A*'] if kind == 'NOT' else ['*A*', '*B*']
+        for (ix, iy), lb in zip(ins, labs):
+            s += _ln((cx + 4, iy), (ix, iy)) + _t(cx, iy + 4, lb, 'end', 12)
+        s += _ln(out, (out[0] + 18, out[1])) + _t(out[0] + 22, out[1] + 4, '*Y*', 'start', 12)
+        s += _t(cx + 52, cy + 44, kind, 'middle', 12.5, SPOT)
+    return s + '</svg>'
+
+@fig
+def ana_dig():
+    p = Plot((0, 6), (-1.3, 1.5), W=250, H=140, xlabel='*t*', ylabel='*v*')
+    p.axes(); p.curve(lambda t: 0.8 * math.sin(1.3 * t) + 0.35 * math.sin(3.1 * t + 0.5), width=1.8)
+    def dig(t):
+        bits = [1, 0, 1, 1, 0, 1]
+        return 3.3 if bits[min(int(t), 5)] else 0
+    q = Plot((0, 6), (-0.4, 4.4), W=250, H=140, xlabel='*t*', ylabel='*v*')
+    q.axes()
+    pts = []
+    bits = [1, 0, 1, 1, 0, 1]
+    for k, b in enumerate(bits):
+        v = 3.3 if b else 0
+        pts += [(k, v), (k + 1, v)]
+    d = 'M' + ' L'.join(f'{q.X(x):.1f},{q.Y(y):.1f}' for x, y in pts)
+    q.parts.append(f'<path d="{d}" fill="none" stroke="{SPOT}" stroke-width="2"/>')
+    q.line((0, 2), (6, 2)); q.line((0, 0.8), (6, 0.8))
+    q.ytick(3.3, '3.3'); q.ytick(2, '2'); q.ytick(0.8, '0.8')
+    for k, b in enumerate(bits):
+        q.text((k + 0.5, 3.75), str(b), size=12, color=SPOT)
+    return row(sub(p.svg(0.8), '(a)'), sub(q.svg(0.8), '(b)'))
+
+@fig
+def switch_logic():
+    a = Circ(4, 2)
+    a.bat((0, 2), (0, 0), '', side='l'); a.switch((0, 0), (2, 0), '*A*', side='u'); a.switch((2, 0), (4, 0), '*B*', side='u')
+    a.lamp((4, 0), (4, 2)); a.wire((4, 2), (0, 2))
+    b = Circ(4, 3)
+    b.bat((0, 3), (0, 1), '', side='l'); b.wire((0, 1), (1, 1)); b.switch((1, 1), (3, 1), '*A*', side='d')
+    b.wire((1, 1), (1, 0)); b.switch((1, 0), (3, 0), '*B*', side='u'); b.wire((3, 0), (3, 1)); b.wire((3, 1), (4, 1))
+    b.dot((1, 1)); b.dot((3, 1))
+    b.lamp((4, 1), (4, 3)); b.wire((4, 3), (0, 3))
+    return row(sub(a.svg(0.72), '(a) AND'), sub(b.svg(0.72), '(b) OR'))
+
+@fig
+def nand_switch():
+    c = Circ(3, 4)
+    c.term((1, 0), '5 V', side='r')
+    c.R((1, 0), (1, 1.4), '*R*', side='l')
+    c.wire((1, 1.4), (2.6, 1.4)); c.dot((1, 1.4)); c.term((2.6, 1.4), '출력 *Y*', side='r')
+    c.switch((1, 1.4), (1, 2.7), '*A*', side='l'); c.switch((1, 2.7), (1, 4), '*B*', side='l')
+    c.gnd((1, 4))
+    return c.svg(0.75)
+
+@fig
+def half_adder():
+    s = _svg(330, 150, 0.8)
+    g1, i1, o1 = _gate('XOR', 170, 40)
+    g2, i2, o2 = _gate('AND', 170, 110)
+    s += g1 + g2
+    ya, yb = i1[0][1], i1[1][1]
+    s += _ln((40, ya), i1[0]) + _ln((40, yb), i1[1])
+    s += _ln((90, ya), (90, i2[0][1]), i2[0]) + _ln((120, yb), (120, i2[1][1]), i2[1])
+    s += _jd(90, ya) + _jd(120, yb)
+    s += _t(34, ya + 4, '*A*', 'end', 13) + _t(34, yb + 4, '*B*', 'end', 13)
+    s += _ln(o1, (o1[0] + 40, o1[1])) + _t(o1[0] + 46, o1[1] + 5, '합 *S*', 'start', 13)
+    s += _ln(o2, (o2[0] + 40, o2[1])) + _t(o2[0] + 46, o2[1] + 5, '올림 *C*', 'start', 13)
+    s += _t(192, 74, 'XOR', 'middle', 10.5, SPOT) + _t(192, 144, 'AND', 'middle', 10.5, SPOT)
+    return s + '</svg>'
+
+@fig
+def sr_latch():
+    s = _svg(340, 190, 0.8)
+    g1, i1, o1 = _gate('NOR', 150, 50)
+    g2, i2, o2 = _gate('NOR', 150, 140)
+    s += g1 + g2
+    # 외부 입력
+    s += _ln((50, i1[0][1]), i1[0]) + _t(44, i1[0][1] + 4, '*R*', 'end', 13)
+    s += _ln((50, i2[1][1]), i2[1]) + _t(44, i2[1][1] + 4, '*S*', 'end', 13)
+    # 출력
+    s += _ln(o1, (o1[0] + 70, o1[1])) + _t(o1[0] + 76, o1[1] + 5, '*Q*', 'start', 14)
+    s += _ln(o2, (o2[0] + 70, o2[1])) + _t(o2[0] + 76, o2[1] + 5, '*Q*', 'start', 14) + f'<path d="M{o2[0]+76},{o2[1]-9} h9" stroke="{INK}"/>'
+    # 되먹임 (엇갈림)
+    xq, xn = o1[0] + 30, o2[0] + 30
+    s += _jd(xq, o1[1]) + _jd(xn, o2[1])
+    s += _ln((xq, o1[1]), (xq, 78), (110, 112), (110, i2[0][1]), i2[0], color=SPOT)
+    s += _ln((xn, o2[1]), (xn, 112), (125, 78), (125, i1[1][1]), i1[1], color=SPOT)
+    return s + '</svg>'
+
+# ------------------------------------------------------------------ 부록 A.5~A.6
+@fig
+def normal_dist():
+    f = lambda x: math.exp(-x * x / 2)
+    p = Plot((-3.6, 3.6), (0, 1.25), W=330, H=170, xlabel='', ylabel='', origin_label=False)
+    def band(a, b, op):
+        pts = [(a, 0)] + [(a + (b - a) * k / 80, f(a + (b - a) * k / 80)) for k in range(81)] + [(b, 0)]
+        d = 'M' + ' L'.join(f'{p.X(x):.1f},{p.Y(y):.1f}' for x, y in pts) + ' Z'
+        p.parts.append(f'<path d="{d}" fill="{SPOT}" fill-opacity="{op}" stroke="none"/>')
+    band(-2, 2, 0.12); band(-1, 1, 0.22)
+    p.parts.append(f'<path d="M{p.X(-3.6)},{p.Y(0)} L{p.X(3.6)},{p.Y(0)}" stroke="{INK}"/>')
+    p.curve(f, x_from=-3.5, x_to=3.5, width=1.8)
+    for k, lab in ((-2, 'μ−2σ'), (-1, 'μ−σ'), (0, 'μ'), (1, 'μ+σ'), (2, 'μ+2σ')):
+        p.parts.append(f'<path d="M{p.X(k)},{p.Y(0)-3} L{p.X(k)},{p.Y(0)+3}" stroke="{INK}"/>')
+        p.text((k, 0), lab, dy=16, size=11)
+    p.text((0, 0.42), '68%', size=12, color=SPOT)
+    p.parts.append(_ar(p.X(-2), p.Y(1.12), p.X(2), p.Y(1.12), '#555', 1, 6) + _ar(p.X(2), p.Y(1.12), p.X(-2), p.Y(1.12), '#555', 1, 6))
+    p.text((0, 1.12), '약 95%', dy=-5, size=11, color='#555')
+    return p.svg(0.85)
+
+@fig
+def vec_prod():
+    s = _svg(220, 150, 0.8)
+    ox, oy = 30, 120
+    ax, ay = 190, 120
+    th = math.radians(40); L = 120
+    bx, by = ox + L * math.cos(th), oy - L * math.sin(th)
+    s += _ar(ox, oy, ax, ay, INK, 2) + _ar(ox, oy, bx, by, SPOT, 2)
+    s += _ln((bx, by), (bx, oy), color='#888', w=1).replace('stroke="#888"', 'stroke="#888" stroke-dasharray="4,3"')
+    s += f'<path d="M{ox},{oy+8} L{bx},{oy+8}" stroke="{SPOT}" stroke-width="3" opacity=".5"/>'
+    s += _t(ax, ay + 18, '**A**', 'end', 13) + _t(bx + 6, by, '**B**', 'start', 13, SPOT)
+    s += f'<path d="M{ox+28},{oy} A28,28 0 0 0 {ox+28*math.cos(th):.1f},{oy-28*math.sin(th):.1f}" fill="none" stroke="{INK}"/>' + _t(ox + 34, oy - 8, 'θ', 'start', 12)
+    s += _t((ox + bx) / 2, oy + 24, '|**B**|cos θ', 'middle', 11, SPOT)
+    s += '</svg>'
+    t = _svg(200, 150, 0.8)
+    ox, oy = 60, 110
+    t += _ar(ox, oy, ox + 120, oy, INK, 2) + _ar(ox, oy, ox + 55, oy - 35, SPOT, 2)
+    t += f'<path d="M{ox},{oy} L{ox+55},{oy-35} L{ox+175},{oy-35} L{ox+120},{oy} Z" fill="{SPOT}" fill-opacity=".08" stroke="none"/>'
+    t += _ar(ox, oy, ox, oy - 95, INK, 2.2)
+    t += _t(ox + 120, oy + 18, '**A**', 'middle', 13) + _t(ox + 62, oy - 40, '**B**', 'start', 13, SPOT) + _t(ox + 6, oy - 88, '**A** × **B**', 'start', 13)
+    t += '</svg>'
+    return row(sub(s, '(a) 내적'), sub(t, '(b) 외적'))
+
+# ------------------------------------------------------------------ 부록 B
+def _mono(x, y, s, a='middle', size=13, color=INK, w=400):
+    return f'<text x="{x}" y="{y}" text-anchor="{a}" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="{size}" font-weight="{w}" fill="{color}">{s}</text>'
+
+@fig
+def pointer_mem():
+    s = _svg(380, 150, 0.85)
+    def cell(x, val, addr, name, sub_=''):
+        r = f'<rect x="{x}" y="50" width="90" height="40" fill="#fff" stroke="{INK}" stroke-width="1.5"/>'
+        r += _mono(x + 45, 76, val, size=15, w=600)
+        r += _t(x + 45, 40, f'주소 {addr}', 'middle', 11, '#555')
+        r += _mono(x + 45, 110, name, size=14, w=600)
+        if sub_:
+            r += _mono(x + 45, 128, sub_, size=10.5, color='#555')
+        return r
+    # 메모리 칸 줄(옅게)
+    s += f'<rect x="20" y="50" width="340" height="40" fill="{SPOT}" fill-opacity=".05" stroke="#bbb" stroke-dasharray="3,3"/>'
+    s += cell(40, '10', 1000, 'a', '(= *p)')
+    s += cell(250, '1000', 2000, 'p', '(int *p)')
+    s += _ar(250, 70, 134, 70, SPOT, 2, 8)
+    s += _t(192, 63, '가리킨다', 'middle', 11, SPOT)
+    s += _mono(192, 86, 'p = &amp;a', size=11, color=SPOT)
     return s + '</svg>'

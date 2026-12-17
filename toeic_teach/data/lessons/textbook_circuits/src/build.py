@@ -10,15 +10,32 @@ def mathtok(tex, display=False):
     MATH.append({'tex': tex, 'display': display})
     return f'\x00M{len(MATH)-1}\x00'
 
+CODES = []
+INDEX = {}     # ko -> (id, en)
+_ixn = [0]
+
+def _term(ko, en=None):
+    _ixn[0] += 1
+    iid = f'ix{_ixn[0]}'
+    key = re.sub(r'<[^>]+>', '', ko)
+    if key not in INDEX and not key.startswith('\x00'):
+        INDEX[key] = (iid, en)
+    e = f'<span class="en">({en})</span>' if en else ''
+    return f'<b class="term" id="{iid}">{ko}</b>{e}'
+
 def inline(s):
-    # 수식 먼저 빼기
+    # 코드 → 수식 순서로 빼기
+    def ctok(m):
+        CODES.append(m.group(1)); return f'\x01C{len(CODES)-1}\x01'
+    s = re.sub(r'`([^`]+)`', ctok, s)
     s = re.sub(r'\$([^$]+)\$', lambda m: mathtok(m.group(1)), s)
     s = html.escape(s, quote=False).replace('&lt;br&gt;', '<br>')
-    s = re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', r'<b class="term">\1</b><span class="en">(\2)</span>', s)
-    s = re.sub(r'\[\[([^\]]+)\]\]', r'<b class="term">\1</b>', s)
+    s = re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', lambda m: _term(m.group(1), m.group(2)), s)
+    s = re.sub(r'\[\[([^\]]+)\]\]', lambda m: _term(m.group(1)), s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'(?<![\w*])\*([^*\s][^*]*?)\*(?!\*)', r'<i>\1</i>', s)
     s = s.replace('→', '<span class="arr">→</span>')
+    s = re.sub(r'\x01C(\d+)\x01', lambda m: f'<code>{html.escape(CODES[int(m.group(1))], quote=False)}</code>', s)
     return s
 
 ANSWERS = []   # (chapter, number, text)
@@ -216,6 +233,15 @@ def parse(text, chap):
                     out.append(f'<div class="prob"><span class="pno">{pn}.</span> {inline(body)}</div>')
             i += 1
             out.append('</div>')
+        elif cmd == 'prereq':
+            out.append(f'<div class="prereq"><span class="prh2">먼저 읽을 것</span> {inline(arg)}</div>')
+        elif cmd == 'code':
+            buf = []
+            while not lines[i].startswith('@endcode'):
+                buf.append(lines[i].rstrip()); i += 1
+            i += 1
+            cap = f'<figcaption><span class="flab">코드 {args[0]}</span> {inline(args[1]) if len(args) > 1 else ""}</figcaption>'
+            out.append(attach_mn(f'<figure class="code">{cap}<pre>{html.escape(chr(10).join(buf), quote=False)}</pre></figure>'))
         elif cmd == 'pagebreak':
             out.append('<div class="pb"></div>')
         elif cmd == 'raw':
@@ -234,12 +260,15 @@ def toc_html():
     rows = []
     for lv, n, t, sid in TOC:
         if lv == 1:
-            pre = f'부록 {n}' if not n.isdigit() else f'{n}장'
+            pre = f'{n}장' if n.isdigit() else (f'부록 {n}' if n else '')
             rows.append(f'<li class="t1"><a href="#{sid}"><span class="tn">{pre}</span><span class="tt">{inline(t)}</span><span class="lead"></span></a></li>')
         else:
             rows.append(f'<li class="t2"><a href="#{sid}"><span class="tn">{n}</span><span class="tt">{inline(t)}</span><span class="lead"></span></a></li>')
     return '<section class="toc" id="toc"><h1 class="tochead">차례</h1><ul>' + ''.join(rows) + '</ul></section>'
 
+
+def _key(c):
+    return (0, int(c)) if c.isdigit() else (1, c)
 
 def answers_html():
     from collections import defaultdict
@@ -247,25 +276,64 @@ def answers_html():
     for c, n, t in ANSWERS:
         by[c].append((n, t))
     s = ''
-    for c in sorted(by, key=lambda x: int(x)):
-        s += f'<div class="ansch">{c}장</div><div class="anslist">'
+    for c in sorted(by, key=_key):
+        lab = f'{c}장' if c.isdigit() else f'부록 {c}'
+        s += f'<div class="ansch">{lab}</div><div class="anslist">'
         s += ''.join(f'<div class="ai"><b>{c}.{n}</b> {inline(t)}</div>' for n, t in by[c])
         s += '</div>'
     return s
 
 
+CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
+BASE = {'ㄲ': 'ㄱ', 'ㄸ': 'ㄷ', 'ㅃ': 'ㅂ', 'ㅆ': 'ㅅ', 'ㅉ': 'ㅈ'}
+
+def _group(k):
+    ch = k[0]
+    if '가' <= ch <= '힣':
+        c = CHO[(ord(ch) - 0xAC00) // 588]
+        return BASE.get(c, c)
+    return 'A–Z'
+
+def index_html():
+    from collections import OrderedDict
+    order = ['A–Z'] + [c for c in CHO if c not in BASE]
+    groups = OrderedDict((g, []) for g in order)
+    for k, (iid, en) in INDEX.items():
+        groups[_group(k)].append((k, iid, en))
+    s = ''
+    for g, items in groups.items():
+        if not items:
+            continue
+        items.sort(key=lambda x: x[0].lower())
+        s += f'<div class="ixg"><div class="ixh">{g}</div>'
+        for k, iid, en in items:
+            e = f' <span class="ixen">{en}</span>' if en else ''
+            s += f'<div class="ixe"><span class="ixk">{k}</span>{e}<a class="ixp" href="#{iid}"></a></div>'
+        s += '</div>'
+    return s
+
+
+def _nat(f):
+    return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', f)]
+
 def main():
-    files = sys.argv[1:] or sorted(f for f in os.listdir(HERE) if re.match(r'ch\d+\.txt', f))
+    files = sys.argv[1:] or sorted((f for f in os.listdir(HERE) if re.match(r'ch\d+\.txt', f)), key=_nat)
     body = []
     for f in files:
-        chap = re.findall(r'\d+', f)[0] if f.startswith('ch') else f
+        chap = re.findall(r'\d+', f)[0]
         body.append(parse(open(os.path.join(HERE, f), encoding='utf-8').read(), chap))
-    if os.path.exists(os.path.join(HERE, 'apA.txt')):
-        body.append(parse(open(os.path.join(HERE, 'apA.txt'), encoding='utf-8').read(), 'A'))
+    for L in 'AB':
+        p = os.path.join(HERE, f'ap{L}.txt')
+        if os.path.exists(p):
+            body.append(parse(open(p, encoding='utf-8').read(), L))
     # 해답 부록
-    TOC.append((1, 'B', '연습문제 해답', 'apB'))
-    body.append('<section class="chapter appendix" id="apB"><div class="opener small"><div class="chlabel">APPENDIX</div><div class="chnum">B</div>'
+    TOC.append((1, 'C', '연습문제 해답', 'apC'))
+    body.append('<section class="chapter appendix" id="apC"><div class="opener small"><div class="chlabel">APPENDIX</div><div class="chnum">C</div>'
                 '<h1 class="chtitle">연습문제 해답</h1><div class="chen">Answers to Problems</div></div>' + answers_html() + '</section>')
+    # 찾아보기 (해답 생성 뒤에 만들어야 용어가 모두 모인다)
+    TOC.append((1, '', '찾아보기', 'index'))
+    body.append('<section class="chapter appendix" id="index"><div class="opener small ixop"><div class="chlabel">INDEX</div>'
+                '<h1 class="chtitle">찾아보기</h1><div class="chen">Index</div></div><div class="ixcols">' + index_html() + '</div></section>')
     cover = open(os.path.join(HERE, 'cover.html'), encoding='utf-8').read()
     cover = cover.replace('{{COVERSVG}}', FIGS['cover']())
     full = cover + toc_html() + '\n'.join(body)
@@ -276,7 +344,7 @@ def main():
     full = re.sub(r'\x00M(\d+)\x00', lambda m: rendered[int(m.group(1))], full)
     head = open(os.path.join(HERE, 'head.html'), encoding='utf-8').read()
     open(os.path.join(HERE, 'book.html'), 'w', encoding='utf-8').write(head + full + '</body></html>')
-    print('ok', len(MATH), 'math,', len(ANSWERS), 'answers')
+    print('ok', len(MATH), 'math,', len(ANSWERS), 'answers,', len(INDEX), 'index terms')
 
 if __name__ == '__main__':
     main()

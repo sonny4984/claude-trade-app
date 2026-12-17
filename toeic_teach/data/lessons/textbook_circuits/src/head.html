@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>기초 회로이론과 전자소자</title>
+<title>전자공학 기초</title>
 <link rel="stylesheet" href="node_modules/@fontsource/noto-serif-kr/400.css">
 <link rel="stylesheet" href="node_modules/@fontsource/noto-serif-kr/700.css">
 <link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/400.css">
@@ -19,13 +19,25 @@
   @top-left-corner{ content:counter(page); font:700 9pt 'Noto Sans KR'; color:var(--spot); vertical-align:bottom; text-align:left; padding-left:12mm; padding-bottom:2mm; border-bottom:0.4pt solid #999; }
   @top-right{ content:string(chapter); font:500 7.6pt 'Noto Sans KR'; color:#555; vertical-align:bottom; text-align:right; padding-bottom:2.2mm; border-bottom:0.4pt solid #999; }
 }
-@page cover{ margin:0; @top-left{content:none} @top-right{content:none} @top-left-corner{content:none} @top-right-corner{content:none} }
+@page :left{ @bottom-left{ content:counter(page); font:400 8pt 'Noto Sans KR'; color:#777; text-align:left; } }
+@page :right{ @bottom-right{ content:counter(page); font:400 8pt 'Noto Sans KR'; color:#777; text-align:right; } }
+@page cover{ margin:0; @top-left{content:none} @top-right{content:none} @top-left-corner{content:none} @top-right-corner{content:none} @bottom-left{content:none} @bottom-right{content:none} @bottom-center{content:none} }
 @page front{ @top-left{content:none} @top-right{content:none} @top-left-corner{content:none} @top-right-corner{content:none}
+  @bottom-left{content:none} @bottom-right{content:none}
   @bottom-center{ content:counter(page, lower-roman); font:400 8pt 'Noto Sans KR'; color:#777; } }
 .cover{ page:cover; }
 .front{ page:front; }
 .pagedjs_page:has(.opener) .pagedjs_margin-top .pagedjs_margin-content{ visibility:hidden; }
 .pagedjs_page:has(.opener) .pagedjs_margin-top > div{ border-bottom:none !important; }
+/* 쪽번호(아래)는 장 표제지에만, 빈 쪽은 머리글·쪽번호 모두 숨김 */
+.pagedjs_page:not(:has(.opener)) .pagedjs_margin-bottom-left .pagedjs_margin-content,
+.pagedjs_page:not(:has(.opener)) .pagedjs_margin-bottom-right .pagedjs_margin-content{ visibility:hidden; }
+.pagedjs_blank_page .pagedjs_margin-content{ visibility:hidden; }
+.pagedjs_blank_page .pagedjs_margin-top > div, .pagedjs_blank_page [class*="corner-holder"] > div{ border-bottom:none !important; }
+.pagedjs_page:has(.opener) .pagedjs_margin-top-left-corner-holder .pagedjs_margin-content,
+.pagedjs_page:has(.opener) .pagedjs_margin-top-right-corner-holder .pagedjs_margin-content{ visibility:hidden; }
+.pagedjs_page:has(.opener) .pagedjs_margin-top-left-corner-holder > div,
+.pagedjs_page:has(.opener) .pagedjs_margin-top-right-corner-holder > div{ border-bottom:none !important; }
 
 html{ font-size:9.5pt; }
 body{ font-family:'Noto Serif KR', serif; color:var(--ink); line-height:1.72; margin:0; -webkit-font-smoothing:antialiased; }
@@ -41,7 +53,9 @@ b{ font-weight:700; }
 .cover{ width:188mm; height:257mm; position:relative; overflow:hidden; background:#fff; }
 .cover .band{ position:absolute; left:0; top:0; width:188mm; height:166mm; background:var(--spot); }
 .cover .grid{ position:absolute; left:0; top:0; width:188mm; height:166mm; opacity:.16; }
-.cover .tt{ position:absolute; left:18mm; top:62mm; color:#fff; font:900 31pt/1.25 'Noto Sans KR'; letter-spacing:-0.5pt; }
+.cover .tt{ position:absolute; left:18mm; top:64mm; color:#fff; font:900 36pt/1.2 'Noto Sans KR'; letter-spacing:-0.5pt; }
+.cover .kw{ position:absolute; left:18mm; top:86mm; color:#fff; font:500 12.5pt 'Noto Sans KR'; letter-spacing:1pt; }
+.front ul.chg{ margin:0 0 3mm; padding-left:5mm; font-size:9pt; line-height:1.6; } .front ul.chg li{ margin-bottom:1mm; text-align:justify; } .front ul.chg li::marker{ color:var(--spot); }
 .cover .st{ position:absolute; left:18mm; top:103mm; color:#dbe6f7; font:italic 12pt 'KaTeX_Main', serif; }
 .cover .ed{ position:absolute; left:18mm; top:30mm; color:#fff; font:700 9pt 'Noto Sans KR'; letter-spacing:3pt; border:1pt solid #fff; padding:1.2mm 3mm; }
 .cover .cv{ position:absolute; right:16mm; top:116mm; } .cover .cv svg{ width:60mm; height:auto; }
@@ -63,7 +77,10 @@ b{ font-weight:700; }
 .toc .t1 a::after{ color:var(--spot); font-weight:700; }
 .toc .t2{ font-size:9.3pt; margin-left:15mm; line-height:1.85; }
 .toc .t2 .tn{ width:10mm; font-family:'Noto Sans KR'; color:#555; font-size:8.6pt; }
-.feat{ display:grid; grid-template-columns:30mm 1fr; gap:2.5mm 4mm; margin:3mm 0 4mm; }
+.feat{ margin:3mm 0 4mm; }
+.feat .fr{ display:flex; gap:4mm; margin-bottom:2.5mm; break-inside:avoid; }
+.feat .k{ flex:0 0 30mm; box-sizing:border-box; }
+.feat .v{ flex:1; }
 .feat .k{ font:700 8.8pt 'Noto Sans KR'; color:#fff; background:var(--spot); padding:1.5mm 2mm; text-align:center; align-self:start; }
 .feat .v{ font-size:9pt; line-height:1.6; }
 .plan{ width:100%; border-collapse:collapse; font-size:8.6pt; margin:2mm 0 3mm; }
@@ -72,7 +89,7 @@ b{ font-weight:700; }
 .plan tr:nth-child(even) td{ background:var(--tint2); }
 
 /* ---------- 장 표제지 ---------- */
-.chapter{ break-before:page; }
+.chapter{ break-before:right; }
 .opener{ position:relative; margin:0 0 6mm; padding-top:2mm; }
 .chlabel{ font:700 8pt 'Noto Sans KR'; letter-spacing:4pt; color:var(--spot); }
 .chnum{ font:900 64pt/0.95 'Noto Sans KR'; color:var(--spot); margin:1mm 0 3mm; }
@@ -164,6 +181,25 @@ ol.review > li::marker{ font:700 9pt 'Noto Sans KR'; color:var(--spot); }
 .ai{ break-inside:avoid; margin-bottom:1.3mm; }
 .ai b{ font-family:'Noto Sans KR'; color:var(--spot); margin-right:1.5mm; }
 .ready .mn{ display:block; }
+
+/* ---------- v2 추가 ---------- */
+.sol p, .sol li, .sol .blist li{ text-align:left; }
+.prereq{ font:400 8.4pt/1.5 'Noto Sans KR'; border:0.6pt solid var(--spot); padding:1.5mm 3mm; margin:0 0 4.5mm; color:#333; }
+.prereq .prh2{ font-weight:700; color:var(--spot); margin-right:2mm; letter-spacing:0.5pt; }
+code{ font-family:'JetBrains Mono','Noto Sans KR',monospace; font-size:0.86em; background:var(--tint2); padding:0 0.6mm; border-radius:0.4mm; }
+figure.code{ margin:3mm 0 4mm; break-inside:avoid; position:relative; }
+figure.code figcaption{ padding:0; margin:0 0 1.2mm; }
+figure.code pre{ font:400 7.9pt/1.6 'JetBrains Mono','Noto Sans KR',monospace; background:var(--tint2); border-left:2.2pt solid var(--spot); padding:2mm 3mm; margin:0; white-space:pre; overflow:hidden; }
+.ixop{ margin-bottom:4mm; }
+.ixop .chtitle{ margin-top:2mm; }
+.ixcols{ column-count:2; column-gap:7mm; font:400 8.3pt/1.5 'Noto Sans KR'; }
+.ixg{ margin-bottom:2.5mm; }
+.ixh{ font:900 10pt 'Noto Sans KR'; color:var(--spot); border-bottom:0.6pt solid var(--spot); margin:0 0 1mm; break-after:avoid; }
+.ixe{ padding-left:3mm; text-indent:-3mm; break-inside:avoid; }
+.ixk{ font-weight:500; }
+.ixen{ font:italic 0.92em 'KaTeX_Main', serif; color:#666; margin-left:1.2mm; }
+.ixp::after{ content:target-counter(attr(href), page); margin-left:1.6mm; color:var(--spot); font-weight:700; }
+.ixp{ text-decoration:none; }
 </style>
 <script>
 window.PagedConfig = { auto: false };

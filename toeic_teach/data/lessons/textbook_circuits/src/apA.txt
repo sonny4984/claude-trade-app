@@ -31,10 +31,11 @@ $f(x) = x^2$의 $x = 1$에서의 미분계수를 정의로 구하라.
 @table A.1 기본 미분 공식
 | 함수 | 도함수 | 쓰이는 곳 |
 | $x^n$ | $nx^{n-1}$ | 예제 1.2 |
-| $\sin x$ | $\cos x$ | 7.4절 (A.2에서 유도) |
-| $\cos x$ | $-\sin x$ | 7.4절 (A.2에서 유도) |
-| $e^x$ | $e^x$ | 6장 (A.3) |
+| $\sin x$ | $\cos x$ | 8.4절 (A.2에서 유도) |
+| $\cos x$ | $-\sin x$ | 8.4절 (A.2에서 유도) |
+| $e^x$ | $e^x$ | 7장 (A.3) |
 | $\ln x$ | $1/x$ | A.3 |
+| $1/x$ | $-1/x^2$ | 문제 A.2 |
 | $f(ax)$ | $a\,f'(ax)$ | $\sin\omega t$, $e^{-t/\tau}$ |
 @endtable
 
@@ -65,7 +66,7 @@ $$\begin{aligned}(\sin x)' &= \lim_{h\to0}\frac{\sin x\cos h + \cos x\sin h - \s
 $$\begin{aligned}(\cos x)' &= \lim_{h\to0}\frac{\cos x\cos h - \sin x\sin h - \cos x}{h}\\ &= \cos x\cdot\lim_{h\to0}\frac{\cos h - 1}{h} - \sin x\cdot\lim_{h\to0}\frac{\sin h}{h}\\ &= \cos x\cdot0 - \sin x\cdot1 = -\sin x\end{aligned}$$
 
 @box 정리
-$(\sin x)' = \cos x$, $(\cos x)' = -\sin x$. 정현파를 미분해도 정현파이며, 위상만 90° 앞선다. 그래서 커패시터와 인덕터가 있는 교류 회로에서도 모든 전압과 전류가 같은 주파수의 정현파로 남는다(7장).
+$(\sin x)' = \cos x$, $(\cos x)' = -\sin x$. 정현파를 미분해도 정현파이며, 위상만 90° 앞선다. 그래서 커패시터와 인덕터가 있는 교류 회로에서도 모든 전압과 전류가 같은 주파수의 정현파로 남는다(8장).
 @endbox
 
 @section A.3 | 지수함수와 자연로그
@@ -76,7 +77,7 @@ $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$. 정현파를 미분해도 정현파
 
 따라서 "변화 속도가 현재 값에 비례하는" 모든 현상, 즉 $\dfrac{dx}{dt} = a\,x$ 꼴의 식은 해가 $x = x_0e^{at}$이다. RC 방전($a = -1/RC$), 방사성 붕괴, 인구 증가가 모두 이 꼴이다.
 
-$e^x$의 역함수가 [[자연로그|natural logarithm]] $\ln x$이다. 즉 $e^{\ln x} = x$, $\ln e^x = x$이다. 예제 6.1처럼 지수식에서 시간을 구할 때 쓴다: $e^{-t/\tau} = \tfrac12$이면 $t = \tau\ln2 \approx 0.693\tau$. $\ln x$의 도함수는 $1/x$이다.
+$e^x$의 역함수가 [[자연로그|natural logarithm]] $\ln x$이다. 즉 $e^{\ln x} = x$, $\ln e^x = x$이다. 예제 7.1처럼 지수식에서 시간을 구할 때 쓴다: $e^{-t/\tau} = \tfrac12$이면 $t = \tau\ln2 \approx 0.693\tau$. $\ln x$의 도함수는 $1/x$이다.
 
 @section A.4 | 복소수와 오일러 공식
 @sub 복소수의 계산
@@ -92,5 +93,80 @@ $j^2 = -1$만 기억하면 복소수는 보통의 다항식처럼 계산한다.
 
 @keq A.4 | e^{j\theta} = \cos\theta + j\sin\theta
 
-$e^{j\theta}$는 크기가 1이고 각도가 $\theta$인 복소수, 즉 단위원 위의 점이다. $\theta = \omega t$로 놓으면 시간이 지남에 따라 원을 따라 도는 화살표가 되고, 그 실수부가 $\cos\omega t$이다. 이것이 7.3절 페이저의 근거다. 또 $\dfrac{d}{dt}e^{j\omega t} = j\omega\,e^{j\omega t}$이므로, 정현파를 미분하는 것은 $j\omega$를 곱하는 것과 같다.
+$e^{j\theta}$는 크기가 1이고 각도가 $\theta$인 복소수, 즉 단위원 위의 점이다. $\theta = \omega t$로 놓으면 시간이 지남에 따라 원을 따라 도는 화살표가 되고, 그 실수부가 $\cos\omega t$이다. 이것이 8.3절 페이저의 근거다. 또 $\dfrac{d}{dt}e^{j\omega t} = j\omega\,e^{j\omega t}$이므로, 정현파를 미분하는 것은 $j\omega$를 곱하는 것과 같다.
+@section A.5 | 확률과 통계의 기초
+@sub 확률
+@mn 경우의 수를 셀 때 "그리고"는 곱하고, "또는"(겹치지 않을 때)은 더한다. 확률도 같다.
+어떤 일 $A$가 일어날 [[확률|probability]]은 모든 경우가 똑같이 일어날 수 있을 때
+
+$$P(A) = \frac{A\text{가 일어나는 경우의 수}}{\text{전체 경우의 수}}$$
+
+이다. 두 일 $A$, $B$가 서로 영향을 주지 않으면([[독립|independent]]) 둘 다 일어날 확률은 $P(A)P(B)$이다. $B$가 일어났다는 조건에서 $A$가 일어날 [[조건부 확률|conditional probability]]은 $P(A\,|\,B) = P(A\cap B)/P(B)$이다.
+
+@example A.2
+칩 하나의 불량률이 2%이다. 서로 독립인 칩 두 개가 모두 정상일 확률은?
+@sol
+1) 한 개가 정상일 확률은 $1 - 0.02 = 0.98$.
+2) 독립이므로 $0.98\times0.98 = 0.9604$, 약 96%.
+@endex
+
+@sub 평균, 분산, 표준편차
+@mn 분산의 단위는 원래 단위의 제곱(Ω²)이라 해석하기 어렵다. 제곱근을 씌운 표준편차는 원래 단위(Ω)로 돌아온다.
+자료 $x_1, x_2, \ldots, x_n$의 [[평균|mean]]은 $\mu = \dfrac{x_1 + x_2 + \cdots + x_n}{n}$이다. 자료가 평균에서 얼마나 흩어져 있는지를 나타내는 값이 [[분산|variance]]과 [[표준편차|standard deviation]]다.
+
+@keq A.5 | \sigma^2 = \dfrac{(x_1 - \mu)^2 + \cdots + (x_n - \mu)^2}{n},\qquad \sigma = \sqrt{\sigma^2}
+
+@example A.3
+100 Ω 저항 다섯 개의 실제 값을 재었더니 98, 99, 100, 101, 102 Ω이었다. 평균, 분산, 표준편차를 구하라.
+@sol
+1) 평균: $(98 + 99 + 100 + 101 + 102)/5 = 100\ \Omega$.
+2) 분산: $(4 + 1 + 0 + 1 + 4)/5 = 2\ \Omega^2$.
+3) 표준편차: $\sqrt2 \approx 1.41\ \Omega$.
+@endex
+
+@sub 정규분포
+@mn 전자공학에서 정규분포가 나오는 곳: 회로의 열잡음, 부품 값의 오차(예: ±5% 저항), 반도체 공정에서 칩 성능의 흩어짐, 통신에서 비트 오류가 생길 확률의 계산.
+많은 작은 원인이 더해져 생기는 값은 평균을 중심으로 좌우 대칭인 종 모양으로 분포하는데, 이것을 [[정규분포|normal distribution]]라 한다(그림 A.3). 정규분포에서는 평균에서 표준편차 1개 이내($\mu\pm\sigma$)에 약 68%, 2개 이내에 약 95%, 3개 이내에 약 99.7%의 값이 들어간다. 예제 A.3의 저항이 정규분포를 따른다면 약 95%가 $100 \pm 2.8\ \Omega$ 안에 있다.
+
+@fig A.3 | normal_dist | 정규분포. 평균 $\mu$에서 $\pm\sigma$ 안에 약 68%, $\pm2\sigma$ 안에 약 95%가 들어간다.
+
+@section A.6 | 벡터의 기초
+@sub 스칼라와 벡터
+크기만 있는 양을 [[스칼라|scalar]], 크기와 방향을 함께 가진 양을 [[벡터|vector]]라 한다. 질량, 에너지, 전위는 스칼라이고 힘, 속도, 전기장, 자기장은 벡터다(5.3절). 평면 벡터는 성분으로 $\mathbf{A} = (A_x, A_y)$처럼 쓰고, 크기는 $|\mathbf{A}| = \sqrt{A_x^2 + A_y^2}$이다. 두 벡터의 합은 성분끼리 더한다.
+
+@sub 내적
+@mn 일 $W = \mathbf{F}\cdot\mathbf{d}$: 힘과 이동 방향이 수직이면 일은 0이다. 원운동하는 물체에 구심력이 하는 일이 0인 이유다.
+두 벡터의 [[내적|dot product]]은 결과가 **스칼라**인 곱이다.
+
+@keq A.6 | \mathbf{A}\cdot\mathbf{B} = |\mathbf{A}||\mathbf{B}|\cos\theta = A_xB_x + A_yB_y
+
+$\theta$는 두 벡터 사이의 각이다. 내적은 "한 벡터가 다른 벡터 방향으로 얼마나 향하는가"를 나타내며, **두 벡터가 수직이면 0**이다.
+
+@sub 외적
+두 공간 벡터의 [[외적|cross product]] $\mathbf{A}\times\mathbf{B}$는 결과가 **벡터**인 곱이다. 크기는 $|\mathbf{A}||\mathbf{B}|\sin\theta$(두 벡터가 만드는 평행사변형의 넓이)이고, 방향은 두 벡터 모두에 수직이며 오른손 법칙으로 정한다($\mathbf{A}$에서 $\mathbf{B}$ 쪽으로 손가락을 감을 때 엄지 방향). 자기장 속에서 전류가 받는 힘 $\mathbf{F} = I\boldsymbol{\ell}\times\mathbf{B}$(5.4절)가 외적의 대표적인 예다. 두 벡터가 나란하면 외적은 0이다.
+
+@fig A.4 | vec_prod | (a) 내적: $\mathbf{B}$를 $\mathbf{A}$ 방향으로 내린 그림자 $|\mathbf{B}|\cos\theta$에 $|\mathbf{A}|$를 곱한 것. (b) 외적: 두 벡터에 수직인 벡터.
+
+@example A.4
+$\mathbf{A} = (3, 4)$, $\mathbf{B} = (4, -3)$이다. $|\mathbf{A}|$와 $\mathbf{A}\cdot\mathbf{B}$를 구하고, 두 벡터의 관계를 말하라.
+@sol
+1) $|\mathbf{A}| = \sqrt{9 + 16} = 5$.
+2) $\mathbf{A}\cdot\mathbf{B} = 3\times4 + 4\times(-3) = 0$. 내적이 0이므로 두 벡터는 수직이다.
+@endex
+
+@problems
+@psec A.1~A.4 미분과 복소수
+1. 정의를 이용해 $f(x) = x^3$의 $x = 2$에서의 미분계수를 구하라. {{ans: $\dfrac{(2 + h)^3 - 8}{h} = 12 + 6h + h^2 \to 12$}}
+2. 정의를 이용해 $f(x) = 1/x$의 도함수를 구하라. {{ans: $\dfrac{1}{h}\left(\dfrac{1}{x + h} - \dfrac1x\right) = \dfrac{-1}{x(x + h)} \to -\dfrac{1}{x^2}$}}
+3. 다음을 미분하라. (a) $\sin3t$ (b) $\cos\omega t$ (c) $5e^{-2t}$ {{ans: (a) $3\cos3t$ (b) $-\omega\sin\omega t$ (c) $-10e^{-2t}$}}
+4. $z = 6 - j8$의 크기와 $z\cdot j$를 구하라. {{ans: $|z| = 10$; $zj = 6j - 8j^2 = 8 + 6j$}}
+@psec A.5~A.6 확률·통계와 벡터
+5. 자료 2, 4, 6, 8의 평균, 분산, 표준편차를 구하라. {{ans: 평균 5, 분산 $(9 + 1 + 1 + 9)/4 = 5$, 표준편차 $\sqrt5 \approx 2.24$}}
+6. 불량률 10%인 부품 세 개가 모두 정상일 확률은? {{ans: $0.9^3 = 0.729$}}
+7. $\mathbf{A} = (1, 2)$, $\mathbf{B} = (3, 1)$의 내적과 사이각을 구하라. {{ans: $3 + 2 = 5$; $|\mathbf{A}| = \sqrt5$, $|\mathbf{B}| = \sqrt{10}$, $\cos\theta = 5/\sqrt{50} = 1/\sqrt2$, $\theta = 45^\circ$}}
+@psec 서술 문제 (말로 설명하기)
+8. ★ 미분의 정의를 말하고, 극한이 왜 필요한지 설명하라. {{ans: 미분계수는 평균변화율 $\{f(a + h) - f(a)\}/h$에서 $h$를 0에 한없이 가깝게 할 때의 극한, 즉 순간변화율이며 그래프에서는 접선의 기울기다. $h = 0$을 바로 넣으면 0/0이 되어 값이 정해지지 않으므로 극한이 필요하다.}}
+9. ★ $\cos x$의 도함수가 $-\sin x$임을 정의에서 유도하라. {{ans: 정의에 $\cos(x + h) = \cos x\cos h - \sin x\sin h$를 넣으면 $\cos x\cdot\dfrac{\cos h - 1}{h} - \sin x\cdot\dfrac{\sin h}{h}$. $h\to0$일 때 두 극한이 0과 1이므로 $-\sin x$.}}
+10. ★ 평균, 분산, 표준편차의 뜻을 말하고 전자공학에서 쓰이는 예를 하나 들어라. {{ans: 평균은 자료의 중심, 분산은 평균에서 떨어진 거리 제곱의 평균, 표준편차는 그 제곱근으로 흩어진 정도를 원래 단위로 나타낸다. 예: 저항 값의 오차, 회로 잡음의 크기, 공정 수율.}}
+@endproblems
 @endchapter
