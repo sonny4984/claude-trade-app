@@ -114,4 +114,5 @@
 ## 12/18 동하: "막힌 곳은 매번 그림 카드 + 영상으로"
 - 진도는 책(textbook_v2)이 주인. 동하가 책 읽다 막혀서 질문하면 → 그림 카드(색 전선) + **1~3분 음성 영상**을 같이 만든다.
 - 영상 제작: 카드 PNG를 단계별로 crop → 1280×720 → edge-tts(ko-KR-InJoonNeural, 반말 대본, 숫자는 한글로 읽게) → ffmpeg concat. TTS 스크립트: scratchpad tts/tts.py (certifi를 /root/.ccr/ca-bundle.crt로, proxy=HTTPS_PROXY). 저장 data/lessons/video_<주제>.mp4 + notes_index.
-- 조건: 오늘 칸 주제만, 하루 최대 3개. 영상 본 뒤 동하가 **자기 말로 한 줄** 보내야 다음으로(보기만 하면 안 남음). 새 단원 통째 영상 강의는 만들지 않는다.
+- 매일 새벽 작업이 그날 책 절 강의 영상 lecture_MMDD.mp4(5~8분) 1개를 미리 만든다(동하 12/18: "너가 말로 설명하는 강의 → 내가 책 보고 공부 → 질문"). TTS 스크립트 사본: toeic_teach/tools/tts_ko.py (pip install edge-tts).
+- 조건: 오늘 칸 주제만, 막힘 영상은 하루 최대 2개. 영상 본 뒤 동하가 **자기 말로 한 줄** 보내야 다음으로(보기만 하면 안 남음). 새 단원 통째 영상 강의는 만들지 않는다.
