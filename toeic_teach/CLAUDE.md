@@ -110,3 +110,8 @@
 ## 12/16 동하 지시: "앞으로 그림으로 문제 내주라 글로만 내지말고"
 - 문제(관문·PRACTICE·꺼내기)는 항상 **그림 카드**로 낸다: 회로 그림(전선 색: 빨강 V₁, 파랑 V₂, 회색 0) + 빈칸 박스. 글로만 된 문제 금지. 답은 그림에 넣지 않고 따로.
 - 렌더: scratchpad d15/shot.js (HTML+SVG → PNG), 저장 data/lessons/prac_MMDD_<주제>.png.
+
+## 12/18 동하: "막힌 곳은 매번 그림 카드 + 영상으로"
+- 진도는 책(textbook_v2)이 주인. 동하가 책 읽다 막혀서 질문하면 → 그림 카드(색 전선) + **1~3분 음성 영상**을 같이 만든다.
+- 영상 제작: 카드 PNG를 단계별로 crop → 1280×720 → edge-tts(ko-KR-InJoonNeural, 반말 대본, 숫자는 한글로 읽게) → ffmpeg concat. TTS 스크립트: scratchpad tts/tts.py (certifi를 /root/.ccr/ca-bundle.crt로, proxy=HTTPS_PROXY). 저장 data/lessons/video_<주제>.mp4 + notes_index.
+- 조건: 오늘 칸 주제만, 하루 최대 3개. 영상 본 뒤 동하가 **자기 말로 한 줄** 보내야 다음으로(보기만 하면 안 남음). 새 단원 통째 영상 강의는 만들지 않는다.
