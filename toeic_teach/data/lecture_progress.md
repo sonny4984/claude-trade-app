@@ -91,3 +91,8 @@
   - 전기기초 1~5편: https://www.youtube.com/watch?v=LaZabdwbvBY · https://www.youtube.com/watch?v=99vUtJOOmhk · https://www.youtube.com/watch?v=fZ5-GOOnJzM · https://www.youtube.com/watch?v=Au7xqBVWWG4 · https://www.youtube.com/watch?v=0PVlnBVO_wE
   - 수학(벡터·확통): 설레는수학 개별 영상 링크 못 찾음 → 채널 https://youtube.com/@1200math 에서 검색
 - 12/21 수학 계획: 기출 6개(미분 정의★★·sin cos log★★·cos 유도·벡터★★·확통 공식★★·드모르간) → 하루 수학 1문항. 순서: 극한·미분 정의 → 벡터 내적·외적 → 순열·조합 → 드모르간(책 p.125 논리) → cos·로그 유도. 복소수(j)는 안 함.
+- 12/21 교류·주파수 영상 (웹검색 + oEmbed로 제목·채널 확인, 길이·내용은 미확인)
+  - 1순위: 김기사의 쉬운 전기 「전기기초 과외 3편 - 직류와 교류의 차이와 특징, 주파수와 각주파수」 https://www.youtube.com/watch?v=d6n5vriEi-E
+  - 예비(더 깊게, 대학 개론): 유니스터디 「전기전자공학개론 개념완성 10강 - 교류의 기초」 https://www.youtube.com/watch?v=4bv4ewdet08
+  - 예비: SSM 「전기전자 기초다지기 22. 교류란 무엇인가? 주파수, 주기, 위상」 https://www.youtube.com/watch?v=g3K8-PXfuLc
+  - 가져갈 것: 직류 vs 교류, 주파수 = 1초 반복 횟수(Hz), T = 1/f, 한국 60Hz, sin 모양 / 이름만: ω = 2πf / 건너뛰기: 호도법·실효값·위상
