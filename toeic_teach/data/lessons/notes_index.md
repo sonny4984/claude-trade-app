@@ -78,3 +78,4 @@
 | tutor_1220_inu_major_questions | 12/20 과외 부탁용: 인천대 전자 전공 기출 17 + 기초 예상 14 + 상태(△/✗) + 과외 방식 | inu_top30 |
 | morning_1221 | 12/21 L1 2일차 10문항: ★최소3(P24·P4·E11+E3) + E23·E14 + 새 E30·E29·P9·P6·P10 | interview_bank |
 | z_1221_impedance | 12/21 임피던스 판서 해설: R·L·C 방해꾼 표(비유·f↑·직류), 3:4:5 삼각형, Q→A (E26 기출) | E26 |
+| morning_1222 | 12/22 L1 3일차 10문항: 인성 4 빈칸형(P4·P24·P10·P9) + E35·E11+E3·E22·E22+·E30·E29 | interview_bank |
