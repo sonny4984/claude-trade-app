@@ -85,3 +85,9 @@
 | 나중(L2) | 재료과학 18장 전기적 성질 (Gwajang Kim) | 반도체 | E9·E31 이동도 | 12/2 재생목록 |
 | 막힐 때만 | KCL·직병렬·분배·중첩·테브난·노튼 (다모여) | — | 훈쌤으로 이미 봄 | 중복 |
 | 제외 | 역률·복소전력·전력 공식·병렬 합성 임피던스(훈쌤) / 리액턴스 부호·좌표변환·전력(다모여) / 기사 공부법·제어공학·시정수(빠지직 채널) / KOCW 재료과학(12/30 종료, 면접 대비엔 과함) | — | — | — |
+- 12/21 개별 영상 링크 (RSS에서 확인)
+  - 훈쌤: 전압원·전류원 https://www.youtube.com/watch?v=ObzBD8OXhWc · 인덕터 https://www.youtube.com/watch?v=ZbnSIzvhDGg · 임피던스 https://www.youtube.com/watch?v=xQ6mzj00m9A · 테브난 https://www.youtube.com/watch?v=irqH8EIDzB4 · 노튼 https://www.youtube.com/watch?v=9FgcN47mecQ · 중첩 https://www.youtube.com/watch?v=JqEBJ1skdNY · KCL https://www.youtube.com/watch?v=w9h10fzFmUk
+  - 다모여: 인덕터 https://www.youtube.com/watch?v=4aJilFbogc0 · 커패시터 https://www.youtube.com/watch?v=OsTkOXhdyGE · 임피던스 https://www.youtube.com/watch?v=LduSq4G5sPg · RLC https://www.youtube.com/watch?v=hJk0XeirCbE · KCL https://www.youtube.com/watch?v=Ft46bXimAMc · 직렬/병렬 https://www.youtube.com/watch?v=K1dEFplNcLY
+  - 전기기초 1~5편: https://www.youtube.com/watch?v=LaZabdwbvBY · https://www.youtube.com/watch?v=99vUtJOOmhk · https://www.youtube.com/watch?v=fZ5-GOOnJzM · https://www.youtube.com/watch?v=Au7xqBVWWG4 · https://www.youtube.com/watch?v=0PVlnBVO_wE
+  - 수학(벡터·확통): 설레는수학 개별 영상 링크 못 찾음 → 채널 https://youtube.com/@1200math 에서 검색
+- 12/21 수학 계획: 기출 6개(미분 정의★★·sin cos log★★·cos 유도·벡터★★·확통 공식★★·드모르간) → 하루 수학 1문항. 순서: 극한·미분 정의 → 벡터 내적·외적 → 순열·조합 → 드모르간(책 p.125 논리) → cos·로그 유도. 복소수(j)는 안 함.
