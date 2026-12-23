@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanTemp, cleanTime, cleanDate, fromAI, merge, check, summarize } from "./receipt.js";
+import { DEFAULT_LIMIT, cleanTemp, cleanTime, cleanDate, fromAI, merge, check, summarize } from "./receipt.js";
 
 // 실제 기록지(2022-11-02)에 찍힌 순서 그대로: 최근 시간이 위
 const PRINTED = [
@@ -38,15 +38,15 @@ test("출발부터 도착 순서로 뒤집는다", () => {
 });
 
 test("보내 주신 기록지: 영하로 찍혔을 때의 요약", () => {
-  const s = summarize(nums(fromAI(ai("-"))), -18, 10);
+  const s = summarize(nums(fromAI(ai("-"))), DEFAULT_LIMIT, 10);
   assert.equal(s.avg, -20.5);
   assert.deepEqual([s.warm, s.warmAt, s.cold, s.coldAt], [-17.5, "08:07", -24.3, "08:47"]);
-  assert.deepEqual([s.start, s.end, s.minutes, s.over, s.status], ["07:37", "09:25", 108, 1, "over"]);
+  assert.deepEqual([s.start, s.end, s.minutes, s.over, s.status], ["07:37", "09:25", 108, 0, "ok"]);
 });
 
-test("보내 주신 기록지: 빼기가 없으면 영상 그대로이고 모두 초과다", () => {
+test("보내 주신 기록지: 빼기가 없으면 영상 그대로이고 모두 이상이다", () => {
   const d = fromAI(ai(""));
-  const s = summarize(nums(d), -18, 10);
+  const s = summarize(nums(d), DEFAULT_LIMIT, 10);
   assert.deepEqual([s.avg, s.over, s.status], [20.5, 12, "over"]);
   assert.ok(check(d, "2022-11-02").warnings.some((w) => w.includes("영상")));
 });
@@ -95,15 +95,17 @@ test("줄이 빠지면 정상이라고 하지 않는다", () => {
   assert.equal(summarize(nums(d), -10, 10).status, "check");
 });
 
-test("빈칸이 있으면 정상이 아니라 확인 필요. 초과가 있으면 초과가 먼저다", () => {
+test("빈칸이 있으면 정상이 아니라 확인 필요. 이상이 있으면 이상이 먼저다", () => {
   const rows = nums(fromAI(ai("-"))); rows[2].temp = null;
   assert.equal(summarize(rows, -10, 10).status, "check");
   assert.equal(summarize(rows, -18, 10).status, "over");
   assert.equal(summarize(nums(fromAI(ai("-"))), -10, 10).status, "ok");
 });
 
-test("기준과 똑같은 온도는 초과가 아니다", () => {
-  assert.equal(summarize([{ time: "07:00", temp: -18 }, { time: "07:10", temp: -18.1 }], -18, 10).status, "ok");
+test("영하 10도부터 이상이다. -10.0은 이상, -10.1은 정상", () => {
+  assert.equal(DEFAULT_LIMIT, -10);
+  const s = (temp) => summarize([{ time: "07:00", temp }], DEFAULT_LIMIT, 10).status;
+  assert.deepEqual([-24.3, -10.1, -10, -9.9, 0, 19].map(s), ["ok", "ok", "over", "over", "over", "over"]);
 });
 
 test("읽은 온도가 하나도 없으면 평균이 없고 확인 필요다", () => {

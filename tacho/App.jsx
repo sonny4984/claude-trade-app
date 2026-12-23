@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { cleanTemp, fromAI, merge, check, summarize } from "./lib/receipt.js";
+import { DEFAULT_LIMIT, isOver, cleanTemp, fromAI, merge, check, summarize } from "./lib/receipt.js";
 import { readTwice } from "./lib/gemini.js";
 import { allRecords, getPhoto, saveRecord, deleteRecord } from "./lib/db.js";
 import { monthFile, STATUS_TEXT } from "./lib/excel.js";
@@ -9,7 +9,7 @@ const KEY = "gemini_api_key"; // 결과통보서 앱과 같은 이름이라 한 
 const LIMIT = "tacho_limit";
 const load = (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
 const keep = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
-const getLimit = () => { const s = cleanTemp(load(LIMIT)); return s ? Number(s) : -18; };
+const getLimit = () => { const s = cleanTemp(load(LIMIT)); return s ? Number(s) : DEFAULT_LIMIT; };
 
 const today = () => {
   const d = new Date();
@@ -179,7 +179,7 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go }) {
         {mine.length ? (
           <>
             <p className="tally">
-              운행 <b>{mine.length}번</b>{n("over") > 0 && <>, 온도 초과 <b className="red">{n("over")}번</b></>}{n("check") > 0 && <>, 확인 필요 <b>{n("check")}번</b></>}
+              운행 <b>{mine.length}번</b>{n("over") > 0 && <>, 온도 이상 <b className="red">{n("over")}번</b></>}{n("check") > 0 && <>, 확인 필요 <b>{n("check")}번</b></>}
               {n("ok") === mine.length && ", 모두 정상"}
             </p>
             <MonthChart key={month} month={month} records={mine} />
@@ -385,10 +385,10 @@ function Detail({ rec, note, onBack, onEdit, onDelete }) {
         <div className="verdict">
           <Status s={s.status} />
           <p>
-            {s.over > 0 && `기준 ${deg(rec.limit)}℃보다 높은 기록이 ${s.count}개 중 ${s.over}개입니다. `}
+            {s.over > 0 && `${deg(rec.limit)}℃까지 오르거나 더 높은 기록이 ${s.count}개 중 ${s.over}개입니다. `}
             {s.blanks > 0 && `읽지 못한 빈칸이 ${s.blanks}개 있습니다. `}
             {s.gaps > 0 && "기록 간격보다 긴 빈 시간이 있습니다. "}
-            {s.status === "ok" && `모든 기록이 기준 ${deg(rec.limit)}℃ 이하입니다.`}
+            {s.status === "ok" && `모든 기록이 ${deg(rec.limit)}℃보다 낮습니다.`}
           </p>
         </div>
         <dl className="stats">
@@ -402,8 +402,8 @@ function Detail({ rec, note, onBack, onEdit, onDelete }) {
           <thead><tr><th>시간</th><th>온도(℃)</th><th>판정</th></tr></thead>
           <tbody>
             {rec.rows.map((r, i) => (
-              <tr key={i} className={r.temp !== null && r.temp > rec.limit ? "over" : ""}>
-                <td>{r.time}</td><td>{r.temp === null ? "빈칸" : deg(r.temp)}</td><td>{r.temp === null ? "못 읽음" : r.temp > rec.limit ? "초과" : "정상"}</td>
+              <tr key={i} className={isOver(r.temp, rec.limit) ? "over" : ""}>
+                <td>{r.time}</td><td>{r.temp === null ? "빈칸" : deg(r.temp)}</td><td>{r.temp === null ? "못 읽음" : isOver(r.temp, rec.limit) ? "이상" : "정상"}</td>
               </tr>
             ))}
           </tbody>
@@ -425,7 +425,7 @@ function Settings({ onDone }) {
   const [err, setErr] = useState("");
   const save = () => {
     const t = cleanTemp((neg ? "-" : "") + abs);
-    if (!t || Math.abs(+t) > 60) return setErr("기준 온도를 숫자로 넣어 주세요. 예: 18");
+    if (!t || Math.abs(+t) > 60) return setErr("기준 온도를 숫자로 넣어 주세요. 예: 10");
     if (!keep(KEY, key.trim()) || !keep(LIMIT, t)) return setErr("설정을 저장하지 못했습니다. 비공개 창이면 일반 창에서 열어 주세요.");
     try { localStorage.removeItem("tacho_models"); } catch { /* 없어도 된다 */ }
     onDone("설정을 저장했습니다.");
@@ -436,11 +436,11 @@ function Settings({ onDone }) {
       <main>
         {err && <p className="note bad" role="alert">{err}</p>}
         <section>
-          <h2>기준 온도</h2>
-          <p>이 온도보다 높으면 ‘온도 초과’로 표시합니다. 앞으로 저장하는 기록부터 적용됩니다.</p>
+          <h2>이상 온도 기준</h2>
+          <p>이 온도까지 오르면 ‘온도 이상’으로 표시합니다. 앞으로 저장하는 기록부터 적용됩니다.</p>
           <div className="row limit-row">
             <button className={neg ? "sign" : "sign plus"} onClick={() => setNeg(!neg)} aria-label={`${neg ? "영하" : "영상"}, 누르면 바뀝니다`}>{neg ? "영하 −" : "영상 +"}</button>
-            <input className="temp" inputMode="decimal" aria-label="기준 온도" value={abs} onChange={(e) => setAbs(e.target.value)} /><span>℃ 이하</span>
+            <input className="temp" inputMode="decimal" aria-label="기준 온도" value={abs} onChange={(e) => setAbs(e.target.value)} /><span>℃부터 이상</span>
           </div>
         </section>
         <section>

@@ -1,6 +1,6 @@
-import { summarize } from "./receipt.js";
+import { summarize, isOver } from "./receipt.js";
 
-export const STATUS_TEXT = { ok: "정상", over: "온도 초과", check: "확인 필요" };
+export const STATUS_TEXT = { ok: "정상", over: "온도 이상", check: "확인 필요" };
 const BLUE = "#0B3B8F";
 const RED = "#C62828";
 
@@ -9,8 +9,8 @@ const num = (value, format = "0.0", more = {}) => (value === null ? { value: "",
 
 /** 월별 엑셀에 들어갈 시트 두 장. records는 날짜 순서로 넣는다 */
 export function sheets(records) {
-  const days = [head(["날짜", "시작", "끝", "기록 시간(분)", "기록 수", "평균(℃)", "최고(℃)", "최저(℃)", "기준(℃ 이하)", "기준 초과 수", "빈칸 수", "판정"])];
-  const all = [head(["날짜", "시간", "온도(℃)", "기준(℃ 이하)", "판정"])];
+  const days = [head(["날짜", "시작", "끝", "기록 시간(분)", "기록 수", "평균(℃)", "최고(℃)", "최저(℃)", "이상 기준(℃ 이상)", "이상 횟수", "빈칸 수", "판정"])];
+  const all = [head(["날짜", "시간", "온도(℃)", "이상 기준(℃ 이상)", "판정"])];
   for (const r of records) {
     const s = summarize(r.rows, r.limit, r.interval);
     const mark = s.status === "over" ? { color: RED, fontWeight: "bold" } : {};
@@ -20,15 +20,15 @@ export function sheets(records) {
       { value: STATUS_TEXT[s.status], ...mark },
     ]);
     for (const x of r.rows) {
-      const over = x.temp !== null && x.temp > r.limit;
+      const over = isOver(x.temp, r.limit);
       const m = over ? { color: RED, fontWeight: "bold" } : {};
-      all.push([{ value: r.date }, { value: x.time }, num(x.temp, "0.0", m), num(r.limit), { value: x.temp === null ? "못 읽음" : over ? "온도 초과" : "정상", ...m }]);
+      all.push([{ value: r.date }, { value: x.time }, num(x.temp, "0.0", m), num(r.limit), { value: x.temp === null ? "못 읽음" : over ? "온도 이상" : "정상", ...m }]);
     }
   }
   const w = (list) => list.map((width) => ({ width }));
   return [
-    { sheet: "날짜별 정리", data: days, columns: w([12, 8, 8, 13, 9, 10, 10, 10, 13, 12, 9, 11]), stickyRowsCount: 1 },
-    { sheet: "시간별 온도", data: all, columns: w([12, 8, 10, 13, 11]), stickyRowsCount: 1 },
+    { sheet: "날짜별 정리", data: days, columns: w([12, 8, 8, 13, 9, 10, 10, 10, 18, 10, 9, 11]), stickyRowsCount: 1 },
+    { sheet: "시간별 온도", data: all, columns: w([12, 8, 10, 18, 11]), stickyRowsCount: 1 },
   ];
 }
 
