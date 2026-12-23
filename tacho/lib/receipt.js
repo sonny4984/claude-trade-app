@@ -5,6 +5,10 @@
 export const MIN_TEMP = -60;
 export const MAX_TEMP = 60;
 
+// 이 온도까지 오르면 이상으로 본다(같은 값도 이상)
+export const DEFAULT_LIMIT = -10;
+export const isOver = (temp, limit) => temp !== null && temp >= limit;
+
 export function cleanTemp(v) {
   if (typeof v === "number") return Number.isFinite(v) ? cleanTemp(v.toFixed(1)) : "";
   const s = String(v ?? "")
@@ -143,7 +147,7 @@ export function summarize(rows, limit, interval = 10) {
   const pick = (f) => seen.reduce((m, r) => (m === null || f(r.temp, m.temp) ? r : m), null);
   const warm = pick((x, y) => x > y);
   const cold = pick((x, y) => x < y);
-  const over = seen.filter((r) => r.temp > limit).length;
+  const over = seen.filter((r) => isOver(r.temp, limit)).length;
   const blanks = rows.length - seen.length;
   const gaps = gapsOf(rows, interval).length;
   return {

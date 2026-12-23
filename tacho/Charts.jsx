@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { summarize } from "./lib/receipt.js";
+import { summarize, isOver } from "./lib/receipt.js";
 
 export const deg = (n) => (n === null ? "없음" : `${n < 0 ? "−" : ""}${Math.abs(n).toFixed(1)}`);
 
@@ -62,19 +62,19 @@ export function DayChart({ rows, limit }) {
         {show && <line x1={x(sel)} x2={x(sel)} y1={T} y2={H - B} className="cross" />}
         <path d={d} className="line" />
         {rows.map((r, i) => r.temp !== null && (
-          <circle key={i} cx={x(i)} cy={y(r.temp)} r={r.temp > limit ? 5.5 : 4} className={r.temp > limit ? "dot over" : "dot"} />
+          <circle key={i} cx={x(i)} cy={y(r.temp)} r={isOver(r.temp, limit) ? 5.5 : 4} className={isOver(r.temp, limit) ? "dot over" : "dot"} />
         ))}
         {rows.map((r, i) => (i % every === 0 && rows.length - 1 - i >= every * 0.7) || i === rows.length - 1
           ? <text key={i} x={x(i)} y={H - 6} textAnchor="middle" className="tick">{r.time}</text> : null)}
       </Frame>
       <figcaption aria-live="polite">
-        {show ? <><b>{show.time}</b> {show.temp === null ? "읽지 못한 칸" : `${deg(show.temp)}℃${show.temp > limit ? ", 기준 초과" : ""}`}</> : "점을 누르면 그때 온도가 나옵니다. 점선이 기준입니다."}
+        {show ? <><b>{show.time}</b> {show.temp === null ? "읽지 못한 칸" : `${deg(show.temp)}℃${isOver(show.temp, limit) ? ", 온도 이상" : ""}`}</> : "점을 누르면 그때 온도가 나옵니다. 점선까지 오르면 이상입니다."}
       </figcaption>
     </figure>
   );
 }
 
-/** 한 달: 날마다 가장 낮은 온도부터 가장 높은 온도까지를 막대로 그린다. 기준을 넘은 부분만 빨갛다 */
+/** 한 달: 날마다 가장 낮은 온도부터 가장 높은 온도까지를 막대로 그린다. 기준 이상으로 오른 부분만 빨갛다 */
 export function MonthChart({ month, records }) {
   const [sel, setSel] = useState(null);
   const items = records.map((r) => ({ r, s: summarize(r.rows, r.limit, r.interval), day: +r.date.slice(8) })).filter((i) => i.s.warm !== null);
@@ -106,7 +106,7 @@ export function MonthChart({ month, records }) {
         {[1, 8, 15, 22, days].map((n) => <text key={n} x={L + slot * (n - 0.5)} y={H - 5} textAnchor="middle" className="tick">{n}일</text>)}
       </Frame>
       <figcaption aria-live="polite">
-        {show ? <><b>{show.day}일</b> {deg(show.s.cold)}℃ ~ {deg(show.s.warm)}℃, 평균 {deg(show.s.avg)}℃</> : "막대는 그날의 최저부터 최고 온도입니다. 점선을 넘으면 빨갛게 보입니다."}
+        {show ? <><b>{show.day}일</b> {deg(show.s.cold)}℃ ~ {deg(show.s.warm)}℃, 평균 {deg(show.s.avg)}℃</> : "막대는 그날의 최저부터 최고 온도입니다. 점선까지 오르면 빨갛게 보입니다."}
       </figcaption>
     </figure>
   );
