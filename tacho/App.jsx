@@ -111,7 +111,7 @@ export default function App() {
   const admin = me.role === "admin";
   if (view.name === "review") {
     return (
-      <Review key={view.photo?.length} {...view} {...{ records, limit, admin, apiKey: key, refresh }}
+      <Review key={view.photo?.length} {...view} {...{ records, limit, admin, apiKey: key, refresh, trucks: me.trucks ?? [] }}
         onCancel={() => (view.record ? go("detail", { id: view.record.id }) : home())}
         onSettings={() => go("settings")}
         onSaved={async (rec) => { await refresh(); setMonth(rec.date.slice(0, 7)); setNote("저장했습니다."); go("detail", { id: rec.id }); }} />
@@ -228,7 +228,7 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go, me, hasKey
               {mine.map((r, i) => ({ r, s: sums[i] })).reverse().map(({ r, s }) => (
                 <li key={r.id}>
                   <button onClick={() => { setNote(""); go("detail", { id: r.id }); }}>
-                    <span className="when"><b>{dayName(r.date)}</b><small>{s.start} ~ {s.end}</small>{r.by && <small>{r.by}</small>}</span>
+                    <span className="when"><b>{dayName(r.date)}</b><small>{s.start} ~ {s.end}</small>{r.by && <small>{[r.truck, r.by].filter(Boolean).join(", ")}</small>}</span>
                     <span className="avg"><b>{deg(s.avg)}</b><small>평균 ℃</small></span>
                     <Status s={s.status} />
                   </button>
@@ -248,11 +248,14 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go, me, hasKey
   );
 }
 
-function Review({ photo, record, records, limit, admin, apiKey, refresh, onCancel, onSaved, onSettings }) {
+function Review({ photo, record, records, limit, admin, apiKey, refresh, trucks: now, onCancel, onSaved, onSettings }) {
   const newId = useRef(`${Date.now()}-${Math.random().toString(36).slice(2, 10)}`); // 다시 저장해도 같은 번호라 두 번 들어가지 않는다
   const [form, setForm] = useState(() => record
     ? toForm({ date: record.date, interval: record.interval, rows: record.rows.map((r) => ({ time: r.time, temp: r.temp === null ? "" : cleanTemp(r.temp) })) })
     : null);
+  // 평소 쓰는 차가 먼저 골라져 있다. 이름이 바뀌기 전 기록을 고칠 때는 옛 이름도 고를 수 있게 둔다
+  const trucks = record?.truck && !now.includes(record.truck) ? [...now, record.truck] : now;
+  const [truck, setTruck] = useState(record ? record.truck || "" : now[0] || "");
   const [state, setState] = useState(record ? "ready" : "reading");
   const [msg, setMsg] = useState("");
   const [once, setOnce] = useState(false);
@@ -301,6 +304,7 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, onCance
 
   const draft = toDraft(form);
   const { errors, warnings } = check(draft, record ? form.date : today());
+  if (trucks.length && !trucks.includes(truck)) errors.push("어느 차인지 골라 주세요.");
   if (once) warnings.unshift("이번에는 한 번만 읽었습니다. 숫자를 한 줄씩 꼭 비교해 주세요.");
   const setRow = (id, patch) => setForm((f) => ({ ...f, rows: f.rows.map((r) => (r.id === id ? { ...r, ...patch } : r)) }));
   const typed = (r, v) => {
@@ -317,7 +321,7 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, onCance
     setSaving(true);
     const rec = {
       id: record?.id ?? newId.current,
-      date: form.date, interval: Number(form.interval) || 10, limit: record?.limit ?? limit, savedAt: new Date().toISOString(), ...(record?.version && { version: record.version }),
+      date: form.date, interval: Number(form.interval) || 10, limit: record?.limit ?? limit, savedAt: new Date().toISOString(), ...(trucks.length && { truck }), ...(record?.version && { version: record.version }),
       rows: draft.rows.map((r) => ({ time: r.time, temp: cleanTemp(r.temp) === "" ? null : Number(cleanTemp(r.temp)) })),
     };
     try {
@@ -338,7 +342,7 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, onCance
   const askSame = () => same.length && form.date !== record?.date
     ? setAsk({
       title: `${dayName(form.date)} 기록이 이미 있습니다`,
-      text: `저장된 기록은 ${same.map((r) => `${r.rows[0].time} ~ ${r.rows.at(-1).time}${r.by ? ` (${r.by})` : ""}`).join(", ")}입니다.${admin ? "" : " 잘못 저장한 기록이면 관리자에게 지워 달라고 하세요."}`,
+      text: `저장된 기록은 ${same.map((r) => `${r.rows[0].time} ~ ${r.rows.at(-1).time}${r.by ? ` (${[r.truck, r.by].filter(Boolean).join(", ")})` : ""}`).join(", ")}입니다.${admin ? "" : " 잘못 저장한 기록이면 관리자에게 지워 달라고 하세요."}`,
       actions: [...(admin && !record ? [["이번 것으로 바꾸기", () => store(same.map((r) => r.id))]] : []), ["둘 다 남기기", () => store([])]],
     })
     : store([]);
@@ -366,6 +370,12 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, onCance
             {errors.map((e) => <li key={e} className={tried ? "bad now" : "bad"}>{e}</li>)}
             {warnings.map((w) => <li key={w} className={w.startsWith("영상") ? "bad" : ""}>{w}</li>)}
           </ul>
+        )}
+        {trucks.length > 0 && (
+          <fieldset className="trucks">
+            <legend>운행한 차</legend>
+            {trucks.map((t) => <label key={t}><input type="radio" name="truck" checked={truck === t} onChange={() => setTruck(t)} /><span>{t}</span></label>)}
+          </fieldset>
         )}
         <div className="fields">
           <label>날짜<input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value, dateChoices: undefined })} /></label>
@@ -400,7 +410,7 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, onCance
         </ul>
       </main>
       <div className="bar">
-        <button className="shoot" onClick={save} disabled={saving}>{saving ? "저장하는 중" : errors.length ? "고칠 곳 보기" : "사진과 같습니다. 저장"}</button>
+        <button className="shoot" onClick={save} disabled={saving}>{saving ? "저장하는 중" : errors.length ? "고칠 곳 보기" : truck ? `${truck} 기록으로 저장` : "사진과 같습니다. 저장"}</button>
       </div>
       {ask && <Ask {...ask} onClose={() => setAsk(null)} />}
     </>
@@ -461,7 +471,7 @@ function Detail({ rec, note, admin, onBack, onEdit, onDelete }) {
         {photo ? <img className="full" src={photo} alt="저장한 기록지 사진" /> : photoNote && <p className="hint">{photoNote}</p>}
         {rec.by && (
           <section className="past">
-            <p><b>{rec.by}</b> 입력, {when(rec.savedAt)}{rec.editedBy && <><br /><b>{rec.editedBy}</b> 고침, {when(rec.editedAt)}</>}</p>
+            <p>{rec.truck && <><b>{rec.truck}</b> 운행<br /></>}<b>{rec.by}</b> 입력, {when(rec.savedAt)}{rec.editedBy && <><br /><b>{rec.editedBy}</b> 고침, {when(rec.editedAt)}</>}</p>
             {rec.editedBy && !past && <button className="link" onClick={() => call("GET", `records/${rec.id}/history`).then(setPast, (e) => setPhotoNote(e.message))}>고친 내역 보기</button>}
             {past && <History list={past} />}
           </section>
@@ -486,6 +496,7 @@ function History({ list }) {
         const diff = [];
         if (p) {
           if (p.date !== h.date) diff.push(`날짜 ${p.date} → ${h.date}`);
+          if (p.truck !== h.truck) diff.push(`차 ${p.truck || "없음"} → ${h.truck || "없음"}`);
           const [a, b] = [new Map(p.rows.map((r) => [r.time, r.temp])), new Map(h.rows.map((r) => [r.time, r.temp]))];
           for (const time of new Set([...a.keys(), ...b.keys()])) if (a.get(time) !== b.get(time)) diff.push(`${time} ${t(a.get(time))} → ${t(b.get(time))}`);
         }
@@ -498,6 +509,7 @@ function History({ list }) {
 function Settings({ me, limit, apiKey, records, onDone, onPeople, onLeave, onMoved }) {
   const [key, setKey] = useState(apiKey || "");
   const [busy, setBusy] = useState(false);
+  const [trucks, setTrucks] = useState(me.trucks ?? []);
   const now = split(cleanTemp(limit));
   const [neg, setNeg] = useState(limit <= 0);
   const [abs, setAbs] = useState(now.abs);
@@ -507,7 +519,7 @@ function Settings({ me, limit, apiKey, records, onDone, onPeople, onLeave, onMov
     if (!t || Math.abs(+t) > 60) return setErr("기준 온도를 숫자로 넣어 주세요. 예: 10");
     if (SHARED) {
       setBusy(true);
-      try { await call("PUT", "settings", { limit: Number(t), key: key.trim() }); } catch (e) { setBusy(false); return setErr(e.message); }
+      try { await call("PUT", "settings", { limit: Number(t), key: key.trim(), trucks }); } catch (e) { setBusy(false); return setErr(e.message); }
       return onDone("설정을 저장했습니다.");
     }
     if (!keep(KEY, key.trim()) || !keep(LIMIT, t)) return setErr("설정을 저장하지 못했습니다. 비공개 창이면 일반 창에서 열어 주세요.");
@@ -526,7 +538,14 @@ function Settings({ me, limit, apiKey, records, onDone, onPeople, onLeave, onMov
           </section>
         )}
         {me.role !== "admin" ? <section><h2>이상 온도 기준</h2><p>{deg(limit)}℃까지 오르면 ‘온도 이상’으로 표시합니다. 기준은 관리자가 바꿀 수 있습니다.</p></section> : <>
-        {SHARED && <button className="wide" onClick={onPeople}>함께 쓰는 사람</button>}
+        {SHARED && <>
+          <button className="wide" onClick={onPeople}>함께 쓰는 사람</button>
+          <section className="enter">
+            <h2>차 이름</h2>
+            <p>차 번호로 바꿔도 됩니다. 이미 저장한 기록에는 그때 이름이 남습니다.</p>
+            {["평소에 쓰는 차", "쉬는 날 대신 쓰는 차"].map((l, i) => <label key={l}>{l}<input className="key" maxLength={12} value={trucks[i] ?? ""} onChange={(e) => setTrucks(trucks.map((x, k) => (k === i ? e.target.value : x)))} /></label>)}
+          </section>
+        </>}
         <section>
           <h2>이상 온도 기준</h2>
           <p>이 온도까지 오르면 ‘온도 이상’으로 표시합니다. 앞으로 저장하는 기록부터 적용됩니다.</p>
