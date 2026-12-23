@@ -3,7 +3,7 @@ import { DEFAULT_LIMIT, isOver, cleanTemp, fromAI, merge, check, summarize } fro
 import { readTwice } from "./lib/gemini.js";
 import { SHARED, allRecords, getPhoto, saveRecord, deleteRecord } from "./lib/store.js";
 import { call, getCode, setCode } from "./lib/remote.js";
-import { Login, People, Move, ROLE } from "./Team.jsx";
+import { Login, People, Move, InKakao, ROLE } from "./Team.jsx";
 import { monthFile, STATUS_TEXT } from "./lib/excel.js";
 import { DayChart, MonthChart, deg } from "./Charts.jsx";
 
@@ -194,6 +194,7 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go, me, hasKey
         <button className="plain" onClick={() => go("settings")}>설정</button>
       </header>
       <main className={writer ? "with-bar" : ""}>
+        <InKakao />
         {note && <p className="note" role="status">{note}</p>}
         {((writer && !hasKey) || !records.length) && (
           <section className="start">
@@ -201,8 +202,8 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go, me, hasKey
             <ol>
               {!standalone() && (
                 <li>{apple
-                  ? "사파리 아래 공유 단추를 누르고 ‘홈 화면에 추가’를 고르세요. 그다음부터는 바탕화면에 생긴 아이콘으로만 여세요."
-                  : "브라우저 메뉴에서 ‘홈 화면에 추가’를 고르세요. 그다음부터는 바탕화면에 생긴 아이콘으로만 여세요."}</li>
+                  ? "웹브라우저의 공유 단추(네모에 위 화살표)를 누르고 ‘홈 화면에 추가’를 고르세요. 그다음부터는 바탕화면에 생긴 아이콘으로만 여세요."
+                  : "웹브라우저 메뉴(⋮ 또는 ≡)에서 ‘홈 화면에 추가’를 고르세요. 그다음부터는 바탕화면에 생긴 아이콘으로만 여세요."}</li>
               )}
               {me.role === "admin" && <li>{hasKey ? "사진 읽기 키를 넣었습니다." : <><button className="link" onClick={() => go("settings")}>사진 읽기 키 넣기</button> (무료, 한 번만)</>}</li>}
               {SHARED && me.role === "admin" && <li><button className="link" onClick={() => go("people")}>함께 쓸 사람 넣기</button></li>}
