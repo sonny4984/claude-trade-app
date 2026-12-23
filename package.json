@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tacho/lib/*.test.js"
+    "test": "node --test tacho/lib/*.test.js tacho/server/*.test.js",
+    "build:shared": "vite build --config vite.shared.config.js"
   },
   "dependencies": {
     "docx": "^9.7.1",
