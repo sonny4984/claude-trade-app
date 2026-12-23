@@ -21,6 +21,17 @@ async function share(data) {
   try { await navigator.clipboard.writeText(data.text); return "복사했습니다. 보낼 곳에 붙여 넣으세요."; } catch { return "복사하지 못했습니다. 코드를 직접 적어 보내 주세요."; }
 }
 
+/** 카카오톡 안에서 열면 홈 화면에 추가할 수 없고, 넣은 코드도 따로 저장된다 */
+export function InKakao() {
+  if (!/KAKAOTALK/i.test(navigator.userAgent)) return null;
+  return (
+    <section className="fresh">
+      <p className="note">지금 카카오톡 안에서 열려 있습니다. 웹브라우저로 열어야 홈 화면에 아이콘을 만들 수 있습니다.</p>
+      <a className="wide main open" href={`kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`}>웹브라우저로 열기</a>
+    </section>
+  );
+}
+
 export function Login({ message, onEnter }) {
   const [setup, setSetup] = useState(false);
   const [code, setText] = useState("");
@@ -61,6 +72,7 @@ export function Login({ message, onEnter }) {
     <>
       <header className="top"><h1>냉동탑차 온도기록</h1></header>
       <main>
+        <InKakao />
         {err && <p className="note bad" role="alert">{err}</p>}
         <form onSubmit={go} className="enter">
           <h2>{setup ? "관리자 만들기" : "들어가기"}</h2>
@@ -96,7 +108,7 @@ export function People({ me, onBack }) {
     setFresh(r.code ? { ...p, code: r.code } : null);
     setOpen("");
   });
-  const text = fresh && `냉동탑차 온도기록\n${location.origin}/tacho/\n${fresh.name}님 입장 코드: ${fresh.code}\n사파리로 열어 홈 화면에 추가한 뒤, 그 아이콘으로 열어 코드를 넣으세요.`;
+  const text = fresh && `냉동탑차 온도기록\n${location.origin}/tacho/\n${fresh.name}님 입장 코드: ${fresh.code}\n웹브라우저로 열어 홈 화면에 추가한 뒤, 그 아이콘으로 열어 코드를 넣으세요.`;
   return (
     <>
       <header className="top"><h1>함께 쓰는 사람</h1><button className="plain" onClick={onBack}>설정</button></header>
