@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/tacho", "destination": "/tacho/index.html" },
+    { "source": "/tacho/", "destination": "/tacho/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

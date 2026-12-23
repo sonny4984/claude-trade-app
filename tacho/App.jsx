@@ -1,0 +1,459 @@
+import React, { useEffect, useRef, useState } from "react";
+import { cleanTemp, fromAI, merge, check, summarize } from "./lib/receipt.js";
+import { readTwice } from "./lib/gemini.js";
+import { allRecords, getPhoto, saveRecord, deleteRecord } from "./lib/db.js";
+import { monthFile, STATUS_TEXT } from "./lib/excel.js";
+import { DayChart, MonthChart, deg } from "./Charts.jsx";
+
+const KEY = "gemini_api_key"; // 결과통보서 앱과 같은 이름이라 한 번만 넣으면 된다
+const LIMIT = "tacho_limit";
+const load = (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
+const keep = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+const getLimit = () => { const s = cleanTemp(load(LIMIT)); return s ? Number(s) : -18; };
+
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+const dayName = (date) => `${+date.slice(5, 7)}월 ${+date.slice(8)}일 (${"일월화수목금토"[new Date(`${date}T00:00`).getDay()]})`;
+const span = (m) => `${Math.floor(m / 60) ? `${Math.floor(m / 60)}시간 ` : ""}${m % 60}분`;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const byDate = (a, b) => (a.date + a.rows[0].time).localeCompare(b.date + b.rows[0].time);
+
+function shrink(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k);
+      c.height = Math.round(img.height * k);
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, c.width, c.height);
+      g.imageSmoothingQuality = "high";
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.75));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("이 사진을 열 수 없습니다. 다시 찍어 주세요.")); };
+    img.src = url;
+  });
+}
+
+/* 화면에서는 부호와 숫자를 나눠 다룬다. 아이폰 숫자판에는 빼기가 없기 때문이다 */
+const split = (temp) => ({ neg: temp.startsWith("-"), abs: temp.replace("-", "") });
+const joined = (r) => (r.abs.trim() ? (r.neg ? "-" : "") + r.abs.trim() : "");
+let seq = 0;
+const toForm = (d) => {
+  const neg = d.rows.filter((r) => r.temp.startsWith("-")).length >= d.rows.filter((r) => r.temp && !r.temp.startsWith("-")).length;
+  return { ...d, rows: d.rows.map((r) => ({ ...r, ...(r.temp ? split(r.temp) : { neg, abs: "" }), id: ++seq })) };
+};
+const toDraft = (f) => ({ ...f, rows: f.rows.map((r) => ({ time: r.time, temp: joined(r), ...(r.choices && { choices: r.choices }) })) });
+const blankForm = () => toForm({ date: today(), interval: 10, rows: [{ time: "", temp: "" }] });
+
+export default function App() {
+  const [records, setRecords] = useState(null);
+  const [view, setView] = useState({ name: "home" });
+  const [month, setMonth] = useState(today().slice(0, 7));
+  const [note, setNote] = useState("");
+
+  const refresh = () => allRecords().then((r) => setRecords(r.sort(byDate)), () => {
+    setRecords([]);
+    setNote("이 창에서는 기록을 저장할 수 없습니다. 비공개 창을 닫고 일반 창에서 열어 주세요.");
+  });
+  useEffect(() => { refresh(); }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
+  const go = (name, rest) => setView({ name, ...rest });
+  const home = (msg = "") => { setNote(msg); go("home"); };
+
+  const onPhoto = async (file) => {
+    if (!file) return;
+    setNote("");
+    try { go("review", { photo: await shrink(file) }); } catch (e) { setNote(e.message); }
+  };
+
+  if (!records) return null;
+  if (view.name === "review") {
+    return (
+      <Review key={view.photo?.length} {...view} records={records}
+        onCancel={() => (view.record ? go("detail", { id: view.record.id }) : home())}
+        onSettings={() => go("settings")}
+        onSaved={async (rec) => { await refresh(); setMonth(rec.date.slice(0, 7)); setNote("저장했습니다."); go("detail", { id: rec.id }); }} />
+    );
+  }
+  if (view.name === "settings") return <Settings onDone={home} />;
+  const rec = view.name === "detail" && records.find((r) => r.id === view.id);
+  if (rec) {
+    return (
+      <Detail rec={rec} note={note} onBack={() => home()}
+        onEdit={(photo) => { setNote(""); go("review", { photo, record: rec }); }}
+        onDelete={async () => {
+          try { await deleteRecord(rec.id); await refresh(); home("기록을 지웠습니다."); } catch { setNote("지우지 못했습니다. 다시 눌러 주세요."); }
+        }} />
+    );
+  }
+  return <Home {...{ records, month, setMonth, note, onPhoto, go, setNote }} />;
+}
+
+function Camera() {
+  return (
+    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+      <path d="M3 8h4l2-3h6l2 3h4v11H3z" /><circle cx="12" cy="13" r="3.6" />
+    </svg>
+  );
+}
+
+function PhotoButton({ onPhoto, camera, className, children }) {
+  return (
+    <label className={className}>
+      <input type="file" accept="image/*" {...(camera && { capture: "environment" })}
+        onChange={(e) => { const f = e.target.files[0]; e.target.value = ""; onPhoto(f); }} />
+      {children}
+    </label>
+  );
+}
+
+function Status({ s }) {
+  return <span className={`status ${s}`}><i aria-hidden="true">{{ ok: "✓", over: "!", check: "?" }[s]}</i>{STATUS_TEXT[s]}</span>;
+}
+
+function Home({ records, month, setMonth, note, setNote, onPhoto, go }) {
+  const [busy, setBusy] = useState(false);
+  const mine = records.filter((r) => r.date.startsWith(month));
+  const sums = mine.map((r) => summarize(r.rows, r.limit, r.interval));
+  const n = (s) => sums.filter((x) => x.status === s).length;
+  const move = (k) => {
+    const d = new Date(+month.slice(0, 4), +month.slice(5) - 1 + k, 1);
+    setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
+  };
+  const excel = async () => {
+    setBusy(true);
+    setNote("");
+    try {
+      const file = await monthFile(month, mine);
+      if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(file);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    } catch {
+      setNote("엑셀을 만들지 못했습니다. 다시 눌러 주세요.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const hasKey = !!load(KEY);
+  const apple = /iPhone|iPad/.test(navigator.userAgent);
+  return (
+    <>
+      <header className="top">
+        <h1>냉동탑차 온도기록</h1>
+        <button className="plain" onClick={() => go("settings")}>설정</button>
+      </header>
+      <main className="with-bar">
+        {note && <p className="note" role="status">{note}</p>}
+        {(!hasKey || !records.length) && (
+          <section className="start">
+            <h2>처음 쓰는 방법</h2>
+            <ol>
+              {!standalone() && (
+                <li>{apple
+                  ? "사파리 아래 공유 단추를 누르고 ‘홈 화면에 추가’를 고르세요. 그다음부터는 바탕화면에 생긴 아이콘으로만 여세요."
+                  : "브라우저 메뉴에서 ‘홈 화면에 추가’를 고르세요. 그다음부터는 바탕화면에 생긴 아이콘으로만 여세요."}</li>
+              )}
+              <li>{hasKey ? "사진 읽기 키를 넣었습니다." : <><button className="link" onClick={() => go("settings")}>사진 읽기 키 넣기</button> (무료, 한 번만)</>}</li>
+              <li>아래 ‘사진 찍기’를 눌러 기록지를 찍으세요. 글자가 화면에 가득 차게, 그림자 없이 찍으면 잘 읽습니다.</li>
+            </ol>
+          </section>
+        )}
+        <nav className="month" aria-label="달 고르기">
+          <button onClick={() => move(-1)} aria-label="지난달">‹</button>
+          <h2>{month.slice(0, 4)}년 {+month.slice(5)}월</h2>
+          <button onClick={() => move(1)} aria-label="다음 달" disabled={month >= today().slice(0, 7)}>›</button>
+        </nav>
+        {mine.length ? (
+          <>
+            <p className="tally">
+              운행 <b>{mine.length}번</b>{n("over") > 0 && <>, 온도 초과 <b className="red">{n("over")}번</b></>}{n("check") > 0 && <>, 확인 필요 <b>{n("check")}번</b></>}
+              {n("ok") === mine.length && ", 모두 정상"}
+            </p>
+            <MonthChart key={month} month={month} records={mine} />
+            <ul className="days">
+              {mine.map((r, i) => ({ r, s: sums[i] })).reverse().map(({ r, s }) => (
+                <li key={r.id}>
+                  <button onClick={() => { setNote(""); go("detail", { id: r.id }); }}>
+                    <span className="when"><b>{dayName(r.date)}</b><small>{s.start} ~ {s.end}</small></span>
+                    <span className="avg"><b>{deg(s.avg)}</b><small>평균 ℃</small></span>
+                    <Status s={s.status} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button className="wide" onClick={excel} disabled={busy}>{busy ? "엑셀 만드는 중" : `${+month.slice(5)}월 엑셀 받기`}</button>
+          </>
+        ) : <p className="empty">이달에 저장한 기록이 없습니다. 기록지를 찍으면 여기에 날짜별로 쌓입니다.</p>}
+      </main>
+      <div className="bar">
+        <PhotoButton camera className="shoot" onPhoto={onPhoto}><Camera />사진 찍기</PhotoButton>
+        <PhotoButton className="album" onPhoto={onPhoto}>앨범에서</PhotoButton>
+      </div>
+    </>
+  );
+}
+
+function Review({ photo, record, records, onCancel, onSaved, onSettings }) {
+  const [form, setForm] = useState(() => record
+    ? toForm({ date: record.date, interval: record.interval, rows: record.rows.map((r) => ({ time: r.time, temp: r.temp === null ? "" : cleanTemp(r.temp) })) })
+    : null);
+  const [state, setState] = useState(record ? "ready" : "reading");
+  const [msg, setMsg] = useState("");
+  const [once, setOnce] = useState(false);
+  const [zoom, setZoom] = useState(false);
+  const [menu, setMenu] = useState(null);
+  const [ask, setAsk] = useState(null);
+  const [tried, setTried] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const alive = useRef(true);
+  const problems = useRef(null);
+
+  const read = async () => {
+    setState("reading");
+    setMsg("기록지를 읽는 중입니다. 보통 10~30초 걸립니다.");
+    try {
+      const got = await readTwice({ base64: photo.split(",")[1], mimeType: "image/jpeg" }, load(KEY), { accept: fromAI, onStatus: (m) => alive.current && setMsg(m) });
+      if (!alive.current) return;
+      setOnce(got.length < 2);
+      setForm(toForm(got.length < 2 ? got[0] : merge(got[0], got[1])));
+      setState("ready");
+    } catch (e) {
+      if (!alive.current) return;
+      setMsg(e.message);
+      setState("failed");
+    }
+  };
+  useEffect(() => { alive.current = true; if (!record) read(); return () => { alive.current = false; }; }, []);
+
+  if (state !== "ready") {
+    return (
+      <>
+        <header className="top"><h1>{state === "reading" ? "사진 읽는 중" : "읽지 못했습니다"}</h1><button className="plain" onClick={onCancel}>취소</button></header>
+        <main>
+          <p className={state === "failed" ? "note bad" : "note"} role="status">{msg}</p>
+          {state === "failed" && (
+            <div className="choices">
+              {load(KEY) ? <button className="wide main" onClick={read}>다시 읽기</button> : <button className="wide main" onClick={onSettings}>설정 열기</button>}
+              <button className="wide" onClick={() => { setForm(blankForm()); setState("ready"); }}>사진 보고 직접 적기</button>
+            </div>
+          )}
+          <img className="full" src={photo} alt="찍은 기록지" />
+        </main>
+      </>
+    );
+  }
+
+  const draft = toDraft(form);
+  const { errors, warnings } = check(draft, record ? form.date : today());
+  if (once) warnings.unshift("이번에는 한 번만 읽었습니다. 숫자를 한 줄씩 꼭 비교해 주세요.");
+  const setRow = (id, patch) => setForm((f) => ({ ...f, rows: f.rows.map((r) => (r.id === id ? { ...r, ...patch } : r)) }));
+  const typed = (r, v) => {
+    const s = v.replace(/[−–—－]/g, "-");
+    setRow(r.id, { abs: s.replace(/-/g, "").replace(",", "."), choices: undefined, ...(s.includes("-") && { neg: true }) });
+  };
+  // 화면은 사진과 같은 순서(최근이 위)라서 '아래에 넣기'는 시간상 앞에 넣는 것이다
+  const insert = (id) => { setMenu(null); setForm((f) => { const i = f.rows.findIndex((r) => r.id === id); const rows = [...f.rows]; rows.splice(i, 0, { id: ++seq, time: "", neg: f.rows[i].neg, abs: "" }); return { ...f, rows }; }); };
+  const onTop = () => setForm((f) => ({ ...f, rows: [...f.rows, { id: ++seq, time: "", neg: f.rows.at(-1)?.neg ?? true, abs: "" }] }));
+  const remove = (id) => { setMenu(null); setForm((f) => ({ ...f, rows: f.rows.filter((r) => r.id !== id) })); };
+
+  const store = async (replaceIds) => {
+    setAsk(null);
+    setSaving(true);
+    const rec = {
+      id: record?.id ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      date: form.date, interval: Number(form.interval) || 10, limit: record?.limit ?? getLimit(), savedAt: new Date().toISOString(),
+      rows: draft.rows.map((r) => ({ time: r.time, temp: cleanTemp(r.temp) === "" ? null : Number(cleanTemp(r.temp)) })),
+    };
+    try {
+      await saveRecord(rec, photo, replaceIds);
+      navigator.storage?.persist?.().catch(() => {});
+      await onSaved(rec);
+    } catch {
+      setSaving(false);
+      setAsk({ title: "저장하지 못했습니다", text: "폰 저장 공간이 부족한지 확인하고 다시 저장해 주세요. 적은 내용은 그대로 있습니다.", actions: [] });
+    }
+  };
+  const same = records.filter((r) => r.date === form.date && r.id !== record?.id);
+  const askSame = () => same.length
+    ? setAsk({
+      title: `${dayName(form.date)} 기록이 이미 있습니다`,
+      text: `저장된 기록은 ${same.map((r) => `${r.rows[0].time} ~ ${r.rows.at(-1).time}`).join(", ")}입니다.`,
+      actions: [["이번 것으로 바꾸기", () => store(same.map((r) => r.id))], ["둘 다 남기기", () => store([])]],
+    })
+    : store([]);
+  const save = () => {
+    setTried(true);
+    if (errors.length) { (document.querySelector(".doubt") || problems.current)?.scrollIntoView({ block: "center" }); return; }
+    const above = draft.rows.filter((r) => Number(r.temp) > 0).length;
+    if (above) {
+      setAsk({ title: "영상 온도가 맞습니까?", text: `${above}개가 영상입니다. 기록지 숫자 앞에 빼기(-)가 없는 것이 맞으면 저장하세요.`, actions: [["영상이 맞습니다", askSame]] });
+    } else askSame();
+  };
+
+  return (
+    <>
+      <header className="top"><h1>{record ? "기록 고치기" : "숫자 확인"}</h1><button className="plain" onClick={onCancel}>취소</button></header>
+      {photo && (
+        <div className={zoom ? "photo zoom" : "photo"}>
+          <img src={photo} alt="찍은 기록지. 숫자와 비교하세요." />
+          <button onClick={() => setZoom(!zoom)}>{zoom ? "작게" : "크게"}</button>
+        </div>
+      )}
+      <main className="with-bar">
+        {(errors.length > 0 || warnings.length > 0) && (
+          <ul className="problems" ref={problems}>
+            {errors.map((e) => <li key={e} className={tried ? "bad now" : "bad"}>{e}</li>)}
+            {warnings.map((w) => <li key={w} className={w.startsWith("영상") ? "bad" : ""}>{w}</li>)}
+          </ul>
+        )}
+        <div className="fields">
+          <label>날짜<input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value, dateChoices: undefined })} /></label>
+          <label>기록 간격(분)<input inputMode="numeric" value={form.interval} onChange={(e) => setForm({ ...form, interval: e.target.value.replace(/\D/g, "").slice(0, 3) })} /></label>
+        </div>
+        {form.dateChoices?.length > 0 && (
+          <p className="pick">날짜를 다르게 읽었습니다. 맞는 것을 고르세요.
+            {form.dateChoices.map((d) => <button key={d} onClick={() => setForm({ ...form, date: d, dateChoices: undefined })}>{d}</button>)}
+          </p>
+        )}
+        <p className="hint">사진과 같은 순서입니다. 틀린 숫자는 눌러서 고치세요.</p>
+        <ul className="rows">
+          <li className="add"><button onClick={onTop}>맨 위에 줄 넣기</button></li>
+          {[...form.rows].reverse().map((r) => (
+            <li key={r.id} className={r.choices ? "doubt" : ""}>
+              <div className="row">
+                <input type="time" aria-label="시간" value={r.time} onChange={(e) => setRow(r.id, { time: e.target.value })} />
+                <button className={r.neg ? "sign" : "sign plus"} onClick={() => setRow(r.id, { neg: !r.neg })} aria-label={`${r.neg ? "영하" : "영상"}, 누르면 바뀝니다`}>{r.neg ? "영하 −" : "영상 +"}</button>
+                <input className="temp" inputMode="decimal" aria-label={`${r.time} 온도`} placeholder="빈칸" value={r.abs} onChange={(e) => typed(r, e.target.value)} />
+                <button className="more" aria-label={`${r.time} 줄 넣기, 지우기`} aria-expanded={menu === r.id} onClick={() => setMenu(menu === r.id ? null : r.id)}>⋮</button>
+              </div>
+              {r.choices && (
+                <p className="pick">{r.choices.length > 1 ? "두 번 읽은 값이 다릅니다." : "한 번만 읽힌 줄입니다."} 사진을 보고 고르세요.
+                  {r.choices.map((c) => <button key={c} onClick={() => setRow(r.id, { ...split(c), choices: undefined })}>{deg(Number(c))}</button>)}
+                  <button onClick={() => setRow(r.id, { abs: "", choices: undefined })}>빈칸</button>
+                  {r.choices.length < 2 && <button onClick={() => remove(r.id)}>없는 줄</button>}
+                </p>
+              )}
+              {menu === r.id && <p className="pick"><button onClick={() => insert(r.id)}>아래에 줄 넣기</button><button onClick={() => remove(r.id)}>이 줄 지우기</button></p>}
+            </li>
+          ))}
+        </ul>
+      </main>
+      <div className="bar">
+        <button className="shoot" onClick={save} disabled={saving}>{saving ? "저장하는 중" : errors.length ? "고칠 곳 보기" : "사진과 같습니다. 저장"}</button>
+      </div>
+      {ask && <Ask {...ask} onClose={() => setAsk(null)} />}
+    </>
+  );
+}
+
+function Ask({ title, text, actions, onClose }) {
+  const ref = useRef(null);
+  useEffect(() => { ref.current.showModal(); }, []);
+  return (
+    <dialog ref={ref} onClose={onClose} aria-labelledby="ask">
+      <h2 id="ask">{title}</h2>
+      <p>{text}</p>
+      {actions.map(([label, run]) => <button key={label} className="wide main" onClick={run}>{label}</button>)}
+      <button className="wide" onClick={onClose}>다시 보기</button>
+    </dialog>
+  );
+}
+
+function Detail({ rec, note, onBack, onEdit, onDelete }) {
+  const [photo, setPhoto] = useState(null);
+  const [ask, setAsk] = useState(false);
+  const s = summarize(rec.rows, rec.limit, rec.interval);
+  useEffect(() => { getPhoto(rec.id).then(setPhoto, () => {}); }, [rec.id]);
+  return (
+    <>
+      <header className="top"><h1>{dayName(rec.date)}</h1><button className="plain" onClick={onBack}>목록</button></header>
+      <main>
+        {note && <p className="note" role="status">{note}</p>}
+        <div className="verdict">
+          <Status s={s.status} />
+          <p>
+            {s.over > 0 && `기준 ${deg(rec.limit)}℃보다 높은 기록이 ${s.count}개 중 ${s.over}개입니다. `}
+            {s.blanks > 0 && `읽지 못한 빈칸이 ${s.blanks}개 있습니다. `}
+            {s.gaps > 0 && "기록 간격보다 긴 빈 시간이 있습니다. "}
+            {s.status === "ok" && `모든 기록이 기준 ${deg(rec.limit)}℃ 이하입니다.`}
+          </p>
+        </div>
+        <dl className="stats">
+          <div className="lead"><dt>평균</dt><dd>{deg(s.avg)}<small>℃</small></dd></div>
+          <div><dt>가장 높음{s.warmAt && ` ${s.warmAt}`}</dt><dd>{deg(s.warm)}</dd></div>
+          <div><dt>가장 낮음{s.coldAt && ` ${s.coldAt}`}</dt><dd>{deg(s.cold)}</dd></div>
+          <div className="time"><dt>기록 시간</dt><dd>{s.start} ~ {s.end}, {span(s.minutes)}</dd></div>
+        </dl>
+        <DayChart rows={rec.rows} limit={rec.limit} />
+        <table>
+          <thead><tr><th>시간</th><th>온도(℃)</th><th>판정</th></tr></thead>
+          <tbody>
+            {rec.rows.map((r, i) => (
+              <tr key={i} className={r.temp !== null && r.temp > rec.limit ? "over" : ""}>
+                <td>{r.time}</td><td>{r.temp === null ? "빈칸" : deg(r.temp)}</td><td>{r.temp === null ? "못 읽음" : r.temp > rec.limit ? "초과" : "정상"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {photo && <img className="full" src={photo} alt="저장한 기록지 사진" />}
+        <button className="wide" onClick={() => onEdit(photo)}>고치기</button>
+        <button className="wide danger" onClick={() => setAsk(true)}>이 기록 지우기</button>
+      </main>
+      {ask && <Ask title="이 기록을 지울까요?" text="사진과 숫자가 함께 지워지고 되돌릴 수 없습니다." actions={[["지우기", onDelete]]} onClose={() => setAsk(false)} />}
+    </>
+  );
+}
+
+function Settings({ onDone }) {
+  const [key, setKey] = useState(load(KEY));
+  const now = split(cleanTemp(getLimit()));
+  const [neg, setNeg] = useState(getLimit() <= 0);
+  const [abs, setAbs] = useState(now.abs);
+  const [err, setErr] = useState("");
+  const save = () => {
+    const t = cleanTemp((neg ? "-" : "") + abs);
+    if (!t || Math.abs(+t) > 60) return setErr("기준 온도를 숫자로 넣어 주세요. 예: 18");
+    if (!keep(KEY, key.trim()) || !keep(LIMIT, t)) return setErr("설정을 저장하지 못했습니다. 비공개 창이면 일반 창에서 열어 주세요.");
+    try { localStorage.removeItem("tacho_models"); } catch { /* 없어도 된다 */ }
+    onDone("설정을 저장했습니다.");
+  };
+  return (
+    <>
+      <header className="top"><h1>설정</h1><button className="plain" onClick={() => onDone()}>취소</button></header>
+      <main>
+        {err && <p className="note bad" role="alert">{err}</p>}
+        <section>
+          <h2>기준 온도</h2>
+          <p>이 온도보다 높으면 ‘온도 초과’로 표시합니다. 앞으로 저장하는 기록부터 적용됩니다.</p>
+          <div className="row limit-row">
+            <button className={neg ? "sign" : "sign plus"} onClick={() => setNeg(!neg)} aria-label={`${neg ? "영하" : "영상"}, 누르면 바뀝니다`}>{neg ? "영하 −" : "영상 +"}</button>
+            <input className="temp" inputMode="decimal" aria-label="기준 온도" value={abs} onChange={(e) => setAbs(e.target.value)} /><span>℃ 이하</span>
+          </div>
+        </section>
+        <section>
+          <h2>사진 읽기 키</h2>
+          <p>구글 Gemini의 무료 키입니다. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">구글에서 키 만들기</a>를 눌러 만든 뒤 복사해서 붙여 넣으세요.</p>
+          <input className="key" type="password" autoComplete="off" aria-label="Gemini 키" placeholder="여기에 붙여 넣기" value={key} onChange={(e) => setKey(e.target.value)} />
+        </section>
+        <section>
+          <h2>기록 보관</h2>
+          <p>기록과 사진은 이 폰에만 저장됩니다. 앱을 지우거나 폰을 바꾸면 사라지므로 매달 엑셀을 받아 두세요. 사진은 숫자를 읽을 때만 구글로 보냅니다.</p>
+        </section>
+        <button className="wide main" onClick={save}>저장</button>
+      </main>
+    </>
+  );
+}
