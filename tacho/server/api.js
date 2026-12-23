@@ -13,6 +13,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS history (record_id TEXT NOT NULL, version INTEGER NOT NULL, action TEXT NOT NULL, by_name TEXT NOT NULL, at TEXT NOT NULL, date TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (record_id, version))`,
   `CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
+const TRUCKS = ["1호차", "2호차"]; // 맨 앞이 평소에 쓰는 차
 const prepared = new WeakSet();
 
 class Stop extends Error {
@@ -43,15 +44,21 @@ async function limitOf(db) {
   return r ? Number(r.value) : DEFAULT_LIMIT;
 }
 
+async function trucksOf(db) {
+  const r = await db.prepare("SELECT value FROM settings WHERE key = 'trucks'").first();
+  return r ? JSON.parse(r.value) : TRUCKS;
+}
+
 // 화면과 같은 규칙으로 다시 검사한다. 앱이 잘못되어도 틀린 숫자가 들어오지 않게 한다
-function cleanRecord(r, limit) {
+function cleanRecord(r, limit, trucks) {
   if (!r || !Array.isArray(r.rows) || r.rows.length > 300) throw new Stop(400, "기록 모양이 잘못되었습니다.");
   const rows = r.rows.map((x) => ({ time: x?.time, temp: x?.temp === null ? "" : typeof x?.temp === "number" ? cleanTemp(x.temp) || "?" : "?" }));
+  if (!trucks.includes(r.truck ?? "")) throw new Stop(400, "어느 차인지 골라 주세요. 차 이름이 바뀌었으면 새로 불러온 뒤 고르세요.");
   const date = cleanDate(r.date);
   const interval = Number.isInteger(r.interval) && r.interval > 0 && r.interval <= 999 ? r.interval : 10;
   const { errors } = check({ date, interval, rows }, date);
   if (errors.length) throw new Stop(400, errors[0]);
-  return { date, body: JSON.stringify({ interval, limit, rows: rows.map((x) => ({ time: x.time, temp: x.temp === "" ? null : Number(x.temp) })) }) };
+  return { date, body: JSON.stringify({ interval, limit, truck: r.truck ?? "", rows: rows.map((x) => ({ time: x.time, temp: x.temp === "" ? null : Number(x.temp) })) }) };
 }
 const ids = (v) => JSON.stringify(Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 5000) : []);
 // body는 이미 JSON이라 풀지 않고 이어 붙인다
@@ -108,7 +115,7 @@ async function route(req, env) {
   switch (act) {
     case "GET me": {
       const key = me.role !== "viewer" && (await db.prepare("SELECT value FROM settings WHERE key = 'gemini'").first());
-      return send({ ...me, limit: await limitOf(db), ...(me.role !== "viewer" && { key: key?.value ?? "" }) });
+      return send({ ...me, limit: await limitOf(db), trucks: await trucksOf(db), ...(me.role !== "viewer" && { key: key?.value ?? "" }) });
     }
 
     case "GET records": {
@@ -133,7 +140,7 @@ async function route(req, env) {
       if (replace !== "[]") need(admin);
       const moved = admin && input.imported === true;
       const limit = moved && Number.isFinite(record.limit) && Math.abs(record.limit) <= 60 ? record.limit : await limitOf(db);
-      const c = cleanRecord(record, limit);
+      const c = cleanRecord(record, limit, [...(await trucksOf(db)), ...(moved ? [""] : [])]); // 옮긴 옛 기록에는 차 이름이 없다
       const known = JSON.stringify([...JSON.parse(ids(input.knownIds)), ...JSON.parse(replace), record.id]);
       const steps = [
         // 내가 모르는 같은 날 기록이 있으면 넣지 않는다. 한 문장이라 두 사람이 동시에 보내도 안전하다
@@ -165,7 +172,8 @@ async function route(req, env) {
       const late = new Stop(409, "다른 사람이 먼저 고치거나 지웠습니다. 새로 불러온 기록을 확인해 주세요.");
       if (!old || old.version !== v) throw late;
       const del = req.method === "DELETE";
-      const c = del ? old : cleanRecord(input.record, JSON.parse(old.body).limit);
+      const was = JSON.parse(old.body);
+      const c = del ? old : cleanRecord(input.record, was.limit, [...(await trucksOf(db)), was.truck]);
       const [done] = await db.batch([
         del
           ? db.prepare("UPDATE records SET deleted_at = ?3, version = version + 1 WHERE id = ?1 AND version = ?2 AND deleted_at IS NULL").bind(id, v, now)
@@ -182,6 +190,11 @@ async function route(req, env) {
       if ("limit" in input) {
         if (!Number.isFinite(input.limit) || Math.abs(input.limit) > 60) throw new Stop(400, "기준 온도를 숫자로 넣어 주세요.");
         set.push(["limit", String(input.limit)]);
+      }
+      if ("trucks" in input) {
+        const t = Array.isArray(input.trucks) ? input.trucks.map((x) => String(x ?? "").trim().replace(/\s+/g, " ")) : [];
+        if (t.length !== 2 || t.some((x) => !x || x.length > 12) || t[0] === t[1]) throw new Stop(400, "차 이름 두 개를 서로 다르게, 12자 안으로 넣어 주세요.");
+        set.push(["trucks", JSON.stringify(t)]);
       }
       if ("key" in input) set.push(["gemini", String(input.key ?? "").trim().slice(0, 300)]);
       if (set.length) await db.batch(set.map(([k, val]) => db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value").bind(k, val)));

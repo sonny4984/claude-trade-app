@@ -34,7 +34,7 @@ async function start() {
   return { env, call, admin, driver: d.code, driver2: d2.code, viewer: v.code, ids: { d: d.id, v: v.id } };
 }
 const PHOTO = "data:image/jpeg;base64,AAAA";
-const rec = (id, date = "2026-12-23", temp = -20.2) => ({ id: `record-${id}`, date, interval: 10, rows: [{ time: "07:37", temp }, { time: "07:47", temp: null }, { time: "07:57", temp: -19 }] });
+const rec = (id, date = "2026-12-23", temp = -20.2) => ({ id: `record-${id}`, date, interval: 10, truck: "1호차", rows: [{ time: "07:37", temp }, { time: "07:47", temp: null }, { time: "07:57", temp: -19 }] });
 const post = (x, who, r, more) => x.call(who, "POST", "records", { record: r, photo: PHOTO, ...more });
 
 test("설정 암호 없이는 관리자를 만들 수 없다", async () => {
@@ -157,9 +157,25 @@ test("막은 사람은 바로 못 들어오고, 새 코드를 주면 옛 코드�
   assert.equal((await x.call(x.admin, "PUT", `people/${me}`, { role: "viewer" })).status, 400);
 });
 
+test("어느 차인지 남고, 없는 차로는 저장할 수 없다", async () => {
+  const x = await start();
+  assert.deepEqual((await x.call(x.driver, "GET", "me")).data.trucks, ["1호차", "2호차"]);
+  for (const truck of ["", undefined, "3호차"]) assert.equal((await post(x, x.driver, { ...rec(1), truck })).status, 400);
+  await post(x, x.driver, { ...rec(1), truck: "2호차" });
+  assert.equal((await x.call(x.viewer, "GET", "records")).data[0].truck, "2호차");
+  for (const trucks of [["가"], ["가", "가"], ["", "나"], "x"]) assert.equal((await x.call(x.admin, "PUT", "settings", { trucks })).status, 400);
+  await x.call(x.admin, "PUT", "settings", { trucks: ["12가3456", "78나9012"] });
+  // 차 이름을 바꿔도 옛 기록은 저장 당시 이름을 지키고, 고칠 수도 있다
+  assert.equal((await x.call(x.admin, "PUT", "records/record-1", { version: 1, record: { ...rec(1), truck: "2호차" } })).status, 200);
+  assert.equal((await x.call(x.admin, "PUT", "records/record-1", { version: 2, record: { ...rec(1), truck: "1호차" } })).status, 400);
+  const e = await x.call(x.admin, "PUT", "records/record-1", { version: 2, record: { ...rec(1), truck: "78나9012" } });
+  assert.equal(e.data.truck, "78나9012");
+  assert.deepEqual((await x.call(x.admin, "GET", "records/record-1/history")).data.map((h) => h.truck), ["2호차", "2호차", "78나9012"]);
+});
+
 test("옮긴 기록은 옛 기준을 유지하고 내역에 표시된다", async () => {
   const x = await start();
-  await post(x, x.admin, { ...rec(1), limit: -18 }, { imported: true });
+  await post(x, x.admin, { ...rec(1), limit: -18, truck: undefined }, { imported: true });
   assert.equal((await x.call(x.viewer, "GET", "records")).data[0].limit, -18);
   assert.equal((await x.call(x.viewer, "GET", "records/record-1/history")).data[0].action, "import");
 });
