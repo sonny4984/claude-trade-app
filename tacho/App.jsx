@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { DEFAULT_LIMIT, isOver, cleanTemp, fromAI, merge, check, summarize } from "./lib/receipt.js";
 import { readTwice } from "./lib/gemini.js";
-import { allRecords, getPhoto, saveRecord, deleteRecord } from "./lib/db.js";
+import { SHARED, allRecords, getPhoto, saveRecord, deleteRecord } from "./lib/store.js";
+import { call, getCode, setCode } from "./lib/remote.js";
+import { Login, People, Move, ROLE } from "./Team.jsx";
 import { monthFile, STATUS_TEXT } from "./lib/excel.js";
 import { DayChart, MonthChart, deg } from "./Charts.jsx";
 
@@ -9,7 +11,7 @@ const KEY = "gemini_api_key"; // 결과통보서 앱과 같은 이름이라 한 
 const LIMIT = "tacho_limit";
 const load = (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
 const keep = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
-const getLimit = () => { const s = cleanTemp(load(LIMIT)); return s ? Number(s) : DEFAULT_LIMIT; };
+const localLimit = () => { const s = cleanTemp(load(LIMIT)); return s ? Number(s) : DEFAULT_LIMIT; };
 
 const today = () => {
   const d = new Date();
@@ -17,6 +19,7 @@ const today = () => {
 };
 const dayName = (date) => `${+date.slice(5, 7)}월 ${+date.slice(8)}일 (${"일월화수목금토"[new Date(`${date}T00:00`).getDay()]})`;
 const span = (m) => `${Math.floor(m / 60) ? `${Math.floor(m / 60)}시간 ` : ""}${m % 60}분`;
+const when = (iso) => new Date(iso).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const byDate = (a, b) => (a.date + a.rows[0].time).localeCompare(b.date + b.rows[0].time);
 
@@ -59,11 +62,36 @@ export default function App() {
   const [month, setMonth] = useState(today().slice(0, 7));
   const [note, setNote] = useState("");
 
-  const refresh = () => allRecords().then((r) => setRecords(r.sort(byDate)), () => {
-    setRecords([]);
-    setNote("이 창에서는 기록을 저장할 수 없습니다. 비공개 창을 닫고 일반 창에서 열어 주세요.");
-  });
-  useEffect(() => { refresh(); }, []);
+  // 혼자 쓸 때는 이 폰의 주인이 관리자다
+  const [me, setMe] = useState(SHARED ? null : { role: "admin" });
+  const [stuck, setStuck] = useState("");
+  const [entry, setEntry] = useState(SHARED && !getCode() ? " " : ""); // 비어 있지 않으면 들어가기 화면
+
+  const refresh = async () => {
+    if (!SHARED) {
+      return allRecords().then((r) => setRecords(r.sort(byDate)), () => {
+        setRecords([]);
+        setNote("이 창에서는 기록을 저장할 수 없습니다. 비공개 창을 닫고 일반 창에서 열어 주세요.");
+      });
+    }
+    try {
+      const [who, r] = await Promise.all([call("GET", "me"), allRecords()]);
+      setMe(who);
+      setRecords(r.sort(byDate));
+      setStuck("");
+      setEntry("");
+    } catch (e) {
+      if (e.status === 401) { setCode(""); setMe(null); setRecords(null); setEntry(e.message); } else setStuck(e.message);
+    }
+  };
+  useEffect(() => { if (!SHARED || getCode()) refresh(); }, []);
+  // 다른 사람이 넣은 기록이 보이게, 앱으로 돌아올 때마다 새로 불러온다
+  useEffect(() => {
+    if (!SHARED) return undefined;
+    const f = () => document.visibilityState === "visible" && getCode() && refresh();
+    document.addEventListener("visibilitychange", f);
+    return () => document.removeEventListener("visibilitychange", f);
+  }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
   const go = (name, rest) => setView({ name, ...rest });
   const home = (msg = "") => { setNote(msg); go("home"); };
@@ -74,27 +102,37 @@ export default function App() {
     try { go("review", { photo: await shrink(file) }); } catch (e) { setNote(e.message); }
   };
 
-  if (!records) return null;
+  if (entry) return <Login message={entry.trim()} onEnter={async () => { await refresh(); go("home"); }} />;
+  if (!records || !me) {
+    return stuck ? <main><p className="note bad" role="alert">{stuck}</p><button className="wide main" onClick={refresh}>다시 불러오기</button></main> : <main><p className="empty">불러오는 중입니다.</p></main>;
+  }
+  const limit = SHARED ? me.limit : localLimit();
+  const key = SHARED ? me.key : load(KEY);
+  const admin = me.role === "admin";
   if (view.name === "review") {
     return (
-      <Review key={view.photo?.length} {...view} records={records}
+      <Review key={view.photo?.length} {...view} {...{ records, limit, admin, apiKey: key, refresh }}
         onCancel={() => (view.record ? go("detail", { id: view.record.id }) : home())}
         onSettings={() => go("settings")}
         onSaved={async (rec) => { await refresh(); setMonth(rec.date.slice(0, 7)); setNote("저장했습니다."); go("detail", { id: rec.id }); }} />
     );
   }
-  if (view.name === "settings") return <Settings onDone={home} />;
+  if (view.name === "settings") {
+    return <Settings {...{ me, limit, apiKey: key, records }} onDone={async (msg) => { if (SHARED && msg) await refresh(); home(msg); }} onPeople={() => go("people")} onMoved={refresh}
+      onLeave={() => { setCode(""); setMe(null); setRecords(null); setEntry(" "); }} />;
+  }
+  if (view.name === "people") return <People me={me} onBack={() => go("settings")} />;
   const rec = view.name === "detail" && records.find((r) => r.id === view.id);
   if (rec) {
     return (
-      <Detail rec={rec} note={note} onBack={() => home()}
+      <Detail key={rec.id + rec.version} rec={rec} note={note} admin={admin} onBack={() => home()}
         onEdit={(photo) => { setNote(""); go("review", { photo, record: rec }); }}
         onDelete={async () => {
-          try { await deleteRecord(rec.id); await refresh(); home("기록을 지웠습니다."); } catch { setNote("지우지 못했습니다. 다시 눌러 주세요."); }
+          try { await deleteRecord(rec); await refresh(); home("기록을 지웠습니다."); } catch (e) { if (SHARED) await refresh(); setNote(SHARED ? e.message : "지우지 못했습니다. 다시 눌러 주세요."); }
         }} />
     );
   }
-  return <Home {...{ records, month, setMonth, note, onPhoto, go, setNote }} />;
+  return <Home {...{ records, month, setMonth, note: stuck || note, onPhoto, go, setNote, me, hasKey: !!key, refresh }} />;
 }
 
 function Camera() {
@@ -119,7 +157,8 @@ function Status({ s }) {
   return <span className={`status ${s}`}><i aria-hidden="true">{{ ok: "✓", over: "!", check: "?" }[s]}</i>{STATUS_TEXT[s]}</span>;
 }
 
-function Home({ records, month, setMonth, note, setNote, onPhoto, go }) {
+function Home({ records, month, setMonth, note, setNote, onPhoto, go, me, hasKey, refresh }) {
+  const writer = me.role !== "viewer";
   const [busy, setBusy] = useState(false);
   const mine = records.filter((r) => r.date.startsWith(month));
   const sums = mine.map((r) => summarize(r.rows, r.limit, r.interval));
@@ -147,7 +186,6 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go }) {
       setBusy(false);
     }
   };
-  const hasKey = !!load(KEY);
   const apple = /iPhone|iPad/.test(navigator.userAgent);
   return (
     <>
@@ -155,9 +193,9 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go }) {
         <h1>냉동탑차 온도기록</h1>
         <button className="plain" onClick={() => go("settings")}>설정</button>
       </header>
-      <main className="with-bar">
+      <main className={writer ? "with-bar" : ""}>
         {note && <p className="note" role="status">{note}</p>}
-        {(!hasKey || !records.length) && (
+        {((writer && !hasKey) || !records.length) && (
           <section className="start">
             <h2>처음 쓰는 방법</h2>
             <ol>
@@ -166,8 +204,11 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go }) {
                   ? "사파리 아래 공유 단추를 누르고 ‘홈 화면에 추가’를 고르세요. 그다음부터는 바탕화면에 생긴 아이콘으로만 여세요."
                   : "브라우저 메뉴에서 ‘홈 화면에 추가’를 고르세요. 그다음부터는 바탕화면에 생긴 아이콘으로만 여세요."}</li>
               )}
-              <li>{hasKey ? "사진 읽기 키를 넣었습니다." : <><button className="link" onClick={() => go("settings")}>사진 읽기 키 넣기</button> (무료, 한 번만)</>}</li>
-              <li>아래 ‘사진 찍기’를 눌러 기록지를 찍으세요. 글자가 화면에 가득 차게, 그림자 없이 찍으면 잘 읽습니다.</li>
+              {me.role === "admin" && <li>{hasKey ? "사진 읽기 키를 넣었습니다." : <><button className="link" onClick={() => go("settings")}>사진 읽기 키 넣기</button> (무료, 한 번만)</>}</li>}
+              {SHARED && me.role === "admin" && <li><button className="link" onClick={() => go("people")}>함께 쓸 사람 넣기</button></li>}
+              {me.role === "driver" && !hasKey && <li>아직 사진 읽기 키가 없습니다. 관리자에게 설정에서 넣어 달라고 하세요. 그 전에는 직접 적을 수 있습니다.</li>}
+              {!writer && <li>기사가 기록지를 찍어 저장하면 여기에 나타납니다.</li>}
+              {writer && <li>아래 ‘사진 찍기’를 눌러 기록지를 찍으세요. 글자가 화면에 가득 차게, 그림자 없이 찍으면 잘 읽습니다.</li>}
             </ol>
           </section>
         )}
@@ -187,7 +228,7 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go }) {
               {mine.map((r, i) => ({ r, s: sums[i] })).reverse().map(({ r, s }) => (
                 <li key={r.id}>
                   <button onClick={() => { setNote(""); go("detail", { id: r.id }); }}>
-                    <span className="when"><b>{dayName(r.date)}</b><small>{s.start} ~ {s.end}</small></span>
+                    <span className="when"><b>{dayName(r.date)}</b><small>{s.start} ~ {s.end}</small>{r.by && <small>{r.by}</small>}</span>
                     <span className="avg"><b>{deg(s.avg)}</b><small>평균 ℃</small></span>
                     <Status s={s.status} />
                   </button>
@@ -196,17 +237,19 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go }) {
             </ul>
             <button className="wide" onClick={excel} disabled={busy}>{busy ? "엑셀 만드는 중" : `${+month.slice(5)}월 엑셀 받기`}</button>
           </>
-        ) : <p className="empty">이달에 저장한 기록이 없습니다. 기록지를 찍으면 여기에 날짜별로 쌓입니다.</p>}
+        ) : <p className="empty">이달에 저장한 기록이 없습니다.{writer && " 기록지를 찍으면 여기에 날짜별로 쌓입니다."}</p>}
+        {SHARED && <button className="link again" onClick={async () => { setNote(""); await refresh(); }}>새로 불러오기</button>}
       </main>
-      <div className="bar">
+      {writer && <div className="bar">
         <PhotoButton camera className="shoot" onPhoto={onPhoto}><Camera />사진 찍기</PhotoButton>
         <PhotoButton className="album" onPhoto={onPhoto}>앨범에서</PhotoButton>
-      </div>
+      </div>}
     </>
   );
 }
 
-function Review({ photo, record, records, onCancel, onSaved, onSettings }) {
+function Review({ photo, record, records, limit, admin, apiKey, refresh, onCancel, onSaved, onSettings }) {
+  const newId = useRef(`${Date.now()}-${Math.random().toString(36).slice(2, 10)}`); // 다시 저장해도 같은 번호라 두 번 들어가지 않는다
   const [form, setForm] = useState(() => record
     ? toForm({ date: record.date, interval: record.interval, rows: record.rows.map((r) => ({ time: r.time, temp: r.temp === null ? "" : cleanTemp(r.temp) })) })
     : null);
@@ -225,7 +268,7 @@ function Review({ photo, record, records, onCancel, onSaved, onSettings }) {
     setState("reading");
     setMsg("기록지를 읽는 중입니다. 보통 10~30초 걸립니다.");
     try {
-      const got = await readTwice({ base64: photo.split(",")[1], mimeType: "image/jpeg" }, load(KEY), { accept: fromAI, onStatus: (m) => alive.current && setMsg(m) });
+      const got = await readTwice({ base64: photo.split(",")[1], mimeType: "image/jpeg" }, apiKey, { accept: fromAI, onStatus: (m) => alive.current && setMsg(m) });
       if (!alive.current) return;
       setOnce(got.length < 2);
       setForm(toForm(got.length < 2 ? got[0] : merge(got[0], got[1])));
@@ -246,7 +289,7 @@ function Review({ photo, record, records, onCancel, onSaved, onSettings }) {
           <p className={state === "failed" ? "note bad" : "note"} role="status">{msg}</p>
           {state === "failed" && (
             <div className="choices">
-              {load(KEY) ? <button className="wide main" onClick={read}>다시 읽기</button> : <button className="wide main" onClick={onSettings}>설정 열기</button>}
+              {apiKey ? <button className="wide main" onClick={read}>다시 읽기</button> : admin && <button className="wide main" onClick={onSettings}>설정 열기</button>}
               <button className="wide" onClick={() => { setForm(blankForm()); setState("ready"); }}>사진 보고 직접 적기</button>
             </div>
           )}
@@ -273,25 +316,30 @@ function Review({ photo, record, records, onCancel, onSaved, onSettings }) {
     setAsk(null);
     setSaving(true);
     const rec = {
-      id: record?.id ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      date: form.date, interval: Number(form.interval) || 10, limit: record?.limit ?? getLimit(), savedAt: new Date().toISOString(),
+      id: record?.id ?? newId.current,
+      date: form.date, interval: Number(form.interval) || 10, limit: record?.limit ?? limit, savedAt: new Date().toISOString(), ...(record?.version && { version: record.version }),
       rows: draft.rows.map((r) => ({ time: r.time, temp: cleanTemp(r.temp) === "" ? null : Number(cleanTemp(r.temp)) })),
     };
     try {
-      await saveRecord(rec, photo, replaceIds);
-      navigator.storage?.persist?.().catch(() => {});
+      await saveRecord(rec, photo, { edit: !!record, replaceIds, knownIds: same.map((r) => r.id) });
+      if (!SHARED) navigator.storage?.persist?.().catch(() => {});
       await onSaved(rec);
-    } catch {
+    } catch (e) {
       setSaving(false);
+      if (SHARED) {
+        if (e.same) await refresh(); // 방금 들어온 같은 날 기록을 불러와 다음 저장 때 묻는다
+        setAsk({ title: "저장하지 못했습니다", text: `${e.message} 적은 내용은 그대로 있습니다.`, actions: [] });
+        return;
+      }
       setAsk({ title: "저장하지 못했습니다", text: "폰 저장 공간이 부족한지 확인하고 다시 저장해 주세요. 적은 내용은 그대로 있습니다.", actions: [] });
     }
   };
   const same = records.filter((r) => r.date === form.date && r.id !== record?.id);
-  const askSame = () => same.length
+  const askSame = () => same.length && form.date !== record?.date
     ? setAsk({
       title: `${dayName(form.date)} 기록이 이미 있습니다`,
-      text: `저장된 기록은 ${same.map((r) => `${r.rows[0].time} ~ ${r.rows.at(-1).time}`).join(", ")}입니다.`,
-      actions: [["이번 것으로 바꾸기", () => store(same.map((r) => r.id))], ["둘 다 남기기", () => store([])]],
+      text: `저장된 기록은 ${same.map((r) => `${r.rows[0].time} ~ ${r.rows.at(-1).time}${r.by ? ` (${r.by})` : ""}`).join(", ")}입니다.${admin ? "" : " 잘못 저장한 기록이면 관리자에게 지워 달라고 하세요."}`,
+      actions: [...(admin && !record ? [["이번 것으로 바꾸기", () => store(same.map((r) => r.id))]] : []), ["둘 다 남기기", () => store([])]],
     })
     : store([]);
   const save = () => {
@@ -372,11 +420,13 @@ function Ask({ title, text, actions, onClose }) {
   );
 }
 
-function Detail({ rec, note, onBack, onEdit, onDelete }) {
+function Detail({ rec, note, admin, onBack, onEdit, onDelete }) {
   const [photo, setPhoto] = useState(null);
+  const [photoNote, setPhotoNote] = useState(SHARED ? "사진을 불러오는 중입니다." : "");
+  const [past, setPast] = useState(null);
   const [ask, setAsk] = useState(false);
   const s = summarize(rec.rows, rec.limit, rec.interval);
-  useEffect(() => { getPhoto(rec.id).then(setPhoto, () => {}); }, [rec.id]);
+  useEffect(() => { getPhoto(rec.id).then((p) => { setPhoto(p); setPhotoNote(p ? "" : "저장한 사진이 없습니다."); }, (e) => setPhotoNote(SHARED ? `사진을 불러오지 못했습니다. ${e.message}` : "")); }, [rec.id]);
   return (
     <>
       <header className="top"><h1>{dayName(rec.date)}</h1><button className="plain" onClick={onBack}>목록</button></header>
@@ -408,24 +458,58 @@ function Detail({ rec, note, onBack, onEdit, onDelete }) {
             ))}
           </tbody>
         </table>
-        {photo && <img className="full" src={photo} alt="저장한 기록지 사진" />}
-        <button className="wide" onClick={() => onEdit(photo)}>고치기</button>
-        <button className="wide danger" onClick={() => setAsk(true)}>이 기록 지우기</button>
+        {photo ? <img className="full" src={photo} alt="저장한 기록지 사진" /> : photoNote && <p className="hint">{photoNote}</p>}
+        {rec.by && (
+          <section className="past">
+            <p><b>{rec.by}</b> 입력, {when(rec.savedAt)}{rec.editedBy && <><br /><b>{rec.editedBy}</b> 고침, {when(rec.editedAt)}</>}</p>
+            {rec.editedBy && !past && <button className="link" onClick={() => call("GET", `records/${rec.id}/history`).then(setPast, (e) => setPhotoNote(e.message))}>고친 내역 보기</button>}
+            {past && <History list={past} />}
+          </section>
+        )}
+        {admin && <>
+          <button className="wide" onClick={() => onEdit(photo)}>고치기</button>
+          <button className="wide danger" onClick={() => setAsk(true)}>이 기록 지우기</button>
+        </>}
       </main>
-      {ask && <Ask title="이 기록을 지울까요?" text="사진과 숫자가 함께 지워지고 되돌릴 수 없습니다." actions={[["지우기", onDelete]]} onClose={() => setAsk(false)} />}
+      {ask && <Ask title="이 기록을 지울까요?" text={SHARED ? "모든 사람의 목록에서 사라집니다. 누가 지웠는지는 서버에 남습니다." : "사진과 숫자가 함께 지워지고 되돌릴 수 없습니다."} actions={[["지우기", onDelete]]} onClose={() => setAsk(false)} />}
     </>
   );
 }
 
-function Settings({ onDone }) {
-  const [key, setKey] = useState(load(KEY));
-  const now = split(cleanTemp(getLimit()));
-  const [neg, setNeg] = useState(getLimit() <= 0);
+/** 고칠 때마다 무엇이 어떻게 바뀌었는지 */
+function History({ list }) {
+  const t = (v) => (v === null ? "빈칸" : v === undefined ? "없음" : deg(v));
+  return (
+    <ul>
+      {list.map((h, i) => {
+        const p = list[i - 1];
+        const diff = [];
+        if (p) {
+          if (p.date !== h.date) diff.push(`날짜 ${p.date} → ${h.date}`);
+          const [a, b] = [new Map(p.rows.map((r) => [r.time, r.temp])), new Map(h.rows.map((r) => [r.time, r.temp]))];
+          for (const time of new Set([...a.keys(), ...b.keys()])) if (a.get(time) !== b.get(time)) diff.push(`${time} ${t(a.get(time))} → ${t(b.get(time))}`);
+        }
+        return <li key={h.version}><b>{h.by}</b> {{ create: "입력", import: "옮겨 넣음", edit: "고침" }[h.action] ?? "지움"}, {when(h.at)}{diff.map((d) => <span key={d}>{d}</span>)}</li>;
+      })}
+    </ul>
+  );
+}
+
+function Settings({ me, limit, apiKey, records, onDone, onPeople, onLeave, onMoved }) {
+  const [key, setKey] = useState(apiKey || "");
+  const [busy, setBusy] = useState(false);
+  const now = split(cleanTemp(limit));
+  const [neg, setNeg] = useState(limit <= 0);
   const [abs, setAbs] = useState(now.abs);
   const [err, setErr] = useState("");
-  const save = () => {
+  const save = async () => {
     const t = cleanTemp((neg ? "-" : "") + abs);
     if (!t || Math.abs(+t) > 60) return setErr("기준 온도를 숫자로 넣어 주세요. 예: 10");
+    if (SHARED) {
+      setBusy(true);
+      try { await call("PUT", "settings", { limit: Number(t), key: key.trim() }); } catch (e) { setBusy(false); return setErr(e.message); }
+      return onDone("설정을 저장했습니다.");
+    }
     if (!keep(KEY, key.trim()) || !keep(LIMIT, t)) return setErr("설정을 저장하지 못했습니다. 비공개 창이면 일반 창에서 열어 주세요.");
     try { localStorage.removeItem("tacho_models"); } catch { /* 없어도 된다 */ }
     onDone("설정을 저장했습니다.");
@@ -435,6 +519,14 @@ function Settings({ onDone }) {
       <header className="top"><h1>설정</h1><button className="plain" onClick={() => onDone()}>취소</button></header>
       <main>
         {err && <p className="note bad" role="alert">{err}</p>}
+        {SHARED && (
+          <section>
+            <h2>{me.name}</h2>
+            <p>{ROLE[me.role]}로 들어와 있습니다. <button className="link" onClick={onLeave}>나가기</button></p>
+          </section>
+        )}
+        {me.role !== "admin" ? <section><h2>이상 온도 기준</h2><p>{deg(limit)}℃까지 오르면 ‘온도 이상’으로 표시합니다. 기준은 관리자가 바꿀 수 있습니다.</p></section> : <>
+        {SHARED && <button className="wide" onClick={onPeople}>함께 쓰는 사람</button>}
         <section>
           <h2>이상 온도 기준</h2>
           <p>이 온도까지 오르면 ‘온도 이상’으로 표시합니다. 앞으로 저장하는 기록부터 적용됩니다.</p>
@@ -448,11 +540,13 @@ function Settings({ onDone }) {
           <p>구글 Gemini의 무료 키입니다. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">구글에서 키 만들기</a>를 눌러 만든 뒤 복사해서 붙여 넣으세요.</p>
           <input className="key" type="password" autoComplete="off" aria-label="Gemini 키" placeholder="여기에 붙여 넣기" value={key} onChange={(e) => setKey(e.target.value)} />
         </section>
-        <section>
+        {SHARED ? <Move records={records} onMoved={onMoved} /> : <section>
           <h2>기록 보관</h2>
           <p>기록과 사진은 이 폰에만 저장됩니다. 앱을 지우거나 폰을 바꾸면 사라지므로 매달 엑셀을 받아 두세요. 사진은 숫자를 읽을 때만 구글로 보냅니다.</p>
-        </section>
-        <button className="wide main" onClick={save}>저장</button>
+          <Move records={records} />
+        </section>}
+        <button className="wide main" onClick={save} disabled={busy}>저장</button>
+        </>}
       </main>
     </>
   );

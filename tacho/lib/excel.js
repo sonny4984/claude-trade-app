@@ -9,7 +9,8 @@ const num = (value, format = "0.0", more = {}) => (value === null ? { value: "",
 
 /** 월별 엑셀에 들어갈 시트 두 장. records는 날짜 순서로 넣는다 */
 export function sheets(records) {
-  const days = [head(["날짜", "시작", "끝", "기록 시간(분)", "기록 수", "평균(℃)", "최고(℃)", "최저(℃)", "이상 기준(℃ 이상)", "이상 횟수", "빈칸 수", "판정"])];
+  const who = records.some((r) => r.by); // 공유 앱에서만 입력한 사람이 있다
+  const days = [head(["날짜", "시작", "끝", "기록 시간(분)", "기록 수", "평균(℃)", "최고(℃)", "최저(℃)", "이상 기준(℃ 이상)", "이상 횟수", "빈칸 수", "판정", ...(who ? ["입력", "고침"] : [])])];
   const all = [head(["날짜", "시간", "온도(℃)", "이상 기준(℃ 이상)", "판정"])];
   for (const r of records) {
     const s = summarize(r.rows, r.limit, r.interval);
@@ -18,6 +19,7 @@ export function sheets(records) {
       { value: r.date }, { value: s.start }, { value: s.end }, num(s.minutes, "0"), num(s.count, "0"),
       num(s.avg), num(s.warm), num(s.cold), num(r.limit), num(s.over, "0"), num(s.blanks, "0"),
       { value: STATUS_TEXT[s.status], ...mark },
+      ...(who ? [{ value: r.by || "" }, { value: r.editedBy || "" }] : []),
     ]);
     for (const x of r.rows) {
       const over = isOver(x.temp, r.limit);
@@ -27,7 +29,7 @@ export function sheets(records) {
   }
   const w = (list) => list.map((width) => ({ width }));
   return [
-    { sheet: "날짜별 정리", data: days, columns: w([12, 8, 8, 13, 9, 10, 10, 10, 18, 10, 9, 11]), stickyRowsCount: 1 },
+    { sheet: "날짜별 정리", data: days, columns: w([12, 8, 8, 13, 9, 10, 10, 10, 18, 10, 9, 11, 12, 12]), stickyRowsCount: 1 },
     { sheet: "시간별 온도", data: all, columns: w([12, 8, 10, 18, 11]), stickyRowsCount: 1 },
   ];
 }

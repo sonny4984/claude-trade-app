@@ -26,10 +26,10 @@ async function tx(mode, run) {
 export const allRecords = () => tx("readonly", (r) => r.getAll());
 export const getPhoto = (id) => tx("readonly", (_, p) => p.get(id)).then((x) => x?.photo ?? null);
 /** replaceIds: 같은 날 기록을 바꿀 때 함께 지울 것. 한 번에 처리해서 중간에 꺼져도 둘 다 잃지 않는다 */
-export const saveRecord = (rec, photo, replaceIds = []) =>
+export const saveRecord = (rec, photo, { replaceIds = [] } = {}) =>
   tx("readwrite", (r, p) => {
     for (const id of replaceIds) { r.delete(id); p.delete(id); }
     r.put(rec);
     if (photo) p.put({ id: rec.id, photo });
   });
-export const deleteRecord = (id) => tx("readwrite", (r, p) => { r.delete(id); p.delete(id); });
+export const deleteRecord = ({ id }) => tx("readwrite", (r, p) => { r.delete(id); p.delete(id); });
