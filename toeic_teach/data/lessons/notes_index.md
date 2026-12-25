@@ -83,3 +83,4 @@
 | 12/22 | gauss_1222 (pdf/p1) | 맥스웰 1번(전기장 가우스 법칙) 그림 카드. 동하가 7ItDC09XboQ(공대조교형) 보다가 막힘 → 12/27로, 카드만 |
 | morning_1223 | 12/23 L1 4일차 10문항 + 중첩의 원리 오답 풀이(EXAMPLE) | interview_bank |
 | morning_1224 | 12/24 L1 5일차 10문항 + 커패시터 그림 카드 | interview_bank |
+| morning_1226 | 12/26 L1 마지막 날 10문항 + 테브난 건전지 그림 + 임피던스 그림 카드 | interview_bank |
