@@ -31,3 +31,8 @@
 - https://www.youtube.com/watch?v=upzEXuJ46HU (전자공학부 이수찬, 5:27) ★ 0:00~1:16 (ln x 뜻 + 미분의 정의에 ln x 넣기), 5:07~5:27 (결론 1/x). 건너뛰기 1:20~4:34 (로그 성질, e의 극한 변형. 앞 영상을 본 걸 전제로 함).
 - 면접 질문(25): "sin·cos·log를 미분하면?" → cos x, −sin x, 1/x
 - 아직 확인 못 함(서버 503): cwUru_Jfmzo, 4aJilFbogc0, tXNKdm-iDbM
+
+### 공학적인 사고방식 (https://www.youtube.com/@engineering_mindset) — 12/26 동하가 고른 채널, 제목·길이·시기만 확인(내용 미확인)
+- 12/26: 인덕터 gUivTtU1TcU (10:19, 6년 전) · 콘덴서(=커패시터) oD4R0dG6qoQ (8:42, 6년 전)
+- 복습용: 전류 교류 8WJJE7TnVtA (18:45) · AC 발전기 Tq-_iUEOzTc (5:56) · 옴의 법칙 rOwaZb9h4Jc (9:46) · 전기의 작동 원리 VzFamN2SK8U (17:13, 1년 전)
+- 1/1 PN접합 때: 다이오드 RI3uH0eo6ek (11:32) · 1/3: 트랜지스터 T1eMKml3iE0 (18:20, 이미 계획에 있음, 구간 확인됨) 또는 짧은 BQ-jTyaBykI (9:32)
