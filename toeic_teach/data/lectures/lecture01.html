@@ -1,0 +1,353 @@
+<title>원자 구조 1강</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: horizontal snap deck, one concept per slide, lab-notebook feel; electron yellow + nucleus red as the only accents */
+:root{
+  --bg:#f3f5f9; --card:#ffffff; --ink:#162033; --muted:#5a6478; --line:#d5dbe6;
+  --nuc:#c8463d; --elec:#e3a600; --blue:#2c69ad; --green:#2e7d4f; --soft:#e7edf7;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1420; --card:#171e2d; --ink:#e7ebf3; --muted:#9aa5ba; --line:#2b3549;
+  --nuc:#e0695f; --elec:#f2c230; --blue:#6ea6e6; --green:#5cbf86; --soft:#1e283b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1420; --card:#171e2d; --ink:#e7ebf3; --muted:#9aa5ba; --line:#2b3549;
+  --nuc:#e0695f; --elec:#f2c230; --blue:#6ea6e6; --green:#5cbf86; --soft:#1e283b; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+.top b{font-size:14px;letter-spacing:.02em}
+.bar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--elec);width:0;transition:width .3s}
+.count{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding-block:20px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(21px,3.6vw,27px);line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.key{background:var(--soft);border-radius:10px;padding:12px 16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--elec);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.nav button{min-width:96px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--f-body)}
+.fig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:620px){.fig{grid-template-columns:1fr}}
+.step{opacity:.15;transition:opacity .5s}
+.step.on{opacity:1}
+#e-up{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+.photon{opacity:0;transition:opacity .25s}
+.photon.on{opacity:1}
+.pt{display:grid;grid-template-columns:28px repeat(8,minmax(0,1fr));gap:4px;font-size:14px}
+.pt .lab{font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.el{aspect-ratio:1;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600;padding:0;font-size:clamp(12px,2.6vw,17px)}
+.el.metal{background:color-mix(in srgb,var(--nuc) 18%,var(--card))}
+.el.semi{background:color-mix(in srgb,var(--elec) 25%,var(--card))}
+.el.non{background:color-mix(in srgb,var(--blue) 20%,var(--card))}
+.el.noble{background:color-mix(in srgb,#8a6fc4 22%,var(--card))}
+.el.sel{outline:3px solid var(--ink);outline-offset:-1px}
+.blank{aspect-ratio:1}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.mono{font-family:var(--f-mono)}
+select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.verdict{font-size:20px;font-weight:700}
+.q{display:flex;flex-direction:column;gap:8px}
+.ans{border-left:3px solid var(--green);padding-left:12px}
+.warn{border-left:3px solid var(--nuc);padding-left:12px;font-size:14px}
+ol.three{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:17px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <b>면접 1강</b>
+  <div class="bar"><i id="bar"></i></div>
+  <span class="count" id="count">1 / 11</span>
+</header>
+
+<main class="deck" id="deck">
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">신소재 편입 면접 · 1강 / 20</div>
+  <h1>원자 구조 · 주기율표 · 전기음성도</h1>
+  <p>인천대 기출 <b>1차 결합(2025)</b>, <b>재료의 결합(2024)</b>은 전부 '가전자'와 '전기음성도'로 설명해야 답이 돼. 모든 강의의 출발점이야.</p>
+  <div class="key">
+    <p><b>오늘 순서</b></p>
+    <p>① 이 페이지 넘기기 (그림을 직접 눌러봐) → ② KOCW 짝꿍 강의 1차시 → ③ 퀴즈 Q1~Q5 + 30초 답변을 <b>말로</b> 해서 보내기</p>
+  </div>
+  <p class="muted">짝꿍 강의: 조선대 김진원 「재료과학」 1차시 '원자구조와 결합' · <a href="https://www.kocw.net/home/search/kemView.do?kemId=1480225" target="_blank" rel="noopener">KOCW에서 열기</a> (12/30 서비스 종료)</p>
+  <p class="muted">넘기기: 아래 버튼, 옆으로 밀기, 키보드 ← →</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">0단계 · 단어 6개</div>
+  <h2>이것만 알면 다음 장이 읽힌다</h2>
+  <div class="scroll"><table>
+    <tr><th>단어</th><th>한 줄 뜻</th></tr>
+    <tr><td><b>원자핵</b></td><td>원자 가운데. 양성자(+)와 중성자. 질량 대부분</td></tr>
+    <tr><td><b>전자</b></td><td>(-) 전하. 결합·전기·색은 전부 전자가 결정</td></tr>
+    <tr><td><b>에너지 준위 (n)</b></td><td>전자가 설 수 있는 정해진 계단. n=1이 가장 안쪽·가장 안정</td></tr>
+    <tr><td><b>가전자</b></td><td>맨 바깥 껍질의 전자. 결합에 참여하는 건 얘네뿐</td></tr>
+    <tr><td><b>주기 / 족</b></td><td>가로줄 = 주기(껍질 수), 세로줄 = 족(가전자 수 같음)</td></tr>
+    <tr><td><b>전기음성도</b></td><td>결합에서 공유 전자를 끌어당기는 정도. 오른쪽·위로 갈수록 큼, 최대 F</td></tr>
+  </table></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">그림 ① · 원자 조립하기</div>
+  <h2>나트륨(Na) 원자를 한 단계씩 쌓아보자</h2>
+  <div class="fig">
+    <svg viewBox="0 0 300 300" role="img" aria-label="나트륨 원자 모형">
+      <g id="shells" class="step">
+        <circle cx="150" cy="150" r="48" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="150" cy="150" r="88" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="150" cy="150" r="128" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <text x="183" y="112" font-size="12" fill="var(--muted)">n=1</text>
+        <text x="215" y="82" font-size="12" fill="var(--muted)">n=2</text>
+        <text x="246" y="52" font-size="12" fill="var(--muted)">n=3</text>
+      </g>
+      <g id="nucleus" class="step on">
+        <circle cx="150" cy="150" r="24" fill="var(--nuc)"/>
+        <text x="150" y="155" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">11+</text>
+      </g>
+      <g id="e1" class="step"></g><g id="e2" class="step"></g><g id="e3" class="step"></g>
+    </svg>
+    <div class="q">
+      <div class="box" id="atomText">핵: 양성자 11개 → 전하 11+. 원자 질량은 거의 다 여기 있어.</div>
+      <div class="row"><button class="pri" id="atomNext">다음 단계</button><button id="atomReset">처음부터</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">그림 ② · 에너지 계단</div>
+  <h2>전자는 계단에만 설 수 있다 (양자화)</h2>
+  <div class="fig">
+    <svg viewBox="0 0 300 300" role="img" aria-label="에너지 준위 계단">
+      <g stroke="var(--ink)" stroke-width="3">
+        <line x1="40" y1="260" x2="200" y2="260"/><line x1="40" y1="150" x2="200" y2="150"/>
+        <line x1="40" y1="95" x2="200" y2="95"/><line x1="40" y1="65" x2="200" y2="65"/>
+      </g>
+      <g font-size="13" fill="var(--ink)">
+        <text x="208" y="264">n=1 바닥</text><text x="208" y="154">n=2</text>
+        <text x="208" y="99">n=3</text><text x="208" y="69">n=4 …</text>
+      </g>
+      <text x="40" y="30" font-size="12" fill="var(--muted)">에너지 ↑</text>
+      <g id="e-up"><circle cx="120" cy="250" r="10" fill="var(--elec)" stroke="var(--ink)" stroke-width="1.5"/><line x1="115" y1="250" x2="125" y2="250" stroke="var(--ink)" stroke-width="2"/></g>
+      <g id="photonIn" class="photon"><path d="M10 205 q8 -10 16 0 t16 0 t16 0 t16 0" fill="none" stroke="var(--blue)" stroke-width="3"/><text x="10" y="232" font-size="12" fill="var(--blue)">에너지 흡수</text></g>
+      <g id="photonOut" class="photon"><path id="outWave" d="M200 205 q8 -10 16 0 t16 0 t16 0 t16 0" fill="none" stroke="var(--nuc)" stroke-width="3"/><text x="200" y="232" font-size="12" fill="var(--nuc)">빛 방출</text></g>
+    </svg>
+    <div class="q">
+      <div class="box" id="ladderText">지금은 바닥 상태(n=1). 가장 안정한 자리야.</div>
+      <div class="row"><button class="pri" id="absorb">에너지 주기 (흡수)</button><button id="emit">내려오기 (방출)</button></div>
+      <p class="muted">계단 사이 '중간'엔 못 서. 그래서 원소마다 정해진 색의 빛만 나와 = <b>선 스펙트럼</b>. 불꽃 반응, LED 색이 이 원리.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">그림 ③ · 가전자와 이온</div>
+  <h2>Na는 왜 Na⁺가 될까</h2>
+  <div class="key mono" id="naConf" style="font-size:20px">Na : 2 · 8 · <span style="color:var(--nuc)">1</span></div>
+  <div class="box" id="naText">맨 바깥(n=3)에 전자 1개 = 가전자 1개. 핵이 이 1개는 약하게 잡고 있어.</div>
+  <div class="row"><button class="pri" id="naLose">가전자 1개 떼기</button><button id="naBack">되돌리기</button></div>
+  <div class="scroll"><table>
+    <tr><th>껍질</th><th>정원</th><th>메모</th></tr>
+    <tr><td>n=1</td><td class="mono">2</td><td>He처럼 2개면 꽉 참</td></tr>
+    <tr><td>n=2</td><td class="mono">8</td><td>Ne처럼 8개면 꽉 참 = <b>옥텟</b></td></tr>
+    <tr><td>n=3</td><td class="mono">8 (일단)</td><td>면접 범위에선 8로 충분</td></tr>
+  </table></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">그림 ④ · 주기율표</div>
+  <h2>원소를 눌러봐</h2>
+  <div class="pt" id="pt"></div>
+  <div class="legend">
+    <span style="--c:color-mix(in srgb,var(--nuc) 35%,var(--card))">금속</span>
+    <span style="--c:color-mix(in srgb,var(--elec) 45%,var(--card))">준금속(반도체)</span>
+    <span style="--c:color-mix(in srgb,var(--blue) 40%,var(--card))">비금속</span>
+    <span style="--c:color-mix(in srgb,#8a6fc4 40%,var(--card))">18족</span>
+  </div>
+  <div class="box" id="elInfo">원소를 누르면 주기·족·가전자·전기음성도가 나와.</div>
+  <p class="muted">외울 것: 통째로 X. 1~20번 + Fe·Cu·Ni·Ti·Si·Ge 위치만.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">규칙 · 주기율표 경향</div>
+  <h2>방향 두 개만 기억하면 된다</h2>
+  <svg viewBox="0 0 360 200" role="img" aria-label="주기율표 경향 화살표">
+    <rect x="40" y="30" width="240" height="140" rx="8" fill="var(--soft)" stroke="var(--line)"/>
+    <text x="160" y="105" text-anchor="middle" font-size="14" fill="var(--muted)">주기율표</text>
+    <line x1="50" y1="185" x2="270" y2="185" stroke="var(--nuc)" stroke-width="3"/><polygon points="270,179 282,185 270,191" fill="var(--nuc)"/>
+    <text x="160" y="22" text-anchor="middle" font-size="12" fill="var(--nuc)">→ 전기음성도·이온화에너지 ↑ / 반지름 ↓</text>
+    <line x1="300" y1="35" x2="300" y2="160" stroke="var(--green)" stroke-width="3"/><polygon points="294,160 300,172 306,160" fill="var(--green)"/>
+    <text x="310" y="90" font-size="12" fill="var(--green)">↓ 반지름 ↑</text>
+    <text x="310" y="108" font-size="12" fill="var(--green)">전기음성도 ↓</text>
+  </svg>
+  <div class="scroll"><table>
+    <tr><th>방향</th><th>무슨 일</th><th>그래서</th></tr>
+    <tr><td>오른쪽 →</td><td>같은 껍질에 양성자 증가</td><td>핵이 가전자를 더 세게 당김 → 반지름 ↓, 전기음성도 ↑</td></tr>
+    <tr><td>아래 ↓</td><td>껍질 +1</td><td>가전자가 핵에서 멀어짐 → 반지름 ↑, 전기음성도 ↓</td></tr>
+  </table></div>
+  <p class="muted">그래서 오른쪽 위 끝 F(4.0)가 최대, 다음 O(3.5). 18족은 결합을 거의 안 해서 보통 값을 안 매겨.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">실험 · 전기음성도 차이 → 결합 (2강 예고)</div>
+  <h2>두 원자를 골라 결합시켜봐</h2>
+  <div class="row">
+    <select id="a1" aria-label="원자 1"></select>
+    <span>+</span>
+    <select id="a2" aria-label="원자 2"></select>
+  </div>
+  <div class="box">
+    <p class="mono" id="diff"></p>
+    <p class="verdict" id="verdict"></p>
+    <p id="why"></p>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>조건</th><th>전자는</th><th>결합</th></tr>
+    <tr><td>금속 + 금속</td><td>가전자가 떨어져 나와 전체가 공유 (전자의 바다)</td><td>금속 결합</td></tr>
+    <tr><td>차이 큼 (약 1.7↑)</td><td>한쪽이 아예 가져감</td><td>이온 결합</td></tr>
+    <tr><td>차이 작음</td><td>나눠 가짐 (차이 있으면 한쪽으로 쏠림 = 극성)</td><td>공유 결합</td></tr>
+  </table></div>
+  <p class="muted">1.7은 대략적인 경계선이야. 실제로는 이온성과 공유성이 섞여 있고 연속적으로 변해.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">핵심 3줄</div>
+  <h2>이 세 문장을 외워서 말할 수 있으면 1강 통과</h2>
+  <ol class="three">
+    <li>원자는 핵(+)과 전자(-)로 이루어지고, 전자는 양자화된 에너지 준위에만 존재한다.</li>
+    <li>결합과 성질을 정하는 건 가전자이고, 같은 족은 가전자 수가 같아 성질이 비슷하다.</li>
+    <li>전기음성도는 오른쪽·위로 갈수록 크고, 두 원자의 전기음성도 차이가 결합 종류를 정한다.</li>
+  </ol>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">퀴즈 · 먼저 소리 내서 답하고 열기</div>
+  <h2>5문항</h2>
+  <div id="quiz" class="q"></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="eyebrow">면접 · 30초 답변 + 꼬리질문</div>
+  <h2>"전기음성도가 무엇이고 재료에서 왜 중요한가요?"</h2>
+  <div class="box">전기음성도는 화학 결합에서 원자가 공유 전자쌍을 자기 쪽으로 끌어당기는 정도입니다. 주기율표에서 같은 주기는 오른쪽으로 갈수록, 같은 족은 위로 갈수록 커지며 플루오린이 가장 큽니다. 재료공학에서 중요한 이유는 두 원자의 전기음성도 차이가 결합 종류를 결정하기 때문입니다. 차이가 크면 전자가 이동해 이온 결합이 되어 NaCl 같은 세라믹은 단단하지만 깨지기 쉽고, 차이가 작으면 공유 결합, 금속끼리는 금속 결합을 이룹니다. 결국 결합 종류가 강도·전기전도도 같은 재료의 성질을 결정합니다.</div>
+  <p class="warn">면접장 금지: '욕심', '아파트', '전자를 좋아한다'. 이해용 비유일 뿐. 답변엔 '끌어당기는 정도', '가전자', '이온화' 같은 정식 용어로.</p>
+  <div id="tails" class="q"></div>
+  <div class="key">다 봤으면: 정답 안 보고 Q1~Q5 + 30초 답변을 말로 해서 보내. 냉정 채점하고 통과하면 2강(1차·2차 결합).</div>
+</div></section>
+
+</main>
+
+<nav class="nav">
+  <button id="prev">← 이전</button>
+  <button class="pri" id="next">다음 →</button>
+</nav>
+
+<script>
+const deck=document.getElementById('deck'),slides=[...deck.children],N=slides.length;
+let cur=0;
+function go(i){i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});}
+function upd(){cur=Math.round(deck.scrollLeft/deck.clientWidth);document.getElementById('count').textContent=(cur+1)+' / '+N;document.getElementById('bar').style.width=((cur+1)/N*100)+'%';try{localStorage.setItem('l1slide',cur)}catch(e){}}
+deck.addEventListener('scroll',()=>{clearTimeout(deck._t);deck._t=setTimeout(upd,80)});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+window.addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'start',block:'nearest'}));
+try{const s=+localStorage.getItem('l1slide');if(s>0&&s<N)requestAnimationFrame(()=>{slides[s].scrollIntoView({inline:'start',block:'nearest'});upd()})}catch(e){}
+upd();
+
+/* atom builder */
+const NS='http://www.w3.org/2000/svg';
+function electron(g,x,y){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',9);c.setAttribute('fill','var(--elec)');c.setAttribute('stroke','var(--ink)');c.setAttribute('stroke-width','1.5');const l=document.createElementNS(NS,'line');l.setAttribute('x1',x-5);l.setAttribute('x2',x+5);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('stroke','var(--ink)');l.setAttribute('stroke-width','2');g.append(c,l)}
+[[48,2,'e1',90],[88,8,'e2',22.5],[128,1,'e3',200]].forEach(([r,n,id,off])=>{const g=document.getElementById(id);for(let k=0;k<n;k++){const a=(off+360*k/n)*Math.PI/180;electron(g,150+r*Math.cos(a),150+r*Math.sin(a))}});
+const atomSteps=[
+ ['nucleus','핵: 양성자 11개 → 전하 11+. 원자 질량은 거의 다 여기 있어.'],
+ ['shells','껍질(에너지 준위) n=1, 2, 3. 전자는 이 선 위에만 설 수 있어. 중간은 안 돼.'],
+ ['e1','n=1에 2개. 가장 안쪽 = 에너지 가장 낮고 안정. 정원 2개라 꽉 참.'],
+ ['e2','n=2에 8개. 정원 8개(옥텟) 꽉 참. 여기까지는 네온(Ne)과 똑같은 배치.'],
+ ['e3','n=3에 1개 → 이게 가전자. 전자 11개 = 2 + 8 + 1. 결합할 때 움직이는 건 이 1개뿐.']];
+let as=0;
+function drawAtom(){atomSteps.forEach(([id],i)=>document.getElementById(id).classList.toggle('on',i<=as));document.getElementById('atomText').textContent=atomSteps[as][1];document.getElementById('atomNext').disabled=as>=atomSteps.length-1}
+document.getElementById('atomNext').onclick=()=>{as=Math.min(as+1,atomSteps.length-1);drawAtom()};
+document.getElementById('atomReset').onclick=()=>{as=0;drawAtom()};
+drawAtom();
+
+/* energy ladder */
+const eup=document.getElementById('e-up'),pin=document.getElementById('photonIn'),pout=document.getElementById('photonOut'),lt=document.getElementById('ladderText');
+let excited=false;
+document.getElementById('absorb').onclick=()=>{if(excited)return;pin.classList.add('on');setTimeout(()=>{eup.style.transform='translateY(-110px)';pin.classList.remove('on')},350);excited=true;lt.textContent='에너지를 받아서 n=2로 점프 = 들뜬 상태. 계단 차이만큼 딱 맞는 에너지만 흡수해.'};
+document.getElementById('emit').onclick=()=>{if(!excited){lt.textContent='바닥 상태에선 더 내려갈 데가 없어. 먼저 에너지를 줘봐.';return}eup.style.transform='translateY(0)';setTimeout(()=>{pout.classList.add('on');setTimeout(()=>pout.classList.remove('on'),1200)},700);excited=false;lt.textContent='다시 n=1로 내려오면서 계단 차이만큼의 에너지를 빛으로 내보냄. 이 빛의 색(파장)은 원소마다 정해져 있어.'};
+
+/* Na ion */
+const naConf=document.getElementById('naConf'),naText=document.getElementById('naText');
+document.getElementById('naLose').onclick=()=>{naConf.innerHTML='Na⁺ : 2 · 8 &nbsp;<span style="color:var(--muted);font-size:15px">(+1, 네온과 같은 배치)</span>';naText.textContent='가전자 1개를 잃으면 바깥 껍질이 2·8로 꽉 차서 안정. 양성자 11개 vs 전자 10개 → 전하 +1. 금속이 양이온이 잘 되는 이유 = 이온화 에너지가 작아서.'};
+document.getElementById('naBack').onclick=()=>{naConf.innerHTML='Na : 2 · 8 · <span style="color:var(--nuc)">1</span>';naText.textContent='맨 바깥(n=3)에 전자 1개 = 가전자 1개. 핵이 이 1개는 약하게 잡고 있어.'};
+
+/* periodic table */
+const E={H:[1,1,1,'non',2.1,'수소'],He:[1,18,2,'noble',null,'헬륨'],Li:[2,1,1,'metal',1.0,'리튬'],Be:[2,2,2,'metal',1.5,'베릴륨'],B:[2,13,3,'semi',2.0,'붕소'],C:[2,14,4,'non',2.5,'탄소'],N:[2,15,5,'non',3.0,'질소'],O:[2,16,6,'non',3.5,'산소'],F:[2,17,7,'non',4.0,'플루오린'],Ne:[2,18,8,'noble',null,'네온'],Na:[3,1,1,'metal',0.9,'나트륨'],Mg:[3,2,2,'metal',1.2,'마그네슘'],Al:[3,13,3,'metal',1.5,'알루미늄'],Si:[3,14,4,'semi',1.8,'규소'],P:[3,15,5,'non',2.1,'인'],S:[3,16,6,'non',2.5,'황'],Cl:[3,17,7,'non',3.0,'염소'],Ar:[3,18,8,'noble',null,'아르곤'],K:[4,1,1,'metal',0.8,'칼륨'],Ca:[4,2,2,'metal',1.0,'칼슘'],Ga:[4,13,3,'metal',1.6,'갈륨'],Ge:[4,14,4,'semi',1.8,'저마늄'],As:[4,15,5,'semi',2.0,'비소'],Se:[4,16,6,'non',2.4,'셀레늄'],Br:[4,17,7,'non',2.8,'브로민'],Kr:[4,18,8,'noble',null,'크립톤']};
+const cols=[1,2,13,14,15,16,17,18],kind={metal:'금속',semi:'준금속(반도체)',non:'비금속',noble:'18족(비활성 기체)'};
+const pt=document.getElementById('pt');
+pt.append(Object.assign(document.createElement('div'),{className:'lab'}));
+cols.forEach(c=>pt.append(Object.assign(document.createElement('div'),{className:'lab',textContent:c+'족'})));
+for(let p=1;p<=4;p++){pt.append(Object.assign(document.createElement('div'),{className:'lab',textContent:p}));
+ cols.forEach(c=>{const s=Object.keys(E).find(k=>E[k][0]===p&&E[k][1]===c);
+  if(!s){pt.append(Object.assign(document.createElement('div'),{className:'blank'}));return}
+  const b=document.createElement('button');b.className='el '+E[s][3];b.textContent=s;b.setAttribute('aria-label',E[s][5]);
+  b.onclick=()=>{pt.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const [pp,g,v,k,en,nm]=E[s];
+   document.getElementById('elInfo').innerHTML=`<b>${s} ${nm}</b> · ${kind[k]}<br>${pp}주기 → 껍질 ${pp}개 · ${g}족 → 가전자 ${v}개 · 전기음성도 ${en==null?'보통 안 매김(이미 안정)':en.toFixed(1)}<br><span class="muted">${v<=3&&k==='metal'?'가전자가 적음 → 잃고 양이온이 되기 쉬움':k==='noble'?'바깥 껍질이 꽉 참 → 반응 거의 안 함':k==='semi'?'금속과 비금속 사이 → 반도체 재료(Si, Ge)':'가전자가 많음 → 전자를 받거나 공유하려 함'}</span>`};
+  pt.append(b)})}
+const tm=document.createElement('p');tm.className='muted';tm.textContent='전이금속(Ti·Fe·Ni·Cu)은 4주기 2족과 13족 사이에 들어가. 재료공학 단골이니 위치만 기억.';pt.after(tm);
+
+/* bond lab */
+const B={H:[2.1,0],Li:[1.0,1],Na:[0.9,1],K:[0.8,1],Mg:[1.2,1],Ca:[1.0,1],Al:[1.5,1],Fe:[1.8,1],Cu:[1.9,1],C:[2.5,0],Si:[1.8,0],N:[3.0,0],O:[3.5,0],F:[4.0,0],S:[2.5,0],Cl:[3.0,0]};
+const a1=document.getElementById('a1'),a2=document.getElementById('a2');
+Object.keys(B).forEach(k=>{a1.add(new Option(k+' ('+B[k][0].toFixed(1)+')',k));a2.add(new Option(k+' ('+B[k][0].toFixed(1)+')',k))});
+a1.value='Na';a2.value='Cl';
+function bond(){const x=a1.value,y=a2.value,d=Math.abs(B[x][0]-B[y][0]);
+ document.getElementById('diff').textContent=`${x} ${B[x][0].toFixed(1)}  vs  ${y} ${B[y][0].toFixed(1)}  →  차이 ${d.toFixed(1)}`;
+ let v,w;
+ if(B[x][1]&&B[y][1]){v='금속 결합';w='둘 다 금속이라 가전자를 쉽게 내놓음 → 전자들이 원자 전체를 자유롭게 돌아다님. 그래서 전기가 잘 통하고 잘 늘어나.'}
+ else if(d>=1.7){v='이온 결합';w=`차이가 커서 ${B[x][0]>B[y][0]?x:y}가 전자를 아예 가져감 → 양이온·음이온이 정전기력으로 붙음. 단단하지만 깨지기 쉬움(세라믹).`}
+ else if(d>0.4){v='극성 공유 결합';w=`전자를 나눠 갖지만 ${B[x][0]>B[y][0]?x:y} 쪽으로 쏠림. 차이가 작아서 아예 뺏지는 못함.`}
+ else{v='(무극성) 공유 결합';w='차이가 거의 없어서 전자를 거의 똑같이 나눠 가짐. Si·다이아몬드처럼 방향성 있는 강한 결합.'}
+ document.getElementById('verdict').textContent=v;document.getElementById('why').textContent=w}
+a1.onchange=a2.onchange=bond;bond();
+
+/* quiz + tails */
+function reveal(host,items,label){items.forEach(([q,a],i)=>{const d=document.createElement('div');d.className='box q';
+ d.innerHTML=`<p><b>${label}${i+1}.</b> ${q}</p>`;const b=document.createElement('button');b.textContent='정답 보기';b.style.alignSelf='flex-start';
+ const p=document.createElement('p');p.className='ans';p.hidden=true;p.textContent=a;
+ b.onclick=()=>{p.hidden=!p.hidden;b.textContent=p.hidden?'정답 보기':'숨기기'};d.append(b,p);host.append(d)})}
+reveal(document.getElementById('quiz'),[
+ ['원자의 화학적 성질(결합)을 결정하는 전자는? 이름과 이유 한 줄.','가전자(원자가 전자). 맨 바깥 껍질에 있어 다른 원자와 가장 먼저 만나고, 핵에 덜 묶여 있어 주고받거나 공유될 수 있다.'],
+ ['같은 족 원소들의 성질이 비슷한 이유는?','가전자 수가 같기 때문. 결합 방식이 같아져서 화학적 성질이 비슷하다.'],
+ ['Na(전자 11개)의 전자 배치를 껍질별로 쓰고, 이온이 되면 몇 + 인지?','2·8·1. 가전자 1개를 잃으면 2·8로 네온과 같은 안정한 배치 → Na⁺ (+1).'],
+ ['F, O, Na, Cl을 전기음성도 큰 순서로 나열하라.','F(4.0) > O(3.5) > Cl(3.0) > Na(0.9)'],
+ ['NaCl은 이온 결합, Cl₂는 공유 결합인 이유를 전기음성도로 설명하라.','Na(0.9)와 Cl(3.0)은 차이가 커서 Cl이 전자를 완전히 가져감 → 이온 결합. Cl₂는 같은 원자라 차이 0 → 전자를 똑같이 나눠 가짐 → 공유 결합.']],'Q');
+reveal(document.getElementById('tails'),[
+ ['원자 반지름은 주기율표에서 어떻게 변하나요?','아래로 갈수록 커짐(껍질 증가), 오른쪽으로 갈수록 작아짐(양성자 증가로 핵이 가전자를 더 세게 당김).'],
+ ['이온화 에너지는 무엇이고 경향은?','기체 상태 원자에서 전자 1개를 떼어내는 데 필요한 에너지. 전기음성도와 같은 경향(오른쪽·위로 갈수록 큼). 금속은 작아서 양이온이 잘 됨.'],
+ ['18족은 왜 반응을 거의 안 하나요?','최외각 전자가 8개(He는 2개)로 꽉 찬 옥텟 상태라 이미 안정하기 때문.'],
+ ['에너지 준위가 양자화됐다는 증거는?','선 스펙트럼. 원소마다 특정 파장의 빛만 방출·흡수한다.'],
+ ['이게 반도체와 무슨 상관이 있나요?','원자가 많이 모이면 준위들이 겹쳐 에너지 띠가 된다. 가전자대와 전도대 사이 간격(밴드갭)이 도체·반도체·부도체를 가른다 → 16강.']],'꼬리 ');
+</script>

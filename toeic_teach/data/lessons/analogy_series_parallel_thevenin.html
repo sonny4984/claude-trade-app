@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<div class="page">
+<h1>비유로 다시: 전기 = 물이 흐르는 길</h1>
+<div class="sub">공식 외우기 전에 그림부터. 이 3개만 잡으면 4장이 다 풀려</div>
+<table><tr><th>회로 말</th><th>비유</th><th>한 줄</th></tr>
+<tr><td><b style="color:#d22">전압 V</b></td><td>물의 <b>높이 차</b> (언덕)</td><td>높은 데서 낮은 데로 흐름</td></tr>
+<tr><td><b style="color:#1a8a3a">전류 I</b></td><td>흐르는 <b>물(차)의 양</b></td><td>1초에 몇 대 지나가나</td></tr>
+<tr><td><b style="color:#b040b0">저항 R</b></td><td><b>좁은 길</b></td><td>숫자 클수록 더 막힘</td></tr></table>
+<h2>도구 1: 직렬 = 한 줄로 이어진 길</h2>
+<svg width="493" height="123" viewBox="0 0 580 145"><rect x="20" y="40" width="540" height="40" fill="#ddd"/><rect x="140" y="53" width="100" height="14" fill="#c9a0dc" stroke="#b040b0" stroke-width="2"/><text x="190" y="44" font-size="14" fill="#b040b0" text-anchor="middle">좁은 길 2</text><rect x="340" y="53" width="200" height="14" fill="#c9a0dc" stroke="#b040b0" stroke-width="2"/><text x="440" y="44" font-size="14" fill="#b040b0" text-anchor="middle">좁은 길 4</text><rect x="42" y="55" width="16" height="10" rx="3" fill="#1f5fe0"/><rect x="72" y="55" width="16" height="10" rx="3" fill="#1f5fe0"/><rect x="282" y="55" width="16" height="10" rx="3" fill="#1f5fe0"/><text x="30" y="110" font-size="13" fill="#222" text-anchor="start">차 100대가 들어가면 → 좁은 길 2도 100대, 좁은 길 4도 100대 (같은 길이니까)</text><text x="30" y="132" font-size="13" fill="#d22" text-anchor="start">힘든 정도(전압)는 길 길이대로 나눔: 2 : 4 = 1 : 2</text></svg>
+<div class="box">그래서 직렬은 <b>저항비 그대로</b> 나눠: 내 몫 ÷ 합 × 전체. (긴 길이 더 힘든 것처럼 큰 저항이 전압을 더 가져감)</div>
+<h2>도구 2: 병렬 = 갈래길 (톨게이트 창구)</h2>
+<svg width="493" height="187" viewBox="0 0 580 220"><rect x="20" y="70" width="130" height="40" fill="#ddd"/><rect x="430" y="70" width="130" height="40" fill="#ddd"/><polyline points="150,90 200,40 380,40 430,90" fill="none" stroke="#ddd" stroke-width="30"/><polyline points="150,90 200,140 380,140 430,90" fill="none" stroke="#ddd" stroke-width="30"/><rect x="240" y="33" width="100" height="14" fill="#c9a0dc" stroke="#b040b0" stroke-width="2"/><text x="290" y="24" font-size="14" fill="#b040b0" text-anchor="middle">창구 1</text><rect x="240" y="133" width="100" height="14" fill="#c9a0dc" stroke="#b040b0" stroke-width="2"/><text x="290" y="124" font-size="14" fill="#b040b0" text-anchor="middle">창구 2</text><rect x="52" y="85" width="16" height="10" rx="3" fill="#1f5fe0"/><rect x="92" y="85" width="16" height="10" rx="3" fill="#1f5fe0"/><rect x="202" y="35" width="16" height="10" rx="3" fill="#1f5fe0"/><rect x="202" y="135" width="16" height="10" rx="3" fill="#1f5fe0"/><text x="30" y="185" font-size="13" fill="#222" text-anchor="start">톨게이트 창구가 2개 → 하나일 때보다 훨씬 잘 빠짐 → 합친 저항은 더 작아짐</text><text x="30" y="207" font-size="13" fill="#1a8a3a" text-anchor="start">같은 창구 2개 = 막힘이 딱 절반 · 그래서 병렬 값은 항상 제일 작은 것보다 작음</text></svg>
+<div class="box">계산: <b>곱 ÷ 합</b>. 같은 값 두 개면 <b>절반</b> (4∥4 = 2, 2∥2 = <b>1</b>, 6∥6 = 3)</div>
+<div class="foot">비유 · 1/3</div></div>
+
+<div class="page">
+<h1>전원 끄기 = 펌프·수도꼭지 끄기</h1>
+<table><tr><th>전원</th><th>비유</th><th>끄면</th><th>회로에서</th></tr>
+<tr><td>전압원</td><td>물을 위로 올리는 <b>펌프</b> (높이 차를 만듦)</td><td>높이 차 0 → 그냥 <b>평평한 길</b></td><td><b>전선</b></td></tr>
+<tr><td>전류원</td><td>정해진 양을 내보내는 <b>수도꼭지</b></td><td>흐름 0 → <b>막힌 길</b></td><td><b>끊김</b></td></tr></table>
+<h2>테브난 = 콘센트에서 본 집 배관</h2>
+<p>집 안 배관이 아무리 복잡해도, 벽 콘센트 a-b에서 보면 딱 두 개로 보여: <b style="color:#d22">물탱크 하나 (V<sub>Th</sub>)</b> + <b style="color:#b040b0">좁은 관 하나 (R<sub>Th</sub>)</b>.</p>
+<table class="tl">
+<tr><td style="width:22%"><b>V<sub>Th</sub> 구하기</b></td><td><b>꼭지를 잠그고 높이를 재.</b> a-b를 열어두면 물이 안 흘러. 흐름이 없으면 좁은 길에서 높이가 안 떨어져. 그래서 a의 높이 = 가운데 마디 높이야.</td></tr>
+<tr><td><b>R<sub>Th</sub> 구하기</b></td><td><b>펌프를 끄고 a-b에서 입으로 불어봐.</b> 얼마나 막혀 있나 = R<sub>Th</sub>. 펌프 자리가 평평한 길(전선)이 되니까, 갈래길이 생기면 병렬로 접어.</td></tr></table>
+<div class="warn">외울 한 줄: <b>V<sub>Th</sub> = 열고 잰다 · R<sub>Th</sub> = 끄고 본다</b></div>
+<div class="foot">비유 · 2/3</div></div>
+
+<div class="page">
+<h1>연습 4.2를 비유로 한 단계씩</h1>
+<h2>① V<sub>Th</sub>: 열고 잰다 → 도구 1 (직렬)</h2>
+<svg width="405" height="180" viewBox="-70 0 540 240"><polyline points="60,106 60,50" fill="none" stroke="#d22" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="130" r="24" fill="white" stroke="#222" stroke-width="3"/><text x="60" y="126" font-size="16" fill="#222" text-anchor="middle">+</text><text x="60" y="146" font-size="16" fill="#222" text-anchor="middle">−</text><text x="26" y="136" font-size="17" fill="#222" text-anchor="end">10V</text><polyline points="60,154 60,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><polyline points="60,50 110,50" fill="none" stroke="#d22" stroke-width="5" stroke-linejoin="round"/><polyline points="110,50 116.667,40 130,60 143.333,40 156.667,60 170,40 183.333,60 190,50" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><text x="150" y="32" font-size="15" fill="#b040b0" text-anchor="middle">2Ω (위)</text><polyline points="190,50 333,50" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="260,50 260,85" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="260,85 270,92.5 250,107.5 270,122.5 250,137.5 270,152.5 250,167.5 260,175" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="260,175 260,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><text x="276" y="135" font-size="15" fill="#b040b0" text-anchor="start">2Ω (아래)</text><circle cx="260" cy="50" r="6" fill="#1f5fe0"/><circle cx="340" cy="50" r="7" fill="white" stroke="#222" stroke-width="3"/><text x="355" y="55" font-size="16" fill="#222" text-anchor="start">a</text><polyline points="60,210 333,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><circle cx="340" cy="210" r="7" fill="white" stroke="#222" stroke-width="3"/><text x="355" y="215" font-size="16" fill="#222" text-anchor="start">b</text><line x1="232" y1="95" x2="232" y2="165" stroke="#1f5fe0" stroke-width="3"/><polygon points="232,165 238,153 226,153" fill="#1f5fe0"/><text x="204" y="135" font-size="16" fill="#1f5fe0" text-anchor="start">5V</text></svg>
+<p>a-b가 열려 있으니 물은 10V → 위 2Ω → 아래 2Ω → 바닥, <b>한 줄</b>로만 흘러. 길이가 2 : 2 = 1 : 1이니까 높이 10V를 <b>반반</b>: 아래 2Ω 몫 = 2/(2+2) × 10 = <b>5V</b> ✅ (너 맞혔어)</p>
+<h2>② R<sub>Th</sub>: 끄고 본다 → 도구 2 (병렬)</h2>
+<svg width="405" height="180" viewBox="-70 0 540 240"><polyline points="60,50 60,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><text x="48" y="135" font-size="14" fill="#888" text-anchor="end">전선</text><polyline points="60,50 110,50" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><polyline points="110,50 116.667,40 130,60 143.333,40 156.667,60 170,40 183.333,60 190,50" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><text x="150" y="32" font-size="15" fill="#b040b0" text-anchor="middle">2Ω (위)</text><polyline points="190,50 333,50" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="260,50 260,85" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="260,85 270,92.5 250,107.5 270,122.5 250,137.5 270,152.5 250,167.5 260,175" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="260,175 260,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><text x="276" y="135" font-size="15" fill="#b040b0" text-anchor="start">2Ω (아래)</text><circle cx="260" cy="50" r="6" fill="#1f5fe0"/><circle cx="340" cy="50" r="7" fill="white" stroke="#222" stroke-width="3"/><text x="355" y="55" font-size="16" fill="#222" text-anchor="start">a</text><polyline points="60,210 333,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><circle cx="340" cy="210" r="7" fill="white" stroke="#222" stroke-width="3"/><text x="355" y="215" font-size="16" fill="#222" text-anchor="start">b</text><line x1="450" y1="130" x2="368" y2="130" stroke="#1a8a3a" stroke-width="3"/><polygon points="368,130 380,136 380,124" fill="#1a8a3a"/><text x="0" y="0" font-size="16" fill="#1a8a3a" text-anchor="start"></text><text x="372" y="160" font-size="13" fill="#1a8a3a" text-anchor="start">a-b에서 불어봄</text></svg>
+<table class="tl">
+<tr><td style="width:8%">1</td><td>펌프(10V) 끄기 → <b>평평한 길(전선)</b> → 왼쪽 세로선이 바닥이랑 같은 <b>회색</b></td></tr>
+<tr><td>2</td><td>a에서 불면 바람이 <b>두 갈래</b>로 나뉨: 위 2Ω 지나 회색으로, 아래 2Ω 지나 회색으로 → <b>갈래길 = 병렬</b></td></tr>
+<tr><td>3</td><td>같은 창구 2개 → 막힘이 절반 → 2∥2 = <b>1Ω</b> (곱 ÷ 합 = 4 ÷ 4 = 1 · 2보다 작나? ✓)</td></tr></table>
+<div class="box" style="font-size:16px">답: <b>V<sub>Th</sub> = 5V, R<sub>Th</sub> = 1Ω</b> → 콘센트에서 보면 "5V 물탱크 + 1Ω 관"</div>
+<div class="box">확인 1줄 (채팅): <b>"R<sub>Th</sub>에서 두 2Ω이 왜 병렬이야?"</b> → 비유로 대답해봐 (갈래길·창구 아무거나)</div>
+<div class="foot">비유 · 3/3</div></div></body></html>

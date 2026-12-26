@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>회로 기초 1 필기</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+
+<!-- PAGE 1 -->
+<div class="page">
+<h1>회로 기초 ① 전하 · 전류 · 전압</h1>
+<div class="sub">KOCW 김명식 「회로이론1」 1강 + 동하 노트 · 12/4</div>
+
+<h2>1. 회로란?</h2>
+<p><b>회로소자</b>(저항·전원 등)를 <b>도선</b>으로 연결한 것 = (전기)회로</p>
+<svg width="100%" height="150" viewBox="0 0 700 150">
+  <rect x="150" y="20" width="400" height="110" fill="none" stroke="#1b2430" stroke-width="3"/>
+  <!-- battery on left -->
+  <rect x="135" y="55" width="30" height="40" fill="#fff" stroke="none"/>
+  <line x1="130" y1="60" x2="170" y2="60" stroke="#1b2430" stroke-width="4"/>
+  <line x1="140" y1="72" x2="160" y2="72" stroke="#1b2430" stroke-width="4"/>
+  <line x1="130" y1="84" x2="170" y2="84" stroke="#1b2430" stroke-width="4"/>
+  <line x1="140" y1="96" x2="160" y2="96" stroke="#1b2430" stroke-width="4"/>
+  <text x="70" y="82" font-size="16">전원</text>
+  <text x="178" y="62" font-size="15" fill="#d33">+</text>
+  <!-- resistor on right (zigzag) -->
+  <rect x="535" y="45" width="30" height="60" fill="#fff"/>
+  <polyline points="550,45 538,52 562,60 538,68 562,76 538,84 562,92 550,105" fill="none" stroke="#1b2430" stroke-width="3"/>
+  <text x="575" y="82" font-size="16">저항(소자)</text>
+  <text x="320" y="15" font-size="15" fill="#2f6fe0">도선</text>
+  <!-- current arrow -->
+  <polygon points="360,20 345,12 345,28" fill="#2f6fe0"/>
+  <text x="300" y="148" font-size="14" fill="#2f6fe0">전류 i →  한 바퀴 돈다</text>
+</svg>
+
+<h2>2. 전하 (charge)</h2>
+<table><tr><th>기호</th><th>단위</th><th>뜻</th></tr>
+<tr><td><b>q(t)</b> 또는 Q</td><td><b>쿨롬 C</b></td><td>물질이 가진 전기의 양 · (t) = 시간에 따라 변할 수 있음</td></tr></table>
+
+<div class="row"><div>
+<svg width="100%" height="170" viewBox="0 0 320 170">
+  <circle cx="160" cy="85" r="70" fill="none" stroke="#9aa8bf" stroke-dasharray="5,4"/>
+  <circle cx="160" cy="85" r="22" fill="#ffd9d9" stroke="#d33" stroke-width="2"/>
+  <text x="151" y="92" font-size="20" fill="#d33">+</text>
+  <text x="122" y="128" font-size="12" fill="#d33">원자핵(양성자 +)</text>
+  <circle cx="230" cy="85" r="10" fill="#d9e6ff" stroke="#2f6fe0" stroke-width="2"/><text x="225" y="90" font-size="14" fill="#2f6fe0">−</text>
+  <circle cx="110" cy="35" r="10" fill="#d9e6ff" stroke="#2f6fe0" stroke-width="2"/><text x="105" y="40" font-size="14" fill="#2f6fe0">−</text>
+  <text x="245" y="70" font-size="13" fill="#2f6fe0">전자 (−)</text>
+</svg></div><div>
+<div class="box">
+<p>전자 1개의 전하</p>
+<div class="formula">e = −1.6 × 10<sup>−19</sup> C</div>
+<p style="text-align:center">1 C ≈ 전자 <b>6.24 × 10<sup>18</sup></b>개<br><span style="font-size:12px;color:#667">(1 ÷ 1.6×10⁻¹⁹)</span></p>
+</div></div></div>
+
+<div class="fix"><span class="red">✗ 고칠 것</span> &nbsp; 10<sup>−16</sup> → <b>10<sup>−19</sup></b> &nbsp;&nbsp;|&nbsp;&nbsp; g(t) → <b>q(t)</b> (quantity의 q)</div>
+
+<h2>3. 물로 생각하기 (교수님 비유)</h2>
+<table>
+<tr><th>물</th><th>전기</th></tr>
+<tr><td>물</td><td><b>전하</b> q</td></tr>
+<tr><td>물의 흐름 (1초에 몇 L)</td><td><b>전류</b> i</td></tr>
+<tr><td>높이 차이</td><td><b>전압</b> v</td></tr>
+<tr><td>펌프</td><td>전지 · 전원</td></tr>
+</table>
+<p style="font-size:12px;color:#667">※ 비유는 이해용. 면접에선 정식 용어로 말하기.</p>
+<div class="foot">회로 기초 ① · 1/3</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<h1>4. 전류 (current)</h1>
+<table><tr><th>기호</th><th>단위</th><th>뜻</th></tr>
+<tr><td><b>i</b></td><td><b>암페어 A</b> = C/s</td><td>단위 시간(1초)당 도선 단면을 지나가는 전하량</td></tr></table>
+
+<svg width="100%" height="150" viewBox="0 0 700 150">
+  <rect x="60" y="40" width="580" height="70" rx="35" fill="#f0f4fb" stroke="#1b2430" stroke-width="2"/>
+  <ellipse cx="400" cy="75" rx="14" ry="35" fill="#ffe9b3" stroke="#e08a00" stroke-width="3"/>
+  <g fill="#ffd9d9" stroke="#d33" stroke-width="2">
+    <circle cx="130" cy="65" r="10"/><circle cx="200" cy="88" r="10"/><circle cx="270" cy="62" r="10"/><circle cx="340" cy="85" r="10"/><circle cx="460" cy="65" r="10"/><circle cx="530" cy="88" r="10"/>
+  </g>
+  <g font-size="14" fill="#d33"><text x="125" y="70">+</text><text x="195" y="93">+</text><text x="265" y="67">+</text><text x="335" y="90">+</text><text x="455" y="70">+</text><text x="525" y="93">+</text></g>
+  <line x1="560" y1="75" x2="620" y2="75" stroke="#2f6fe0" stroke-width="4"/><polygon points="632,75 616,66 616,84" fill="#2f6fe0"/>
+  <text x="330" y="28" font-size="15" fill="#e08a00">이 단면을 1초에 1 C 통과 = 1 A</text>
+  <text x="560" y="135" font-size="15" fill="#2f6fe0">전류 방향 i</text>
+</svg>
+
+<div class="box"><div class="formula">i = dq / dt</div>
+<p style="text-align:center">순간 전류 = q(t) 그래프의 <b>기울기</b> → 그래서 <b>미분</b></p></div>
+
+<svg width="100%" height="200" viewBox="0 0 700 200">
+  <!-- q graph -->
+  <line x1="50" y1="170" x2="300" y2="170" stroke="#1b2430" stroke-width="2"/><line x1="50" y1="170" x2="50" y2="20" stroke="#1b2430" stroke-width="2"/>
+  <text x="20" y="30" font-size="14">q</text><text x="300" y="190" font-size="14">t</text>
+  <line x1="50" y1="170" x2="270" y2="40" stroke="#2f6fe0" stroke-width="3"/>
+  <line x1="150" y1="111" x2="210" y2="111" stroke="#e08a00" stroke-dasharray="4,3" stroke-width="2"/><line x1="210" y1="111" x2="210" y2="76" stroke="#e08a00" stroke-dasharray="4,3" stroke-width="2"/>
+  <text x="215" y="100" font-size="13" fill="#e08a00">기울기 = 5</text>
+  <text x="80" y="60" font-size="16" fill="#2f6fe0">q(t) = 5t</text>
+  <!-- arrow -->
+  <text x="318" y="95" font-size="15">미분</text><line x1="315" y1="105" x2="375" y2="105" stroke="#1b2430" stroke-width="3"/><polygon points="385,105 370,97 370,113" fill="#1b2430"/>
+  <!-- i graph -->
+  <line x1="410" y1="170" x2="660" y2="170" stroke="#1b2430" stroke-width="2"/><line x1="410" y1="170" x2="410" y2="20" stroke="#1b2430" stroke-width="2"/>
+  <text x="385" y="30" font-size="14">i</text><text x="660" y="190" font-size="14">t</text>
+  <line x1="410" y1="90" x2="640" y2="90" stroke="#d33" stroke-width="3"/>
+  <text x="395" y="95" font-size="13" fill="#d33">5</text>
+  <text x="470" y="70" font-size="16" fill="#d33">i = 5 A (일정)</text>
+</svg>
+
+<table><tr><th>q(t)</th><th>i = dq/dt</th><th>종류</th></tr>
+<tr><td>5t</td><td>5 A</td><td>직류</td></tr>
+<tr><td>3t²</td><td>6t</td><td>시간마다 변함</td></tr>
+<tr><td>sin t</td><td>cos t</td><td>교류</td></tr></table>
+
+<h2>직류(DC) vs 교류(AC)</h2>
+<svg width="100%" height="150" viewBox="0 0 700 150">
+  <line x1="40" y1="75" x2="320" y2="75" stroke="#1b2430" stroke-width="2"/><line x1="40" y1="130" x2="40" y2="15" stroke="#1b2430" stroke-width="2"/>
+  <line x1="40" y1="40" x2="310" y2="40" stroke="#2f6fe0" stroke-width="3"/>
+  <text x="120" y="145" font-size="15">직류: 크기 · 방향 일정</text>
+  <line x1="380" y1="75" x2="670" y2="75" stroke="#1b2430" stroke-width="2"/><line x1="380" y1="130" x2="380" y2="15" stroke="#1b2430" stroke-width="2"/>
+  <path d="M380,75 C405,15 435,15 460,75 C485,135 515,135 540,75 C565,15 595,15 620,75 C645,135 660,120 670,100" fill="none" stroke="#d33" stroke-width="3"/>
+  <text x="400" y="145" font-size="15">교류: 크기 + 방향이 주기적으로 바뀜</text>
+</svg>
+
+<div class="warn"><b>⚠ 방향 주의</b>: 전류 방향 = <span class="red">+전하</span>가 가는 방향.<br>실제로 움직이는 건 <span class="blue">전자(−)</span> → 전자는 전류와 <b>반대</b> 방향.
+<svg width="100%" height="50" viewBox="0 0 640 50">
+ <text x="10" y="20" font-size="14" fill="#d33">전류 i</text><line x1="80" y1="15" x2="260" y2="15" stroke="#d33" stroke-width="3"/><polygon points="272,15 258,8 258,22" fill="#d33"/>
+ <text x="10" y="44" font-size="14" fill="#2f6fe0">전자 e⁻</text><line x1="92" y1="40" x2="272" y2="40" stroke="#2f6fe0" stroke-width="3"/><polygon points="80,40 94,33 94,47" fill="#2f6fe0"/>
+</svg></div>
+<div class="foot">회로 기초 ① · 2/3</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+<h1>5. 전압 (voltage)</h1>
+<table><tr><th>기호</th><th>단위</th><th>뜻</th></tr>
+<tr><td><b>v</b></td><td><b>볼트 V</b> = J/C</td><td>두 점 사이에서 전하 1 C이 얻거나 잃는 에너지 차이<br>(= 단위전하당 위치에너지 차)</td></tr></table>
+
+<svg width="100%" height="245" viewBox="0 0 700 245">
+  <!-- tank A -->
+  <rect x="60" y="20" width="150" height="90" fill="#d9e6ff" stroke="#1b2430" stroke-width="2"/>
+  <text x="95" y="70" font-size="16">탱크 A (높음)</text>
+  <!-- pipe -->
+  <path d="M135,110 L135,190 L470,190" fill="none" stroke="#2f6fe0" stroke-width="10"/>
+  
+  <!-- tank B -->
+  <rect x="470" y="140" width="150" height="80" fill="#d9e6ff" stroke="#1b2430" stroke-width="2"/>
+  <text x="500" y="185" font-size="16">탱크 B (낮음)</text>
+  <!-- height difference -->
+  <line x1="660" y1="20" x2="660" y2="140" stroke="#d33" stroke-width="3"/>
+  <polygon points="660,12 652,26 668,26" fill="#d33"/><polygon points="660,148 652,134 668,134" fill="#d33"/>
+  <line x1="210" y1="20" x2="660" y2="20" stroke="#d33" stroke-dasharray="5,4"/><line x1="620" y1="140" x2="660" y2="140" stroke="#d33" stroke-dasharray="5,4"/>
+  <text x="560" y="80" font-size="17" fill="#d33">높이 차 = 전압</text>
+  <text x="60" y="235" font-size="15" fill="#2f6fe0">물(전하)이 높은 곳 → 낮은 곳, 에너지를 내놓음</text>
+</svg>
+
+<div class="box"><div class="formula">v = dw / dq</div>
+<p style="text-align:center">w = 에너지(J) · 1 V = 1 C을 옮길 때 1 J</p></div>
+
+<div class="box" style="border-color:#1b9e55;background:#f0fbf4">
+<p><b>예시</b> &nbsp; 12 V 배터리 → 1 C당 12 J &nbsp;→&nbsp; 2 C 옮기면 <b>24 J</b> &nbsp;(w = v × q)</p></div>
+
+<div class="warn"><b>★ 전압은 항상 "두 점 사이"</b><br>
+높이도 "어디 기준으로 몇 m"여야 뜻이 있음 → 회로에선 기준점 = <b>접지(0 V)</b><br>
+친구 자료(인천대 송준영 교수): <b>"전류는 절대적, 전압은 기준 노드에 상대적"</b>
+<svg width="100%" height="70" viewBox="0 0 640 70">
+ <circle cx="90" cy="25" r="7" fill="#1b2430"/><text x="105" y="30" font-size="14">A점</text>
+ <circle cx="90" cy="55" r="7" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="105" y="60" font-size="14">B점(기준, 0 V)</text>
+ <text x="300" y="45" font-size="16">v<tspan font-size="11" dy="4">AB</tspan><tspan dy="-4"> = A와 B의 (1 C당) 에너지 차</tspan></text>
+</svg></div>
+
+<h2>6. 한 장 요약</h2>
+<table>
+<tr><th>양</th><th>기호</th><th>공식</th><th>단위</th><th>한 줄 의미</th></tr>
+<tr><td>전하</td><td>q</td><td>e = −1.6×10⁻¹⁹ C</td><td>C</td><td>전기의 양</td></tr>
+<tr><td>전류</td><td>i</td><td>i = dq/dt</td><td>A = C/s</td><td>1초에 지나간 전하</td></tr>
+<tr><td>전압</td><td>v</td><td>v = dw/dq</td><td>V = J/C</td><td>1 C당 에너지 차 (두 점 사이)</td></tr>
+<tr><td>전력</td><td>p</td><td>p = v·i</td><td>W = J/s</td><td>2강 예고</td></tr>
+</table>
+
+<h2>7. 면접 Q · 직접 써보기</h2>
+<p><b>Q. 전류와 전압의 차이를 설명해 보세요.</b> &nbsp;<span style="font-size:12px;color:#667">핵심어: 단위 시간당 전하량 · dq/dt · 두 점 사이 에너지 차 · J/C</span></p>
+<div style="border:1.5px dashed #9aa8bf;border-radius:8px;height:78px;margin-top:6px"></div>
+<div class="foot">회로 기초 ① · 3/3 · 읽을 곳: Hayt 8판 2.2절 (번역 『공학회로해석』 2장)</div>
+</div>
+</body></html>
