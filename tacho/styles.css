@@ -62,7 +62,9 @@ figcaption b { color: var(--ink); }
 
 .days { background: var(--paper); border-radius: 4px; }
 .days li + li { border-top: 1px solid var(--line); }
-.days button { width: 100%; background: none; border: 0; text-align: left; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto 108px; gap: 12px; align-items: center; }
+.days button { width: 100%; background: none; border: 0; text-align: left; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.days .when { flex: 1 1 7.5em; min-width: 0; }
+.days .status { min-width: 108px; margin-left: auto; }
 .days small { display: block; color: var(--soft); font-size: 14px; }
 .avg { text-align: right; }
 .avg b { font-size: 20px; }
@@ -89,22 +91,28 @@ figcaption b { color: var(--ink); }
 .problems li { background: var(--paper); border-left: 5px solid var(--amber); padding: 10px 12px; font-size: 17px; }
 .problems .bad { border-color: var(--red); font-weight: 500; }
 .problems .now { background: #fdeaea; }
-.fields { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
-.fields label { font-size: 15px; color: var(--soft); }
+.fields { display: flex; flex-wrap: wrap; gap: 12px; }
+.fields label { flex: 2 1 6em; min-width: 0; font-size: 15px; color: var(--soft); }
+.fields label:first-child { flex: 3 1 11em; }
 .fields input, .row input, .key { display: block; width: 100%; min-width: 0; height: 52px; border: 1px solid #8fa3bb; border-radius: 4px; background: var(--paper); padding: 0 10px; color: var(--ink); font-size: 19px; -webkit-appearance: none; appearance: none; }
 .hint { font-size: 16px; color: var(--soft); }
 .rows { background: var(--paper); margin: -8px -8px 0; }
 .rows li { padding: 6px 8px; border-bottom: 1px solid var(--line); }
 .rows li.doubt { background: #fff3d6; }
 .rows .add button { background: none; border: 0; color: var(--navy); min-height: 44px; }
-.row { display: grid; grid-template-columns: 112px 82px 1fr 40px; gap: 6px; align-items: center; }
-.row .temp { font-weight: 700; font-size: 22px; text-align: right; }
-.sign { height: 52px; border-radius: 4px; border: 1px solid var(--navy); background: var(--frost); color: var(--navy); font-weight: 700; padding: 0; white-space: nowrap; }
+/* 좁은 화면이나 큰 글씨에서는 온도가 아랫줄로 내려간다. 숫자가 잘리면 안 된다 */
+.row, .val { display: flex; gap: 6px; align-items: center; }
+.row { flex-wrap: wrap; }
+.row .time { flex: 1 0 4.4em; width: 4.4em; }
+.val { flex: 100 0 auto; }
+.row .temp { flex: 1 0 3em; width: 3em; padding: 0 8px; font-weight: 700; font-size: 22px; text-align: right; }
+.sign { height: 52px; border-radius: 4px; border: 1px solid var(--navy); background: var(--frost); color: var(--navy); font-weight: 700; flex: none; min-width: 82px; padding: 0 8px; white-space: nowrap; }
 .sign.plus { border-color: var(--red); background: #fdeaea; color: var(--red); }
-.more { height: 52px; border: 0; background: none; font-size: 24px; color: var(--soft); }
+.more { flex: none; width: 40px; padding: 0; height: 52px; border: 0; background: none; font-size: 24px; color: var(--soft); }
 .pick { padding: 8px 2px 4px; font-size: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .pick button { min-height: 46px; padding: 0 16px; border: 2px solid var(--navy); border-radius: 6px; background: var(--paper); color: var(--navy); font-weight: 700; }
-.limit-row { grid-template-columns: 82px 110px auto; margin-top: 10px; }
+.limit-row { margin-top: 10px; }
+.row.limit-row .temp { flex: none; width: 5em; }
 .key { margin-top: 10px; }
 
 .verdict .status { font-size: 24px; }
@@ -137,7 +145,7 @@ dialog .wide + .wide { margin-top: 10px; }
 .code { font-size: 30px; font-weight: 700; letter-spacing: .04em; background: var(--paper); padding: 14px; text-align: center; user-select: all; -webkit-user-select: all; }
 .fresh, .move { display: grid; gap: 10px; }
 .again { justify-self: center; min-height: 44px; }
-.people button { grid-template-columns: 1fr auto; }
+.people button { display: grid; grid-template-columns: 1fr auto; }
 .people li > button { min-height: 56px; }
 .people .pick { padding: 0 14px 12px; }
 .people .pick button { width: auto; padding: 0 14px; display: inline-block; border: 2px solid var(--navy); }
@@ -155,5 +163,4 @@ dialog .wide + .wide { margin-top: 10px; }
 .trucks input:checked + span { border-color: var(--navy); background: var(--navy); color: #fff; }
 .open { display: grid; place-items: center; text-decoration: none; }
 .wide.main.open { color: #fff; }
-.fields { align-items: end; }
 dialog ul { display: grid; gap: 10px; margin: 12px 0 20px; padding-left: 20px; list-style: disc; }

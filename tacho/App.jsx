@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { DEFAULT_LIMIT, isOver, cleanTemp, fromAI, merge, check, summarize } from "./lib/receipt.js";
+import { DEFAULT_LIMIT, isOver, cleanTemp, fromAI, merge, check, summarize, cleanTime, typeTime } from "./lib/receipt.js";
 import { checkKey, readTwice } from "./lib/gemini.js";
 import { SHARED, allRecords, getPhoto, saveRecord, deleteRecord } from "./lib/store.js";
 import { call, getCode, setCode } from "./lib/remote.js";
@@ -53,7 +53,7 @@ const toForm = (d) => {
   const neg = d.rows.filter((r) => r.temp.startsWith("-")).length >= d.rows.filter((r) => r.temp && !r.temp.startsWith("-")).length;
   return { ...d, rows: d.rows.map((r) => ({ ...r, ...(r.temp ? split(r.temp) : { neg, abs: "" }), id: ++seq })) };
 };
-const toDraft = (f) => ({ ...f, rows: f.rows.map((r) => ({ time: r.time, temp: joined(r), ...(r.choices && { choices: r.choices }) })) });
+const toDraft = (f) => ({ ...f, rows: f.rows.map((r) => ({ time: cleanTime(r.time) || r.time, temp: joined(r), ...(r.choices && { choices: r.choices }) })) });
 const blankForm = () => toForm({ date: today(), interval: 10, rows: [{ time: "", temp: "" }] });
 
 export default function App() {
@@ -438,10 +438,12 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, leave, 
           {[...form.rows].reverse().map((r) => (
             <li key={r.id} className={r.choices ? "doubt" : ""}>
               <div className="row">
-                <input type="time" aria-label="시간" value={r.time} onChange={(e) => setRow(r.id, { time: e.target.value })} />
-                <button className={r.neg ? "sign" : "sign plus"} onClick={() => setRow(r.id, { neg: !r.neg })} aria-label={`${r.neg ? "영하" : "영상"}, 누르면 바뀝니다`}>{r.neg ? "영하 −" : "영상 +"}</button>
-                <input className="temp" inputMode="decimal" aria-label={`${r.time} 온도`} placeholder="빈칸" value={r.abs} onChange={(e) => typed(r, e.target.value)} />
-                <button className="more" aria-label={`${r.time} 줄 넣기, 지우기`} aria-expanded={menu === r.id} onClick={() => setMenu(menu === r.id ? null : r.id)}>⋮</button>
+                <input className="time" inputMode="numeric" autoComplete="off" aria-label="시간" placeholder="시간" value={r.time} onChange={(e) => setRow(r.id, { time: typeTime(e.target.value) })} />
+                <div className="val">
+                  <button className={r.neg ? "sign" : "sign plus"} onClick={() => setRow(r.id, { neg: !r.neg })} aria-label={`${r.neg ? "영하" : "영상"}, 누르면 바뀝니다`}>{r.neg ? "영하 −" : "영상 +"}</button>
+                  <input className="temp" inputMode="decimal" aria-label={`${r.time} 온도`} placeholder="빈칸" value={r.abs} onChange={(e) => typed(r, e.target.value)} />
+                  <button className="more" aria-label={`${r.time} 줄 넣기, 지우기`} aria-expanded={menu === r.id} onClick={() => setMenu(menu === r.id ? null : r.id)}>⋮</button>
+                </div>
               </div>
               {r.choices && (
                 <p className="pick">{r.choices.length > 1 ? "두 번 읽은 값이 다릅니다." : "한 번만 읽힌 줄입니다."} 사진을 보고 고르세요.

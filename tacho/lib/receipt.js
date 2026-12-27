@@ -28,6 +28,16 @@ export function cleanTime(v) {
   return `${m[1].padStart(2, "0")}:${m[2]}`;
 }
 
+/** 시간 칸에 적는 대로 다듬는다. 기록지처럼 24시간으로 적고, 숫자만 눌러도 쌍점이 들어간다 */
+export function typeTime(v) {
+  const s = String(v ?? "").replace(/[^\d:]/g, "");
+  const at = s.indexOf(":");
+  if (at > 0) return `${s.slice(0, Math.min(at, 2))}:${s.slice(at + 1).replace(/:/g, "").slice(0, 2)}`;
+  let d = s.replace(/:/g, "");
+  if (d.length > 1 && d[0] > "2") d = `0${d}`; // 907은 09:07이다
+  return d.length > 2 ? `${d.slice(0, 2)}:${d.slice(2, 4)}` : d;
+}
+
 export function cleanDate(v) {
   const m = /^\s*(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*$/.exec(String(v ?? ""));
   if (!m) return "";

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULT_LIMIT, cleanTemp, cleanTime, cleanDate, fromAI, merge, check, summarize } from "./receipt.js";
+import { DEFAULT_LIMIT, cleanTemp, cleanTime, cleanDate, fromAI, merge, check, summarize, typeTime } from "./receipt.js";
 
 // 실제 기록지(2022-11-02)에 찍힌 순서 그대로: 최근 시간이 위
 const PRINTED = [
@@ -152,4 +152,36 @@ test("기록 간격을 다르게 읽으면 짧은 쪽으로 봐서 빠진 줄을
   const m = merge(a, { ...a, interval: 10 });
   assert.equal(m.interval, 10);
   assert.equal(check(m, "2026-12-27").warnings.length, 1);
+});
+
+test("시간은 기록지처럼 24시간으로 적는다. 숫자만 눌러도 쌍점이 들어간다", () => {
+  const press = (keys, from = "") => [...keys].reduce((v, k) => typeTime(v + k), from);
+  assert.equal(press("1407"), "14:07");
+  assert.equal(press("907"), "09:07");
+  assert.equal(press("0007"), "00:07");
+  assert.equal(press("14:07"), "14:07");
+  assert.equal(press("1:07"), "1:07");
+  assert.equal(press("14079"), "14:07"); // 더 눌러도 바뀌지 않는다
+  // 뒤에서부터 지울 수 있다
+  let v = "14:07";
+  const seen = [];
+  while (v) seen.push((v = typeTime(v.slice(0, -1))));
+  assert.deepEqual(seen, ["14:0", "14:", "14", "1", ""]);
+  // 가운데만 고쳐도 나머지는 그대로다
+  assert.equal(typeTime("1:07"), "1:07");
+  assert.equal(typeTime("15:07"), "15:07");
+  assert.equal(typeTime("오후 2시"), "2");
+  // 다 적은 시간은 하루 어느 때든 그대로 남는다
+  for (let m = 0; m < 1440; m++) {
+    const t = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+    assert.equal(typeTime(t), t);
+    assert.equal(press(t.replace(":", "")), t);
+  }
+});
+
+test("적다 만 시간과 없는 시간은 저장되지 않는다", () => {
+  for (const time of ["", "1", "14", "14:", "14:0", "25:00", "14:60"]) {
+    const { errors } = check({ date: "2026-12-01", interval: 10, rows: [{ time, temp: "-19.0" }] }, "2026-12-27");
+    assert.ok(errors.some((e) => e.includes("시간")), time);
+  }
 });
