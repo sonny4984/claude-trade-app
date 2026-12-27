@@ -62,9 +62,9 @@ figcaption b { color: var(--ink); }
 
 .days { background: var(--paper); border-radius: 4px; }
 .days li + li { border-top: 1px solid var(--line); }
-.days button { width: 100%; background: none; border: 0; text-align: left; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
-.days .when { flex: 1 1 7.5em; min-width: 0; }
-.days .status { min-width: 108px; margin-left: auto; }
+.days button { width: 100%; background: none; border: 0; text-align: left; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.days .when { flex: 1 1 6em; min-width: 0; }
+.days .status { min-width: 96px; margin-left: auto; }
 .days small { display: block; color: var(--soft); font-size: 14px; }
 .avg { text-align: right; }
 .avg b { font-size: 20px; }
