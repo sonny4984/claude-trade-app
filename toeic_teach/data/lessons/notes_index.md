@@ -85,3 +85,4 @@
 | morning_1224 | 12/24 L1 5일차 10문항 + 커패시터 그림 카드 | interview_bank |
 | morning_1226 | 12/26 L1 마지막 날 10문항 + 테브난 건전지 그림 + 임피던스 그림 카드 | interview_bank |
 | morning_1227 | 12/27 L2 첫날 10문항 + R·L·C 세 단어 그림 + 선형회로 그림 카드 | interview_bank |
+| 12/27 | thevenin_water_1227.png | 테브난 떼고·끄고의 이유: 샤워기·펌프 손그림 |
