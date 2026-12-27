@@ -101,6 +101,26 @@ export default function App() {
   const go = (name, rest) => setView({ name, ...rest });
   const home = (msg = "") => { setNote(msg); go("home"); };
 
+  // 안드로이드의 뒤로 가기가 앱을 닫지 않고 앞 화면으로 가게 한다. 목록이 아닌 화면에서는 방문 기록에 한 칸을 끼워 둔다
+  const trap = useRef(false);
+  const leave = useRef(null); // 저장 전 화면이 정말 나갈지 묻는 함수
+  const back = useRef(null);
+  back.current = () => {
+    if (view.name === "review" && leave.current) { history.pushState(null, ""); trap.current = true; leave.current(); } else if (view.name === "people") go("settings");
+    else home();
+  };
+  useEffect(() => {
+    const f = () => { if (trap.current) { trap.current = false; back.current(); } };
+    window.addEventListener("popstate", f);
+    return () => window.removeEventListener("popstate", f);
+  }, []);
+  useEffect(() => {
+    const inside = view.name !== "home";
+    if (inside === trap.current) return;
+    trap.current = inside;
+    if (inside) history.pushState(null, ""); else history.back();
+  }, [view]);
+
   const onPhoto = async (file) => {
     if (!file) return;
     setNote("");
@@ -116,7 +136,7 @@ export default function App() {
   const admin = me.role === "admin";
   if (view.name === "review") {
     return (
-      <Review key={view.photo?.length} {...view} {...{ records, limit, admin, apiKey: key, refresh, trucks: me.trucks ?? [] }}
+      <Review key={view.photo?.length} {...view} {...{ records, limit, admin, apiKey: key, refresh, leave, trucks: me.trucks ?? [] }}
         onCancel={() => (view.record ? go("detail", { id: view.record.id }) : home())}
         onSettings={() => go("settings")}
         onSaved={async (rec, saved, gone) => {
@@ -190,7 +210,7 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go, me, hasKey
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     } catch {
-      setNote("엑셀을 만들지 못했습니다. 다시 눌러 주세요.");
+      setNote("엑셀을 만들지 못했습니다. 앱을 완전히 닫았다가 다시 열고 눌러 주세요.");
     } finally {
       setBusy(false);
     }
@@ -259,7 +279,7 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go, me, hasKey
   );
 }
 
-function Review({ photo, record, records, limit, admin, apiKey, refresh, trucks: now, onCancel, onSaved, onSettings }) {
+function Review({ photo, record, records, limit, admin, apiKey, refresh, leave, trucks: now, onCancel, onSaved, onSettings }) {
   const newId = useRef(`${Date.now()}-${Math.random().toString(36).slice(2, 10)}`); // 다시 저장해도 같은 번호라 두 번 들어가지 않는다
   const [form, setForm] = useState(() => record
     ? toForm({ date: record.date, interval: record.interval, rows: record.rows.map((r) => ({ time: r.time, temp: r.temp === null ? "" : cleanTemp(r.temp) })) })
@@ -293,12 +313,27 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, trucks:
       setState("failed");
     }
   };
-  useEffect(() => { alive.current = true; if (!record) read(); return () => { alive.current = false; }; }, []);
+  useEffect(() => { alive.current = true; if (!record) read(); return () => { alive.current = false; leave.current = null; }; }, []);
+
+  // 적은 것이 있는데 저장하지 않았으면 묻고 나간다
+  const unsaved = state === "ready" && !records.some((r) => r.id === newId.current);
+  const out = () => {
+    if (saving) return;
+    if (!unsaved) { onCancel(); return; }
+    setAsk({ title: "저장하지 않고 나갈까요?", text: record ? "고친 내용이 사라집니다." : "찍은 사진과 적은 숫자가 사라집니다.", actions: [["저장하지 않고 나가기", onCancel]] });
+  };
+  leave.current = out;
+  useEffect(() => {
+    if (!unsaved) return undefined;
+    const f = (e) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", f);
+    return () => window.removeEventListener("beforeunload", f);
+  }, [unsaved]);
 
   if (state !== "ready") {
     return (
       <>
-        <header className="top"><h1>{state === "reading" ? "사진 읽는 중" : "읽지 못했습니다"}</h1><button className="plain" onClick={onCancel}>취소</button></header>
+        <header className="top"><h1>{state === "reading" ? "사진 읽는 중" : "읽지 못했습니다"}</h1><button className="plain" onClick={out}>취소</button></header>
         <main>
           <p className={state === "failed" ? "note bad" : "note"} role="status">{msg}</p>
           {state === "failed" && (
@@ -368,7 +403,7 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, trucks:
 
   return (
     <>
-      <header className="top"><h1>{record ? "기록 고치기" : "숫자 확인"}</h1><button className="plain" onClick={onCancel}>취소</button></header>
+      <header className="top"><h1>{record ? "기록 고치기" : "숫자 확인"}</h1><button className="plain" onClick={out}>취소</button></header>
       {photo && (
         <div className={zoom ? "photo zoom" : "photo"}>
           <img src={photo} alt="찍은 기록지. 숫자와 비교하세요." />
@@ -446,6 +481,7 @@ function Detail({ rec, note, admin, onBack, onEdit, onDelete }) {
   const [photo, setPhoto] = useState(null);
   const [photoNote, setPhotoNote] = useState(SHARED ? "사진을 불러오는 중입니다." : "");
   const [past, setPast] = useState(null);
+  const [pastNote, setPastNote] = useState("");
   const [ask, setAsk] = useState(false);
   const s = summarize(rec.rows, rec.limit, rec.interval);
   useEffect(() => { getPhoto(rec.id).then((p) => { setPhoto(p); setPhotoNote(p ? "" : "저장한 사진이 없습니다."); }, (e) => setPhotoNote(SHARED ? `사진을 불러오지 못했습니다. ${e.message}` : "")); }, [rec.id]);
@@ -484,7 +520,8 @@ function Detail({ rec, note, admin, onBack, onEdit, onDelete }) {
         {rec.by && (
           <section className="past">
             <p>{rec.truck && <><b>{rec.truck}</b> 운행<br /></>}<b>{rec.by}</b> 입력, {when(rec.savedAt)}{rec.editedBy && <><br /><b>{rec.editedBy}</b> 고침, {when(rec.editedAt)}</>}</p>
-            {rec.editedBy && !past && <button className="link" onClick={() => call("GET", `records/${rec.id}/history`).then(setPast, (e) => setPhotoNote(e.message))}>고친 내역 보기</button>}
+            {rec.editedBy && !past && <button className="link" onClick={() => call("GET", `records/${rec.id}/history`).then(setPast, (e) => setPastNote(e.message))}>고친 내역 보기</button>}
+            {pastNote && !past && <p className="hint">{pastNote}</p>}
             {past && <History list={past} />}
           </section>
         )}
@@ -522,23 +559,30 @@ function Settings({ me, limit, apiKey, records, onDone, onPeople, onLeave, onMov
   const [key, setKey] = useState(apiKey || "");
   const [busy, setBusy] = useState(false);
   const [trucks, setTrucks] = useState(me.trucks ?? []);
+  const start = useRef(trucks);
   const now = split(cleanTemp(limit));
   const [neg, setNeg] = useState(limit <= 0);
   const [abs, setAbs] = useState(now.abs);
   const [err, setErr] = useState("");
+  const [warm, setWarm] = useState(false); // 기준을 영상으로 바꾸는 것이 맞다고 한 번 확인했는지
+  const stop = (m) => { window.scrollTo(0, 0); setErr(m); };
   const save = async () => {
     const t = cleanTemp((neg ? "-" : "") + abs);
-    if (!t || Math.abs(+t) > 60) return setErr("기준 온도를 숫자로 넣어 주세요. 예: 10");
+    if (!t || Math.abs(+t) > 60) return stop("기준 온도를 숫자로 넣어 주세요. 예: 10");
+    if (+t > 0 && +t !== limit && !warm) { setWarm(true); return stop(`이상 온도 기준이 영상 ${t}℃입니다. 영하 온도가 모두 정상으로 나옵니다. 맞으면 저장을 한 번 더 누르고, 아니면 ‘영상 +’를 눌러 영하로 바꾸세요.`); }
     const k = key.replace(/\s/g, "");
+    if (!k && apiKey) return stop("사진 읽기 키가 비어 있습니다. 이대로 저장하면 아무도 사진을 읽지 못합니다. 키를 붙여 넣거나 취소를 누르세요.");
     if (k && k !== apiKey) {
       setBusy(true);
       const good = /^[\w.-]+$/.test(k) && (await checkKey(k));
       setBusy(false);
-      if (!good) { window.scrollTo(0, 0); return setErr("구글이 이 사진 읽기 키를 받지 않습니다. 키를 다시 복사해서 붙여 넣어 주세요."); }
+      if (!good) return stop("구글이 이 사진 읽기 키를 받지 않습니다. 키를 다시 복사해서 붙여 넣어 주세요.");
     }
     if (SHARED) {
       setBusy(true);
-      try { await call("PUT", "settings", { limit: Number(t), key: k, trucks }); } catch (e) { setBusy(false); return setErr(e.message); }
+      // 바꾼 것만 보낸다. 다른 관리자가 그사이 바꾼 것을 옛 값으로 덮지 않는다
+      const changed = { ...(Number(t) !== limit && { limit: Number(t) }), ...(k !== apiKey && { key: k }), ...(trucks.some((x, i) => x !== start.current[i]) && { trucks }) };
+      try { await call("PUT", "settings", changed); } catch (e) { setBusy(false); return stop(e.message); }
       return onDone("설정을 저장했습니다.");
     }
     if (!keep(KEY, k) || !keep(LIMIT, t)) return setErr("설정을 저장하지 못했습니다. 비공개 창이면 일반 창에서 열어 주세요.");
@@ -569,7 +613,7 @@ function Settings({ me, limit, apiKey, records, onDone, onPeople, onLeave, onMov
           <h2>이상 온도 기준</h2>
           <p>이 온도까지 오르면 ‘온도 이상’으로 표시합니다. 앞으로 저장하는 기록부터 적용됩니다.</p>
           <div className="row limit-row">
-            <button className={neg ? "sign" : "sign plus"} onClick={() => setNeg(!neg)} aria-label={`${neg ? "영하" : "영상"}, 누르면 바뀝니다`}>{neg ? "영하 −" : "영상 +"}</button>
+            <button className={neg ? "sign" : "sign plus"} onClick={() => { setNeg(!neg); setWarm(false); }} aria-label={`${neg ? "영하" : "영상"}, 누르면 바뀝니다`}>{neg ? "영하 −" : "영상 +"}</button>
             <input className="temp" inputMode="decimal" aria-label="기준 온도" value={abs} onChange={(e) => setAbs(e.target.value)} /><span>℃부터 이상</span>
           </div>
         </section>

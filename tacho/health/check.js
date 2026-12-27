@@ -34,9 +34,13 @@ async function get(url, options = {}, good = (r) => r.status < 500) {
 async function screens() {
   const page = await get(`${site}/tacho/`);
   if (page.status !== 200 || !page.text.includes("냉동탑차 온도기록")) return bad.push(`앱 화면이 열리지 않습니다. (응답 ${page.status})`);
-  const files = [...page.text.matchAll(/(?:src|href)="(\/[^"]+)"/g)].map((m) => m[1]);
+  let files = [...page.text.matchAll(/(?:src|href)="(\/[^"]+)"/g)].map((m) => m[1]);
   if (!files.some((f) => f.endsWith(".js"))) bad.push("앱 화면에 프로그램 파일이 없습니다.");
   const got = await Promise.all(files.map((f) => get(site + f)));
+  // 엑셀처럼 누를 때 불러오는 파일은 프로그램 안에 이름이 적혀 있다
+  const later = [...new Set(got.flatMap((r) => [...r.text.matchAll(/["'`](?:\.\/|\/?assets\/)([\w-]+\.(?:js|css))["'`]/g)].map((m) => `/assets/${m[1]}`)))].filter((f) => !files.includes(f));
+  got.push(...await Promise.all(later.map((f) => get(site + f))));
+  files = [...files, ...later];
   const lost = files.filter((f, i) => got[i].status !== 200 || !got[i].text.length || (/\.(js|css)$/.test(f) && /html/.test(got[i].headers.get("content-type") || "")));
   if (lost.length) bad.push(`앱 파일 ${lost.length}개가 열리지 않습니다.`);
   const locked = await Promise.all(["me", "records", "people"].map((p) => get(`${site}/tacho/api/${p}`)));
@@ -77,7 +81,7 @@ async function storage() {
   else if (full >= 80) found.note.push(`저장 공간이 ${full}% 찼습니다.`);
   bad.push(...found.bad);
   warn.push(...found.note);
-  if (!found.bad.length) ok.push(`기록 ${records.length}건이 멀쩡합니다. 저장 공간 ${full}% 사용.`);
+  if (!found.bad.length) ok.push(`기록 ${records.length}건이 멀쩡합니다. 이상 온도 기준 ${data.settings.limit ?? -10}℃, 저장 공간 ${full}% 사용.`);
 }
 
 async function reading() {

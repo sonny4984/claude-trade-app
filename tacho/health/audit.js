@@ -23,6 +23,7 @@ export function audit({ records, last, counts, settings, admins, photos, today }
   if (!admins) bad.push("들어올 수 있는 관리자가 없습니다.");
   const limit = settings.limit === undefined ? -10 : Number(settings.limit);
   if (settings.limit === "" || !Number.isFinite(limit)) bad.push("이상 온도 기준이 숫자가 아닙니다.");
+  else if (limit > 0) bad.push(`이상 온도 기준이 영상 ${limit}℃로 되어 있어 온도가 올라가도 정상으로 나옵니다.`);
   let trucks;
   try { trucks = JSON.parse(settings.trucks ?? '["1호차","2호차"]'); } catch { /* 아래에서 알린다 */ }
   if (!Array.isArray(trucks) || trucks.length !== 2 || !trucks.every(Boolean)) bad.push("차 이름 설정이 깨졌습니다.");

@@ -27,6 +27,7 @@ test("이력과 다르게 바뀐 기록과 사라진 기록을 찾는다", () =>
 test("설정과 관리자, 사진 없음을 본다", () => {
   assert.equal(audit(state({}, { admins: 0, settings: { limit: "", trucks: "[" } })).bad.length, 3);
   assert.equal(audit(state({}, { photos: new Set() })).note.length, 1);
+  assert.match(audit(state({}, { settings: { limit: "10" } })).bad[0], /영상 10/);
 });
 test("시험 사진 정답과 견준다", () => {
   const want = JSON.parse(readFileSync(new URL("./sample.json", import.meta.url)));

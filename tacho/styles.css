@@ -11,7 +11,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: contain; } /* 당겨서 새로고침하면 적던 것이 사라진다 */
 body { margin: 0; background: var(--frost); color: var(--ink); font: 400 18px/1.55 "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; font-variant-numeric: tabular-nums; }
 h1, h2, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
