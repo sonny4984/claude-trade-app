@@ -68,9 +68,12 @@ export default function App() {
   const [entry, setEntry] = useState(SHARED && !getCode() ? " " : ""); // 비어 있지 않으면 들어가기 화면
 
   const latest = useRef(0); // 늦게 도착한 옛 목록이 새 목록을 덮지 않게 한다
+  const thisMonth = useRef(month); // 앱을 켜 둔 채 달이 바뀌면 새 달로 넘긴다. 일부러 지난달을 보고 있으면 그대로 둔다
 
   const refresh = async () => {
     const turn = ++latest.current;
+    const [was, is] = [thisMonth.current, today().slice(0, 7)];
+    if (was !== is) { thisMonth.current = is; setMonth((m) => (m === was ? is : m)); }
     if (!SHARED) {
       return allRecords().then((r) => setRecords(r.sort(byDate)), () => {
         setRecords([]);
