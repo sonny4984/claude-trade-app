@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { SHARED, getPhoto } from "./lib/store.js";
-import { call, setCode, saveRecord } from "./lib/remote.js";
+import { call, pickCode, setCode, saveRecord } from "./lib/remote.js";
 
 export const ROLE = { admin: "관리자", driver: "기사", viewer: "사무실" };
 const CAN = { admin: "보기, 입력, 고치기, 사람 관리", driver: "보기, 입력", viewer: "보기" };
@@ -49,8 +49,9 @@ export function Login({ message, onEnter }) {
         setCode(p.code);
         setMine(p.code);
       } else {
-        await call("GET", "me", null, code);
-        setCode(code);
+        const c = pickCode(code);
+        await call("GET", "me", null, c);
+        setCode(c);
         await onEnter();
       }
     } catch (x) { setErr(x.message); }

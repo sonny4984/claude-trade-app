@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { DEFAULT_LIMIT, isOver, cleanTemp, fromAI, merge, check, summarize } from "./lib/receipt.js";
-import { readTwice } from "./lib/gemini.js";
+import { checkKey, readTwice } from "./lib/gemini.js";
 import { SHARED, allRecords, getPhoto, saveRecord, deleteRecord } from "./lib/store.js";
 import { call, getCode, setCode } from "./lib/remote.js";
 import { Login, People, Move, InKakao, ROLE } from "./Team.jsx";
@@ -67,7 +67,10 @@ export default function App() {
   const [stuck, setStuck] = useState("");
   const [entry, setEntry] = useState(SHARED && !getCode() ? " " : ""); // 비어 있지 않으면 들어가기 화면
 
+  const latest = useRef(0); // 늦게 도착한 옛 목록이 새 목록을 덮지 않게 한다
+
   const refresh = async () => {
+    const turn = ++latest.current;
     if (!SHARED) {
       return allRecords().then((r) => setRecords(r.sort(byDate)), () => {
         setRecords([]);
@@ -76,11 +79,13 @@ export default function App() {
     }
     try {
       const [who, r] = await Promise.all([call("GET", "me"), allRecords()]);
+      if (turn !== latest.current) return;
       setMe(who);
       setRecords(r.sort(byDate));
       setStuck("");
       setEntry("");
     } catch (e) {
+      if (turn !== latest.current) return;
       if (e.status === 401) { setCode(""); setMe(null); setRecords(null); setEntry(e.message); } else setStuck(e.message);
     }
   };
@@ -114,7 +119,11 @@ export default function App() {
       <Review key={view.photo?.length} {...view} {...{ records, limit, admin, apiKey: key, refresh, trucks: me.trucks ?? [] }}
         onCancel={() => (view.record ? go("detail", { id: view.record.id }) : home())}
         onSettings={() => go("settings")}
-        onSaved={async (rec) => { await refresh(); setMonth(rec.date.slice(0, 7)); setNote("저장했습니다."); go("detail", { id: rec.id }); }} />
+        onSaved={async (rec, saved, gone) => {
+          // 서버가 저장했다고 답한 기록은 바로 목록에 넣는다. 목록을 다시 받다가 신호가 끊겨도 저장된 것이 보인다
+          if (saved) { latest.current++; setStuck(""); setRecords((l) => [...l.filter((r) => r.id !== saved.id && !gone.includes(r.id)), saved].sort(byDate)); } else await refresh();
+          setMonth(rec.date.slice(0, 7)); setNote("저장했습니다."); go("detail", { id: rec.id });
+        }} />
     );
   }
   if (view.name === "settings") {
@@ -128,7 +137,7 @@ export default function App() {
       <Detail key={rec.id + rec.version} rec={rec} note={note} admin={admin} onBack={() => home()}
         onEdit={(photo) => { setNote(""); go("review", { photo, record: rec }); }}
         onDelete={async () => {
-          try { await deleteRecord(rec); await refresh(); home("기록을 지웠습니다."); } catch (e) { if (SHARED) await refresh(); setNote(SHARED ? e.message : "지우지 못했습니다. 다시 눌러 주세요."); }
+          try { await deleteRecord(rec); latest.current++; setRecords((l) => l.filter((r) => r.id !== rec.id)); await refresh(); home("기록을 지웠습니다."); } catch (e) { if (SHARED) await refresh(); setNote(SHARED ? e.message : "지우지 못했습니다. 다시 눌러 주세요."); }
         }} />
     );
   }
@@ -195,6 +204,7 @@ function Home({ records, month, setMonth, note, setNote, onPhoto, go, me, hasKey
       </header>
       <main className={writer ? "with-bar" : ""}>
         <InKakao />
+        {me.full > 0.8 && <p className="note bad">저장 공간이 {Math.round(me.full * 100)}% 찼습니다. 다 차면 저장할 수 없으니 미리 정리해야 합니다.</p>}
         {note && <p className="note" role="status">{note}</p>}
         {((writer && !hasKey) || !records.length) && (
           <section className="start">
@@ -304,7 +314,7 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, trucks:
   }
 
   const draft = toDraft(form);
-  const { errors, warnings } = check(draft, record ? form.date : today());
+  const { errors, warnings } = check(draft, today(), !!record);
   if (trucks.length && !trucks.includes(truck)) errors.push("어느 차인지 골라 주세요.");
   if (once) warnings.unshift("이번에는 한 번만 읽었습니다. 숫자를 한 줄씩 꼭 비교해 주세요.");
   const setRow = (id, patch) => setForm((f) => ({ ...f, rows: f.rows.map((r) => (r.id === id ? { ...r, ...patch } : r)) }));
@@ -326,9 +336,9 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, trucks:
       rows: draft.rows.map((r) => ({ time: r.time, temp: cleanTemp(r.temp) === "" ? null : Number(cleanTemp(r.temp)) })),
     };
     try {
-      await saveRecord(rec, photo, { edit: !!record, replaceIds, knownIds: same.map((r) => r.id) });
+      const saved = await saveRecord(rec, photo, { edit: !!record, replaceIds, knownIds: same.map((r) => r.id) });
       if (!SHARED) navigator.storage?.persist?.().catch(() => {});
-      await onSaved(rec);
+      await onSaved(rec, SHARED && saved, replaceIds);
     } catch (e) {
       setSaving(false);
       if (SHARED) {
@@ -350,9 +360,9 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, trucks:
   const save = () => {
     setTried(true);
     if (errors.length) { (document.querySelector(".doubt") || problems.current)?.scrollIntoView({ block: "center" }); return; }
-    const above = draft.rows.filter((r) => Number(r.temp) > 0).length;
-    if (above) {
-      setAsk({ title: "영상 온도가 맞습니까?", text: `${above}개가 영상입니다. 기록지 숫자 앞에 빼기(-)가 없는 것이 맞으면 저장하세요.`, actions: [["영상이 맞습니다", askSame]] });
+    // 걸리는 것이 하나라도 있으면 그냥 저장되지 않게 한 번 더 묻는다
+    if (warnings.length) {
+      setAsk({ title: "저장하기 전에 확인해 주세요", list: warnings, actions: [["확인했습니다. 저장", askSame], ...(once ? [["한 번 더 읽기", () => { setAsk(null); setTried(false); read(); }]] : [])] });
     } else askSame();
   };
 
@@ -418,13 +428,14 @@ function Review({ photo, record, records, limit, admin, apiKey, refresh, trucks:
   );
 }
 
-function Ask({ title, text, actions, onClose }) {
+function Ask({ title, text, list, actions, onClose }) {
   const ref = useRef(null);
   useEffect(() => { ref.current.showModal(); }, []);
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="ask">
       <h2 id="ask">{title}</h2>
-      <p>{text}</p>
+      {text && <p>{text}</p>}
+      {list && <ul>{list.map((w) => <li key={w}>{w}</li>)}</ul>}
       {actions.map(([label, run]) => <button key={label} className="wide main" onClick={run}>{label}</button>)}
       <button className="wide" onClick={onClose}>다시 보기</button>
     </dialog>
@@ -518,12 +529,19 @@ function Settings({ me, limit, apiKey, records, onDone, onPeople, onLeave, onMov
   const save = async () => {
     const t = cleanTemp((neg ? "-" : "") + abs);
     if (!t || Math.abs(+t) > 60) return setErr("기준 온도를 숫자로 넣어 주세요. 예: 10");
+    const k = key.replace(/\s/g, "");
+    if (k && k !== apiKey) {
+      setBusy(true);
+      const good = /^[\w.-]+$/.test(k) && (await checkKey(k));
+      setBusy(false);
+      if (!good) { window.scrollTo(0, 0); return setErr("구글이 이 사진 읽기 키를 받지 않습니다. 키를 다시 복사해서 붙여 넣어 주세요."); }
+    }
     if (SHARED) {
       setBusy(true);
-      try { await call("PUT", "settings", { limit: Number(t), key: key.trim(), trucks }); } catch (e) { setBusy(false); return setErr(e.message); }
+      try { await call("PUT", "settings", { limit: Number(t), key: k, trucks }); } catch (e) { setBusy(false); return setErr(e.message); }
       return onDone("설정을 저장했습니다.");
     }
-    if (!keep(KEY, key.trim()) || !keep(LIMIT, t)) return setErr("설정을 저장하지 못했습니다. 비공개 창이면 일반 창에서 열어 주세요.");
+    if (!keep(KEY, k) || !keep(LIMIT, t)) return setErr("설정을 저장하지 못했습니다. 비공개 창이면 일반 창에서 열어 주세요.");
     try { localStorage.removeItem("tacho_models"); } catch { /* 없어도 된다 */ }
     onDone("설정을 저장했습니다.");
   };

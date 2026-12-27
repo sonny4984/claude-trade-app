@@ -156,3 +156,4 @@ dialog .wide + .wide { margin-top: 10px; }
 .open { display: grid; place-items: center; text-decoration: none; }
 .wide.main.open { color: #fff; }
 .fields { align-items: end; }
+dialog ul { display: grid; gap: 10px; margin: 12px 0 20px; padding-left: 20px; list-style: disc; }

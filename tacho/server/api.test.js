@@ -179,3 +179,30 @@ test("옮긴 기록은 옛 기준을 유지하고 내역에 표시된다", async
   assert.equal((await x.call(x.viewer, "GET", "records")).data[0].limit, -18);
   assert.equal((await x.call(x.viewer, "GET", "records/record-1/history")).data[0].action, "import");
 });
+
+test("신호가 끊긴 뒤 내용을 고쳐 다시 보내면 옛 내용을 두고 저장됐다고 하지 않는다", async () => {
+  const x = await start();
+  await post(x, x.driver, rec(1));
+  assert.equal((await post(x, x.driver, rec(1))).status, 200); // 같은 내용이면 이미 된 것이다
+  for (const changed of [rec(1, undefined, -15), { ...rec(1), truck: "2호차" }, rec(1, "2026-12-22")]) {
+    const r = await post(x, x.driver, changed, { knownIds: ["record-1"] });
+    assert.equal(r.status, 409);
+    assert.match(r.data.error, /이미 저장/);
+  }
+  assert.equal((await x.call(x.driver, "GET", "records")).data[0].rows[0].temp, -20.2);
+  // 기준 온도만 바뀐 것은 내용이 바뀐 것이 아니다
+  await x.call(x.admin, "PUT", "settings", { limit: -12 });
+  assert.equal((await post(x, x.driver, rec(1))).status, 200);
+  // 관리자가 고친 뒤 처음 내용이 다시 와도 고친 것이 남는다
+  await x.call(x.admin, "PUT", "records/record-1", { version: 1, record: rec(1, undefined, -11) });
+  assert.equal((await post(x, x.driver, rec(1))).data.rows[0].temp, -11);
+  await x.call(x.admin, "DELETE", "records/record-1?version=2");
+  assert.equal((await post(x, x.driver, rec(1))).status, 409);
+});
+
+test("오늘보다 뒤인 날짜는 받지 않는다", async () => {
+  const x = await start();
+  assert.equal((await post(x, x.driver, rec(1, "2062-12-27"))).status, 400);
+  await post(x, x.driver, rec(2));
+  assert.equal((await x.call(x.admin, "PUT", "records/record-2", { version: 1, record: rec(2, "2062-12-27") })).status, 400);
+});

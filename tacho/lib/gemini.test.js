@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readTwice, PROMPT } from "./gemini.js";
+import { checkKey, readTwice, PROMPT } from "./gemini.js";
 
 const img = { base64: "AAAA", mimeType: "image/jpeg" };
 const reply = (status, data) => ({ ok: status < 300, status, json: async () => data });
@@ -53,4 +53,16 @@ test("모두 붐비면 잠시 뒤 한 번 더 시도하고, 그래도 안 되면
   const calls = fake(() => reply(503, {}));
   await assert.rejects(readTwice(img, "K", { accept }), /다시 읽어/);
   assert.equal(calls.length, 12);
+});
+
+test("구글이 확실히 거절한 키만 틀렸다고 한다", async () => {
+  const f = globalThis.fetch;
+  try {
+    for (const [status, want] of [[200, true], [400, false], [401, false], [403, false], [429, true], [503, true]]) {
+      globalThis.fetch = async () => new Response("{}", { status });
+      assert.equal(await checkKey("K"), want, String(status));
+    }
+    globalThis.fetch = async () => { throw new TypeError("offline"); };
+    assert.equal(await checkKey("K"), true);
+  } finally { globalThis.fetch = f; }
 });

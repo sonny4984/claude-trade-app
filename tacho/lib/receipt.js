@@ -62,7 +62,8 @@ export function fromAI(json) {
 
 /** 두 번 읽은 결과를 합친다. 다른 칸은 비우고 choices에 후보를 남겨 사람이 고르게 한다 */
 export function merge(a, b) {
-  const out = { ...a, rows: a.rows.map((r) => ({ ...r })) };
+  // 간격이 다르면 짧은 쪽으로 본다. 그래야 빠진 줄을 놓치지 않는다
+  const out = { ...a, interval: Math.min(a.interval, b.interval), rows: a.rows.map((r) => ({ ...r })) };
   if (a.date !== b.date) {
     out.date = "";
     out.dateChoices = [a.date, b.date].filter(Boolean);
@@ -103,14 +104,15 @@ const gapsOf = (rows, interval) => {
   return out;
 };
 
-/** errors가 있으면 저장할 수 없다. warnings는 보고 넘어갈 수 있다 */
-export function check(draft, today) {
+/** errors가 있으면 저장할 수 없다. warnings는 보고 넘어갈 수 있다. editing: 저장한 기록을 고치는 중 */
+export function check(draft, today, editing = false) {
   const errors = [];
   const warnings = [];
   const { rows, date, interval } = draft;
   const temps = rows.map((r) => cleanTemp(r.temp));
 
   if (!cleanDate(date)) errors.push("날짜를 넣어 주세요.");
+  else if (cleanDate(date) > today) errors.push("날짜가 오늘보다 뒤입니다. 기록지의 날짜를 확인해 주세요.");
   if (!rows.length) errors.push("기록이 한 줄도 없습니다.");
   const doubt = rows.filter((r) => r.choices).length;
   if (doubt) errors.push(`두 번 읽은 값이 다른 줄이 ${doubt}개 있습니다. 사진을 보고 맞는 값을 골라 주세요.`);
@@ -133,7 +135,7 @@ export function check(draft, today) {
   for (const [p, q, g] of gapsOf(rows, interval).slice(0, 3)) {
     warnings.push(`${p}과 ${q} 사이가 ${g}분입니다. 빠진 줄이 있는지 확인해 주세요.`);
   }
-  if (cleanDate(date) && date !== today) warnings.push("기록지 날짜가 오늘이 아닙니다. 지난 기록지이거나 기계 시계가 틀렸을 수 있습니다.");
+  if (!editing && cleanDate(date) && date < today) warnings.push("기록지 날짜가 " + cleanDate(date) + "입니다. 오늘이 아닙니다. 지난 기록지이거나 기계 시계가 틀렸을 수 있습니다.");
   return { errors, warnings };
 }
 

@@ -13,7 +13,7 @@ const MODELS = [
 const CALL_MS = 45000;
 const TOTAL_MS = 90000;
 const HEDGE_MS = 8000; // 이 시간 안에 답이 모자라면 다음 모델도 함께 부른다
-const SECOND_MS = 20000; // 첫 답이 온 뒤 두 번째 답을 기다리는 시간
+const SECOND_MS = 35000; // 첫 답이 온 뒤 두 번째 답을 기다리는 시간
 const MAX_PARALLEL = 4;
 
 export const PROMPT = `냉동탑차 온도기록계(타코그래프)의 감열지 출력물 사진이다. 찍힌 글자를 보이는 그대로 옮겨 적어라.
@@ -61,6 +61,16 @@ async function modelList(key) {
     return list;
   } catch {
     return MODELS;
+  }
+}
+
+/** 구글이 이 키를 확실히 거절하면 false. 붐비거나 인터넷이 끊겨 알 수 없으면 true */
+export async function checkKey(key) {
+  try {
+    const { res } = await withTimeout(`${API}?pageSize=1`, { headers: { "X-goog-api-key": key } }, 8000);
+    return ![400, 401, 403].includes(res.status);
+  } catch {
+    return true;
   }
 }
 

@@ -56,7 +56,8 @@ function cleanRecord(r, limit, trucks) {
   if (!trucks.includes(r.truck ?? "")) throw new Stop(400, "어느 차인지 골라 주세요. 차 이름이 바뀌었으면 새로 불러온 뒤 고르세요.");
   const date = cleanDate(r.date);
   const interval = Number.isInteger(r.interval) && r.interval > 0 && r.interval <= 999 ? r.interval : 10;
-  const { errors } = check({ date, interval, rows }, date);
+  // 서버는 세계 표준시라서 한국 날짜가 먼저 바뀐다. 14시간 여유를 둔다
+  const { errors } = check({ date, interval, rows }, new Date(Date.now() + 14 * 3600e3).toISOString().slice(0, 10));
   if (errors.length) throw new Stop(400, errors[0]);
   return { date, body: JSON.stringify({ interval, limit, truck: r.truck ?? "", rows: rows.map((x) => ({ time: x.time, temp: x.temp === "" ? null : Number(x.temp) })) }) };
 }
@@ -114,8 +115,9 @@ async function route(req, env) {
 
   switch (act) {
     case "GET me": {
+      const size = admin && (await db.prepare("SELECT 1").all()).meta?.size_after;
       const key = me.role !== "viewer" && (await db.prepare("SELECT value FROM settings WHERE key = 'gemini'").first());
-      return send({ ...me, limit: await limitOf(db), trucks: await trucksOf(db), ...(me.role !== "viewer" && { key: key?.value ?? "" }) });
+      return send({ ...me, limit: await limitOf(db), trucks: await trucksOf(db), ...(me.role !== "viewer" && { key: key?.value ?? "" }), ...(size && { full: size / 500e6 }) }); // 무료 저장소는 500MB
     }
 
     case "GET records": {
@@ -158,9 +160,14 @@ async function route(req, env) {
         );
       }
       await db.batch(steps);
-      const saved = await db.prepare(`SELECT ${COLS} FROM records WHERE id = ?`).bind(record.id).first();
+      const saved = await db.prepare(`SELECT ${COLS}, deleted_at FROM records WHERE id = ?`).bind(record.id).first();
       if (!saved) throw new Stop(409, "방금 다른 사람이 같은 날 기록을 저장했습니다. 확인하고 다시 저장해 주세요.", { same: true });
       if (saved.by_id !== me.id) throw new Stop(409, "기록 번호가 겹칩니다. 다시 찍어 주세요.");
+      if (saved.deleted_at) throw new Stop(409, "이미 저장했다가 관리자가 지운 기록입니다. 다시 찍어 주세요.", { same: true });
+      // 신호가 끊겨 다시 보낸 것이면 처음 들어간 내용과 같아야 한다. 다르면 저장됐다고 하지 않는다
+      const first = await db.prepare("SELECT date, body FROM history WHERE record_id = ? AND version = 1").bind(record.id).first();
+      const gist = (x) => { const b = JSON.parse(x.body); return JSON.stringify([x.date, b.interval, b.truck, b.rows]); };
+      if (first && gist(first) !== gist(c)) throw new Stop(409, "앞서 누른 저장이 이미 저장되어 있는데, 지금 적은 내용과 다릅니다. 목록에서 저장된 기록을 확인하고, 틀렸으면 관리자가 고쳐 주세요.", { same: true });
       return send(out(saved));
     }
 

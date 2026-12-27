@@ -3,6 +3,9 @@ const CODE = "tacho_code";
 export const getCode = () => { try { return localStorage.getItem(CODE) || ""; } catch { return ""; } };
 export const setCode = (c) => { if (c) localStorage.setItem(CODE, c); else localStorage.removeItem(CODE); };
 
+/** 카톡 글을 통째로 붙여 넣어도 코드만 꺼낸다 */
+export const pickCode = (text) => /[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}(?![A-Z0-9])/i.exec(text)?.[0] ?? String(text).trim();
+
 export async function call(method, path, body, code = getCode()) {
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), 40000);

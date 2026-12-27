@@ -137,3 +137,19 @@ test("날짜가 오늘이 아니거나 온도가 터무니없으면 알린다", 
 test("AI가 엉뚱한 답을 주면 null", () => {
   for (const x of [null, {}, { rows: [] }, { rows: "x" }, { rows: [{ time: null, temp: null }] }]) assert.equal(fromAI(x), null);
 });
+
+test("오늘보다 뒤인 날짜는 저장을 막고, 지난 날짜는 알리기만 한다", () => {
+  const d = (date) => ({ date, interval: 10, rows: [{ time: "07:37", temp: "-20.2" }] });
+  assert.match(check(d("2026-12-28"), "2026-12-27").errors[0], /뒤/);
+  assert.deepEqual(check(d("2026-12-26"), "2026-12-27").errors, []);
+  assert.equal(check(d("2026-12-26"), "2026-12-27").warnings.length, 1);
+  assert.equal(check(d("2026-12-26"), "2026-12-27", true).warnings.length, 0); // 고칠 때는 지난 날짜가 당연하다
+  assert.equal(check(d("2026-12-28"), "2026-12-27", true).errors.length, 1);
+});
+
+test("기록 간격을 다르게 읽으면 짧은 쪽으로 봐서 빠진 줄을 놓치지 않는다", () => {
+  const a = { date: "2026-12-27", interval: 100, rows: [{ time: "07:37", temp: "-20.2" }, { time: "07:57", temp: "-20.0" }] };
+  const m = merge(a, { ...a, interval: 10 });
+  assert.equal(m.interval, 10);
+  assert.equal(check(m, "2026-12-27").warnings.length, 1);
+});
