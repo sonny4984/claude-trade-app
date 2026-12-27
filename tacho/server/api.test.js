@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { handle } from "./api.js";
+import { audit, gather } from "../health/audit.js";
 
 // D1과 같은 모양의 시험용 저장소
 function d1() {
@@ -205,4 +206,22 @@ test("오늘보다 뒤인 날짜는 받지 않는다", async () => {
   assert.equal((await post(x, x.driver, rec(1, "2062-12-27"))).status, 400);
   await post(x, x.driver, rec(2));
   assert.equal((await x.call(x.admin, "PUT", "records/record-2", { version: 1, record: rec(2, "2062-12-27") })).status, 400);
+});
+
+test("매일 점검: 넣고 고치고 바꾸고 지운 뒤에도 헛경보가 없고, 망가지면 알린다", async () => {
+  const x = await start();
+  const look = async () => audit(await gather(async (sql) => x.env.DB.raw.prepare(sql).all(), "2026-12-27"));
+  const quiet = { bad: [], note: [] };
+  assert.deepEqual(await look(), quiet); // 기록이 하나도 없을 때
+  for (const [i, day] of ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"].entries()) assert.equal((await post(x, x.driver, rec(i + 1, day))).status, 200);
+  assert.equal((await x.call(x.admin, "PUT", "settings", { limit: -12, trucks: ["11가1111", "22나2222"] })).status, 200);
+  assert.equal((await x.call(x.admin, "PUT", "records/record-1", { version: 1, record: { ...rec(1, "2026-12-20", -15.5) } })).status, 200);
+  assert.equal((await x.call(x.admin, "DELETE", "records/record-2?version=1")).status, 200);
+  assert.equal((await post(x, x.admin, { ...rec(9), truck: "11가1111" }, { replaceIds: ["record-3"] })).status, 200);
+  assert.equal((await post(x, x.admin, { ...rec(10, "2022-11-02"), truck: "" }, { imported: true })).status, 200);
+  assert.deepEqual(await look(), quiet);
+  x.env.DB.raw.exec("UPDATE records SET body = replace(body, '-15.5', '15.5') WHERE id = 'record-1'");
+  assert.match((await look()).bad[0], /1건.*2026-12-20/);
+  x.env.DB.raw.exec("DELETE FROM records WHERE id = 'record-4'");
+  assert.match((await look()).bad[1], /사라진 기록이 1건/);
 });
