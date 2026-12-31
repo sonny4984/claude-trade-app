@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>맥스웰 실험실</title>
+<meta name="claude:search" content="맥스웰 방정식 네 문장을 손으로 만지며 배우는 한국어 연습 페이지. 공에 전하 넣기, 자석 자르기, 자석을 코일에 넣었다 빼기, 전류로 나침반 돌리기 실험 네 개와 바로 채점되는 퀴즈, 핵심어로 스스로 채점하는 말하기 연습이 있다. 노란 바탕에 빨강과 파랑 자석 그림. 전자기 유도 시뮬레이션, 면접 연습, 플래시카드.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171d);--ink:light-dark(#16181d,#f4f4f1);--soft:light-dark(#5a5f69,#b3b7c0);--line:light-dark(#d9dbe0,#3a3e48);--card:light-dark(#f4f4f2,#20232b);--stage:light-dark(#ffd23f,#f0bd1f);--n:#e02d43;--s:#1d5fd1;--ok:light-dark(#0b7a4b,#5fd6a0);--no:light-dark(#c01c33,#ff8a99);--k:#16181d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans KR","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,.big{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(16px,3vw)}
+h1{font-size:28px}
+nav{display:flex;gap:6px;overflow-x:auto}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;color:inherit;min-height:46px;padding:9px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+nav button{flex:none;padding:8px 13px}
+button[aria-pressed=true],nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--s);border-color:var(--s);color:#fff}
+button:focus-visible,input:focus-visible,svg [tabindex]:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+button:disabled{cursor:default}
+.stage{background:var(--stage);color:var(--k)}
+.stage svg{display:block;width:100%;height:clamp(230px,46vh,440px);touch-action:none;user-select:none;-webkit-user-select:none}
+.ask{min-height:clamp(180px,30vh,300px);display:grid;align-content:center;justify-items:center;text-align:center;gap:10px;padding:24px max(16px,5vw)}
+.ask .big{font-size:clamp(26px,4.4vw,42px);max-width:24em}
+.ask small{font-size:15px;font-weight:600}
+main{max-width:1060px;margin:auto;padding:16px max(16px,3vw) 40px}
+h2{font-size:clamp(25px,3.6vw,36px)}
+.live{font-size:19px;font-weight:600;margin:4px 0 12px;min-height:1.55em}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.row+.row,.note{margin-top:14px}
+.note{color:var(--soft);max-width:44em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
+.opts button{text-align:left;min-height:60px;font-size:17px}
+.opts .right{border-color:var(--ok);color:var(--ok);background:var(--card)}
+.opts .wrong{border-color:var(--no);color:var(--no);background:var(--card)}
+.ans{background:var(--card);border-radius:14px;padding:16px 18px;font-size:19px;margin:0 0 14px}
+label.k{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:18px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--s);flex:none}
+input[type=range]{width:min(420px,100%);height:44px;accent-color:var(--n)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 0 14px}.bar i{display:block;height:100%;background:var(--s)}
+pre{white-space:pre-wrap;background:var(--card);border-radius:14px;padding:14px 16px;font-family:inherit;font-size:16px;margin:14px 0}
+svg text{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-weight:700}
+.bit{transition:transform .5s ease-out}.fade{transition:opacity .25s}
+@media(prefers-reduced-motion:reduce){.bit,.fade{transition:none}}
+</style></head><body>
+<header><h1>맥스웰 실험실</h1><nav id="nav" aria-label="단계"></nav></header>
+<div class="stage" id="stage"></div>
+<main id="main"></main>
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),main=$('main');
+const TABS=['1 전하','2 자석','3 발전기','4 전류','퀴즈','말하기'];
+const KEY='maxwell-lab-1';
+let S={tab:0,q:null,say:{},open:{},card:0};
+const load=d=>{if(d&&typeof d==='object'&&'tab'in d)S={...S,...d}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const R4=['1  전하 → 전기장','2  N극과 S극은 못 나눔','3  변하는 자기장 → 전기장','4  전류 → 자기장'];
+const E_B=['전기장','자기장'];
+const Q=[
+['교통카드를 대면, 단말기의 변하는 자기장 때문에 카드에 전기가 생긴다.',R4,2,'먼저 있는 게 변하는 자기장, 나오는 게 전기니까 3번.'],
+['못에 전선을 감고 전류를 흘리면 클립이 붙는다.',R4,3,'먼저 있는 게 전류, 나오는 게 자기장이니까 4번.'],
+['문지른 풍선에 쌓인 전하가 머리카락을 끌어당긴다.',R4,0,'쌓여서 가만히 있는 전하가 전기장을 만드니까 1번.'],
+['막대자석을 반으로 잘랐더니 작은 자석 두 개가 됐다.',R4,1,'잘라도 N극과 S극이 같이 있으니까 2번.'],
+['발전기에서 자석을 돌리면 코일에 전압이 생긴다.',R4,2,'자석이 돌면 자기장이 변하고 전기가 나오니까 3번. 이게 패러데이 법칙.'],
+['선풍기 모터 속 코일은 전류가 흐르면 자석처럼 된다.',R4,3,'전류가 자기장을 만드니까 4번. 발전기와 반대 방향.'],
+['무선 충전기의 변하는 자기장이 휴대폰 코일에 전압을 만든다.',R4,2,'발전기와 같은 원리. 변하는 자기장에서 전기가 나오니까 3번.'],
+['전류가 흐르는 전선 옆에서 나침반 바늘이 돌아간다.',R4,3,'나침반을 돌린 건 자기장이고, 그걸 만든 건 전류니까 4번.'],
+['N극만 있는 자석은 아직 아무도 찾지 못했다.',R4,1,'N극과 S극은 항상 같이 있으니까 2번.'],
+['가만히 있는 전하가 만드는 것은?',E_B,0,'가만히 있는 전하는 전기장, 흐르는 전류는 자기장.'],
+['흐르는 전류가 만드는 것은?',E_B,1,'가만히 있는 전하는 전기장, 흐르는 전류는 자기장.'],
+['자석을 코일 속에 넣고 가만히 두면 전압은?',['생긴다','0이다'],1,'자기장이 있어도 변하지 않으면 전압은 0.'],
+['자석을 더 빨리 움직이면 전압은?',['커진다','작아진다','그대로다'],0,'자기장이 빨리 변할수록 전압이 커진다.'],
+['발전기가 코일에 만드는 것은?',['전압','전류'],0,'발전기가 만드는 건 전압. 전류는 회로가 닫혀야 흐른다.']];
+const SAY=[
+{q:'맥스웰 방정식에 대해 아나요?',y:'기출 2025, 2026',a:'맥스웰 방정식은 전기와 자기의 관계를 네 개의 식으로 정리한 것입니다. 첫째, 전하는 전기장을 만듭니다. 둘째, 자석의 N극과 S극은 나눌 수 없습니다. 셋째, 변하는 자기장은 전기장을 만듭니다. 넷째, 전류와 변하는 전기장은 자기장을 만듭니다.',k:['전기와 자기의 관계, 네 개의 식','전하 → 전기장','N극과 S극은 나눌 수 없다','변하는 자기장 → 전기장','전류와 변하는 전기장 → 자기장']},
+{q:'발전기는 어떤 원리로 전기를 만드나요?',y:'기출 2025',a:'발전기는 자석을 돌려 코일 속 자기장을 변화시켜 전압을 만듭니다. 이것이 패러데이 법칙입니다. 회로가 닫히면 전류가 흐르고, 자석이 계속 돌기 때문에 방향이 바뀌는 교류가 나옵니다.',k:['자석을 돌린다','코일 속 자기장이 변한다','전압이 생긴다','패러데이 법칙','회로가 닫히면 전류가 흐른다','교류']},
+{q:'전기자기학이 무엇인가요?',y:'기출 2025',a:'전기자기학은 전기와 자기의 관계를 다루는 학문입니다. 그 관계를 네 개의 식으로 정리한 것이 맥스웰 방정식이고, 발전기나 휴대폰 통신이 그 원리로 움직입니다.',k:['전기와 자기의 관계를 다루는 학문','맥스웰 방정식','쓰이는 예 하나 (발전기, 휴대폰)']}];
+const T=(x,y,s,z=20,c='var(--k)',a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${s}</text>`;
+const svg=(b,l)=>`<svg viewBox="0 0 800 360" role="img" aria-label="${l}">${b}</svg>`;
+const magnet=(w,h,f)=>`<rect x="${-w/2}" y="${-h/2}" width="${w/2}" height="${h}" fill="var(--s)"/><rect y="${-h/2}" width="${w/2}" height="${h}" fill="var(--n)"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="3" fill="none" stroke="var(--k)" stroke-width="3"/>${T(-w/4,f*.36,'S',f,'#fff')}${T(w/4,f*.36,'N',f,'#fff')}`;
+const head=(t,live,ctl,note)=>`<h2>${t}</h2><p class="live" id="live" aria-live="polite">${live}</p><div class="row">${ctl}<button class="go" id="next">다음</button></div><p class="note">${note}</p>`;
+let raf=0;
+const L=t=>{const e=$('live');if(e&&e.textContent!==t)e.textContent=t};
+
+// 1 전하
+const s1=()=>{
+ let n=0;const bits=Array.from({length:16},(_,i)=>{const a=i/16*6.283+.2,r=140+(i*37%5)*8;return{a,x:400+r*1.75*Math.cos(a),y:180+r*.98*Math.sin(a),t:1+i%5}});
+ stage.innerHTML=svg(`<g id="ar" stroke="var(--n)" stroke-width="5" stroke-linecap="round" fill="none"></g><circle cx="400" cy="180" r="56" fill="#fff" stroke="var(--k)" stroke-width="4"/><g id="ch"></g>${bits.map((b,i)=>`<rect class="bit" id="b${i}" x="-8" y="-5" width="16" height="10" fill="#fff" stroke="var(--k)" stroke-width="2"/>`).join('')}`,'공과 종잇조각');
+ main.innerHTML=head('전하가 있으면 전기장이 생긴다','공에 전하가 없다. 종이도 그대로.','<button id="add">전하 넣기</button><button id="clr">비우기</button>','화살표가 전기장이다. 전기장은 전하 주변에서 다른 것을 밀거나 당길 수 있는 공간. 공이 가만히 있어도 생긴다.');
+ const draw=()=>{
+  $('ar').innerHTML=n?Array.from({length:12},(_,i)=>{const a=i/12*6.283,l=22+n*13,c=Math.cos(a),s=Math.sin(a),x=400+(68+l)*c,y=180+(68+l)*s,p=(d)=>`${x-13*Math.cos(a+d)} ${y-13*Math.sin(a+d)}`;return`<path d="M${400+68*c} ${180+68*s}L${x} ${y}M${p(.5)}L${x} ${y}L${p(-.5)}"/>`}).join(''):'';
+  $('ch').innerHTML=Array.from({length:n},(_,i)=>{const a=i/n*6.283,r=n>1?31:0;return T(400+r*Math.cos(a),180+r*Math.sin(a)+11,'+',32,'var(--n)')}).join('');
+  bits.forEach((b,i)=>{const on=n>=b.t,x=on?400+62*Math.cos(b.a):b.x,y=on?180+62*Math.sin(b.a):b.y;$('b'+i).style.transform=`translate(${x}px,${y}px) rotate(${b.a*57+(on?90:20)}deg)`});
+  L(n?`전하 ${n}개. 전기장이 ${n>3?'강해졌다':'생겼다'}. 종이가 끌려온다.`:'공에 전하가 없다. 종이도 그대로.')};
+ $('add').onclick=()=>{n=Math.min(6,n+1);draw()};$('clr').onclick=()=>{n=0;draw()};draw()};
+
+// 2 자석
+const s2=()=>{
+ let p=[560];stage.innerHTML=svg('<g id="mg"></g>','자를 수 있는 막대자석');
+ main.innerHTML=head('자석의 N극과 S극은 나눌 수 없다','자석을 눌러서 잘라 봐.','<button id="cut">모두 반으로 자르기</button><button id="join">다시 붙이기</button>','전하는 +만 따로, −만 따로 있을 수 있다. 자석은 N극만, S극만 따로 있을 수 없다. 배터리는 +·−극, 자석은 N·S극.');
+ const draw=()=>{const g=16,W=p.reduce((a,b)=>a+b,0)+g*(p.length-1);let x=400-W/2;
+  $('mg').innerHTML=p.map((w,i)=>{const c=x+w/2;x+=w+g;return`<g transform="translate(${c} 180)" data-i="${i}" tabindex="0" role="button" aria-label="자석 ${i+1} 자르기" style="cursor:pointer">${magnet(w,104,Math.max(16,Math.min(46,w*.3)))}</g>`}).join('');
+  L(p.length===1?'자석을 눌러서 잘라 봐.':p.length>7?`${p.length}조각. 계속 잘라도 전부 N극과 S극이 같이 있다.`:`${p.length}조각. 조각마다 N극과 S극이 다 있다.`)};
+ const cut=i=>{if(p.length<8&&p[i]>71){p.splice(i,1,p[i]/2,p[i]/2);draw()}else L('여기까지. 더 잘라도 똑같다.')};
+ $('mg').onclick=e=>{const g=e.target.closest('[data-i]');if(g)cut(+g.dataset.i)};
+ $('mg').onkeydown=e=>{const g=e.target.closest('[data-i]');if(g&&/^(Enter| )$/.test(e.key)){e.preventDefault();cut(+g.dataset.i)}};
+ $('cut').onclick=()=>{if(p.length<8){p=p.flatMap(w=>[w/2,w/2]).slice(0,8);draw()}else L('여기까지. 더 잘라도 똑같다.')};$('join').onclick=()=>{p=[560];draw()};draw()};
+
+// 3 발전기
+const s3=()=>{
+ const C=300,w=78;let x=115,px=115,mode='',ph=0,v=0,nd=0,last=0,drag=false,off=0,peak=0;
+ const loops=f=>Array.from({length:6},(_,i)=>`<path d="M${C-50+i*20} 105a17 78 0 0 ${f} 0 156" fill="none" stroke="#8a3b00" stroke-width="7"/>`).join('');
+ stage.innerHTML=svg(`${loops(0)}<path d="M250 258V342H784V112H764M784 290H724M350 258V290H656M598 290V112H616" fill="none" stroke="var(--k)" stroke-width="4"/><circle cx="784" cy="290" r="6" fill="var(--k)"/><circle cx="598" cy="290" r="6" fill="var(--k)"/>
+ <g id="mag" style="cursor:grab">${magnet(190,64,30)}</g>${loops(1)}
+ <circle cx="690" cy="112" r="74" fill="#fff" stroke="var(--k)" stroke-width="4"/>${T(642,98,'−',24)}${T(738,98,'+',24)}${T(690,64,'0',18)}<path id="nd" d="M690 128V68" stroke="var(--n)" stroke-width="6" stroke-linecap="round"/><circle cx="690" cy="128" r="8" fill="var(--k)"/>${T(690,168,'전압',19)}
+ <g id="ray" class="fade" stroke="var(--n)" stroke-width="6" stroke-linecap="round" opacity="0"><path d="M690 244v-20M724 258l15-15M656 258l-15-15M724 322l12 10M656 322l-12 10"/></g><circle cx="690" cy="290" r="34" fill="#fff" stroke="var(--k)" stroke-width="4"/><path d="M676 294l8-13 9 13 9-13" fill="none" stroke="var(--k)" stroke-width="4"/>`,'코일과 움직이는 자석, 전압계, 전구');
+ main.innerHTML=head('자기장이 변하면 전기장이 생긴다','자석을 손으로 끌어서 코일에 넣었다 빼 봐.','<button data-m="slow">천천히</button><button data-m="fast">빠르게</button><button data-m="in">코일 속에 멈추기</button>','이게 발전기 원리, 패러데이 법칙이다. 생긴 전기장이 코일 속 전하를 밀어서 양 끝에 전압이 생긴다. 회로가 닫혀 있으니 전류도 흘러 전구가 켜진다.');
+ const mg=$('mag'),sv=stage.querySelector('svg'),pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse()).x;
+ const press=m=>{mode=m;main.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};press('');
+ mg.onpointerdown=e=>{drag=true;press('');off=pt(e)-x;mg.setPointerCapture(e.pointerId);mg.style.cursor='grabbing'};
+ mg.onpointermove=e=>{if(drag)x=Math.max(100,Math.min(490,pt(e)-off))};
+ mg.onpointerup=mg.onpointercancel=()=>{drag=false;mg.style.cursor='grab'};
+ main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{press(b.dataset.m);ph=Math.asin(Math.max(-1,Math.min(1,(x-C)/188)))});
+ let still=0;
+ const tick=t=>{const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  if(mode==='slow'||mode==='fast'){ph+=dt*(mode==='slow'?1.2:4.2);x=C+188*Math.sin(ph)}
+  if(mode==='in')x+=(C-x)*Math.min(1,dt*7);
+  v+=((x-px)/dt-v)*.35;px=x;const d=(x-C)/w,emf=3*d/w/Math.pow(1+d*d,2.5)*v;
+  nd+=(Math.max(-72,Math.min(72,emf*7.5))-nd)*.4;peak=Math.max(peak*.985,Math.abs(nd));still=Math.abs(v)<4?still+dt:0;
+  mg.setAttribute('transform',`translate(${x} 183)`);$('nd').setAttribute('transform',`rotate(${nd} 690 128)`);$('ray').setAttribute('opacity',Math.min(1,Math.abs(nd)/45));
+  if(still>.25)L(Math.abs(x-C)<60?'자석이 코일 속에 있어도 멈추면 전압은 0.':'자석이 멈췄다. 전압은 0.');
+  else if(peak>40)L('빨리 움직인다. 자기장이 빨리 변해서 전압이 크다.');else if(peak>4)L('자석이 움직인다. 자기장이 변해서 전압이 생긴다.');
+  raf=requestAnimationFrame(tick)};
+ raf=requestAnimationFrame(t=>{last=t;tick(t)});still=-9};
+
+// 4 전류
+const s4=()=>{
+ let I=0;const P=Array.from({length:8},(_,i)=>{const a=i/8*6.283+.39;return{a,x:400+212*Math.cos(a),y:180-126*Math.sin(a)}});
+ stage.innerHTML=svg(`<g id="ring" class="fade" fill="none" stroke="var(--s)" stroke-width="5" stroke-linecap="round"><ellipse cx="400" cy="180" rx="128" ry="76"/><path d="M414 92l-16 12 18 10M386 246l16 10-15 13" /></g><circle cx="400" cy="180" r="34" fill="#c96a2b" stroke="var(--k)" stroke-width="4"/><circle id="dot" cx="400" cy="180" r="9" fill="#fff"/>${T(400,240,'전선',17)}${P.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="35" fill="#fff" stroke="var(--k)" stroke-width="3"/><g id="c${i}"><path d="M-8 0L0 -28L8 0z" fill="var(--n)"/><path d="M-8 0L0 28L8 0z" fill="var(--s)"/></g>`).join('')}`,'전선을 위에서 본 모습, 둘레에 나침반 여덟 개');
+ main.innerHTML=head('전류가 흐르면 자기장이 생긴다','전류가 없다. 나침반은 모두 북쪽.','<label for="cur">전류</label><input id="cur" type="range" min="0" max="10" step="1" value="0">','전선을 위에서 본 모습이다. 나침반이 전선을 빙 둘러 돈다. 변하는 전기장도 자기장을 만든다. 3번을 뒤집은 문장이다. 3번과 4번이 번갈아 서로를 만들며 퍼지면 전파가 된다.');
+ const draw=()=>{P.forEach((p,i)=>{const bx=-Math.sin(p.a)*I*.6,by=-Math.cos(p.a)*I*.6-1;$('c'+i).setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(bx,-by)*57.2958})`)});
+  $('ring').setAttribute('opacity',I/10);$('dot').setAttribute('opacity',I?1:.15);
+  L(!I?'전류가 없다. 나침반은 모두 북쪽.':I<4?'전류가 흐른다. 나침반이 돌기 시작한다.':'전류가 세다. 나침반이 전선을 빙 둘러 선다.')};
+ $('cur').oninput=e=>{I=+e.target.value;draw()};draw()};
+
+// 퀴즈
+const newQ=()=>{const o=Q.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}S.q={list:o,first:{},done:0,pick:null}};
+const quiz=()=>{if(!S.q)newQ();const q=S.q,ok=Object.values(q.first).filter(Boolean).length;
+ if(!q.list.length){stage.innerHTML=`<div class="ask"><p class="big" style="margin:0">첫 번에 ${ok} / ${Q.length}</p><small>틀린 문제까지 전부 맞혔다</small></div>`;
+  const bad=Object.keys(q.first).filter(i=>!q.first[i]);
+  main.innerHTML=`<h2>${bad.length?'처음에 틀린 문제':'다 맞았다'}</h2>${bad.map(i=>`<p class="ans">${Q[i][0]}<br><b>${Q[i][1][Q[i][2]]}</b><br>${Q[i][3]}</p>`).join('')}<div class="row" style="margin-top:14px"><button id="re">처음부터 다시</button><button class="go" id="next">말하기로</button></div>`;
+  $('re').onclick=()=>{newQ();save();quiz()};$('next').onclick=()=>go(5);return}
+ const i=q.list[0],[t,o,a,w]=Q[i],p=q.pick;
+ stage.innerHTML=`<div class="ask"><p class="big" style="margin:0">${t}</p>${o===R4?'<small>네 문장 중 몇 번?</small>':''}</div>`;
+ main.innerHTML=`<div class="bar" role="img" aria-label="${Q.length}개 중 ${q.done}개 끝"><i style="width:${q.done/Q.length*100}%"></i></div><div class="opts">${o.map((c,j)=>`<button data-o="${j}" ${p!=null?'disabled':''} class="${p==null?'':j===a?'right':j===p?'wrong':''}">${c}${p==null?'':j===a?'  (정답)':j===p?'  (내 답)':''}</button>`).join('')}</div>${p==null?'':`<p class="live" style="margin-top:16px" aria-live="polite">${p===a?'맞았다.':'다시 나온다.'} ${w}</p><div class="row"><button class="go" id="nx">다음 문제</button>${p!==a&&o===R4?`<button id="see">${a+1}번 실험 보기</button>`:''}</div>`}`;
+ main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{q.pick=+b.dataset.o;if(!(i in q.first))q.first[i]=q.pick===a;save();quiz();$('nx').focus()});
+ if(p!=null){const step=()=>{q.list.shift();if(p===a)q.done++;else q.list.splice(Math.min(3,q.list.length),0,i);q.pick=null;save()};
+  $('nx').onclick=()=>{step();quiz()};if($('see'))$('see').onclick=()=>{step();go(a)}}};
+
+// 말하기
+const report=()=>{const f=S.q?S.q.first:{},n=Object.keys(f).length;return[`퀴즈: ${n?`첫 번에 ${Object.values(f).filter(Boolean).length}/${n}`:'아직'}`,...(n?Object.keys(f).filter(i=>!f[i]).map(i=>`  틀린 것: ${Q[i][0]}`):[]),...SAY.map((s,i)=>{const c=S.say[i];return c?`말하기 ${s.q} ${c.filter(Boolean).length}/${s.k.length}${s.k.some((_,j)=>!c[j])?' 빠진 것: '+s.k.filter((_,j)=>!c[j]).join(', '):''}`:`말하기 ${s.q} 아직`})].join('\n')};
+const say=()=>{const i=S.card,s=SAY[i],open=S.open[i];
+ stage.innerHTML=`<div class="ask"><small>${s.y}</small><p class="big" style="margin:0">${s.q}</p></div>`;
+ main.innerHTML=`<div class="row" style="margin-bottom:14px">${SAY.map((_,j)=>`<button data-c="${j}" aria-pressed="${j===i}">${['맥스웰','발전기','전기자기학'][j]}</button>`).join('')}</div>${open?`<p class="ans">${s.a}</p><h2 style="font-size:24px">내가 말한 것만 체크</h2>${s.k.map((k,j)=>`<label class="k" for="k${j}"><input type="checkbox" id="k${j}" ${S.say[i]&&S.say[i][j]?'checked':''}>${k}</label>`).join('')}<div class="row" style="margin-top:14px"><button id="again">가리고 다시 말하기</button></div>`:`<p class="live">화면을 보지 말고 소리 내서 끝까지 말한 다음 눌러.</p><div class="row"><button class="go" id="show">다 말했다, 답 보기</button></div>`}<pre id="rep"></pre><div class="row"><button id="copy">결과 복사</button><span id="cp" aria-live="polite"></span></div>`;
+ $('rep').textContent=report();
+ main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.card=+b.dataset.c;save();say()});
+ if(open){s.k.forEach((_,j)=>$('k'+j).onchange=e=>{(S.say[i]??=s.k.map(()=>false))[j]=e.target.checked;save();$('rep').textContent=report()});$('again').onclick=()=>{S.open[i]=false;delete S.say[i];save();say()}}
+ else $('show').onclick=()=>{S.open[i]=true;S.say[i]??=s.k.map(()=>false);save();say()};
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('cp').textContent='복사했다. 채팅에 붙여 넣기.'}catch(e){$('cp').textContent='복사가 막혔다. 위 글을 길게 눌러 복사.'}}};
+
+const go=i=>{cancelAnimationFrame(raf);S.tab=i;save();$('nav').innerHTML=TABS.map((t,j)=>`<button data-t="${j}" ${j===i?'aria-current="true"':''}>${t}</button>`).join('');
+ $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.t));[s1,s2,s3,s4,quiz,say][i]();if(i<4)$('next').onclick=()=>{go(i+1);scrollTo(0,0)}};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{load(d);go(S.tab)};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
