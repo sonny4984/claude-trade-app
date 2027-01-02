@@ -1,0 +1,176 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:7px 12px;margin:6px 0}
+.lines{background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.q{color:#666;background:#f2f2f2;border-left:4px solid #aaa;padding:3px 10px;margin:4px 0;font-size:12.5px}
+.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+</style>
+<div class="page">
+<h1>삼각함수 특강 1·2강 — 각과 삼각비 (보강 필기)</h1>
+<div class="sub">정승제 「말로만 듣던 삼각함수의 신」 · 동하 필기 12/9 새벽 · <span style="color:#888">회색 = 동하 원문</span> · <span class="red">빨강 = 고친 곳</span></div>
+<h2>0. 큰 순서</h2>
+<div class="q">삼각비의 뜻과 호도법 → 삼각함수의 정의 → 공식 → 그래프(sin x, cos x, tan x) → 방정식·부등식 → 삼각형과 삼각함수</div>
+<p>면접에 쓰이는 건 <b>앞 4개</b>(정의·공식·그래프). 방정식·부등식, 삼각형은 건너뜀 (plan_to_0114).</p>
+<h2>1. 일반각 — 각은 "돌린 양"</h2>
+<div class="q">양의 방향(반시계) · 120°, 480° 동경이 일치한다 · 360° − θ, −θ를 나타내는 동경 같음</div>
+<p>• <b>시초선</b> = 출발선(x축 오른쪽), <b>동경</b> = 돌아간 선. 반시계 = (+), 시계 = (−)<br>
+• 480° = 120° + 360° → 한 바퀴 더 돌았을 뿐 <b>같은 자리</b> ✓ · −θ와 360° − θ도 같은 자리 ✓<br>
+• <b>왜?</b> 바퀴·모터·교류 발전기는 <b>계속 돈다</b> → 360°를 넘는 각이 필요함</p>
+<h2>2. 삼각비 — 직각삼각형의 "변 나누기"</h2>
+<div class="row"><div style="flex:0 0 260px">
+<svg viewBox="0 0 260 200" width="100%">
+<polygon points="30,170 230,170 230,40" fill="#f7faff" stroke="#123c8c" stroke-width="2.5"/>
+<rect x="216" y="156" width="14" height="14" fill="none" stroke="#123c8c"/>
+<path d="M70 170 A40 40 0 0 0 64 148" fill="none" stroke="#d33" stroke-width="2"/>
+<text x="76" y="162" font-size="15" fill="#d33">θ</text>
+<text x="120" y="192" font-size="14">a 밑변</text>
+<text x="238" y="100" font-size="14">b</text><text x="234" y="118" font-size="12">높이</text>
+<text x="70" y="95" font-size="14" fill="#2f6fe0">c 빗변</text>
+</svg></div><div>
+<div class="q">빗변 = 직각이 바라보고 있는 변 또는 제일 긴 변 ✓<br>sin θ = θ에서 직각을 향해 가는데 꺾어 가는 것 = b/c ✓<br>cos θ = 직각을 향해 가장 빠르게 가는 것 = a/c ✓<br><span class="red">tan θ = 빗변에서 출발해서 θ로 간다 ✗</span></div>
+<table class="tl">
+<tr><td style="width:70px">sin θ</td><td>높이 ÷ 빗변 = <b>b / c</b></td></tr>
+<tr><td>cos θ</td><td>밑변 ÷ 빗변 = <b>a / c</b></td></tr>
+<tr><td>tan θ</td><td><span class="red">밑변에서 출발 → 높이로</span> = 높이 ÷ 밑변 = <b>b / a</b> (빗변 안 씀!)</td></tr>
+</table></div></div>
+<p>• 검산: sin θ ÷ cos θ = (b/c) ÷ (a/c) = <b>b/a = tan θ</b> ✓ (동하 필기 ★ 식)<br>
+• <b>왜 비율?</b> 삼각형을 2배로 키워도 각이 같으면 비율은 그대로 → <b>각만 알면</b> 변 비율이 정해짐<br>
+• 숫자: 밑변 4, 높이 3, 빗변 5 → sin = 3/5, cos = 4/5, tan = 3/4</p>
+<div class="foot">trig_01-02 · p.1</div></div>
+
+<div class="page">
+<h2 style="margin-top:0">3. 특수각 — 표 완성 (동하 표 빈칸 채움)</h2>
+<div class="row"><div style="flex:0 0 330px">
+<svg viewBox="0 0 330 170" width="100%">
+<polygon points="20,150 140,150 140,30" fill="#f7faff" stroke="#123c8c" stroke-width="2"/>
+<text x="42" y="145" font-size="12" fill="#d33">45°</text>
+<text x="146" y="95" font-size="13">1</text><text x="75" y="166" font-size="13">1</text><text x="58" y="82" font-size="13" fill="#2f6fe0">√2</text>
+<polygon points="170,150 320,150 320,63" fill="#f7faff" stroke="#123c8c" stroke-width="2"/>
+<text x="192" y="145" font-size="12" fill="#d33">30°</text><text x="296" y="84" font-size="12" fill="#d33">60°</text>
+<text x="324" y="112" font-size="13">1</text><text x="236" y="166" font-size="13">√3</text><text x="230" y="98" font-size="13" fill="#2f6fe0">2</text>
+</svg></div><div>
+<p style="font-size:12.5px">직각이등변 1 : 1 : √2<br>30·60·90 → 1 : √3 : 2 (짧은 변 : 긴 변 : 빗변)<br>정삼각형을 반으로 자른 모양 (동하 그림 ✓)</p></div></div>
+<table>
+<tr><th></th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+<tr><th>sin</th><td class="red">0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td class="red">1</td></tr>
+<tr><th>cos</th><td class="red">1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td class="red">0</td></tr>
+<tr><th>tan</th><td class="red">0</td><td class="red">1/√3 = √3/3</td><td>1</td><td class="red">√3</td><td class="red">없음</td></tr>
+</table>
+<p>• 외우는 법: sin 줄 = <b>√0/2, √1/2, √2/2, √3/2, √4/2</b> → cos는 거꾸로<br>• tan 90°가 <b>없는</b> 이유: tan = sin ÷ cos = 1 ÷ 0 → 나눌 수 없음 (그래프가 위로 끝없이 솟음)</p>
+<h2>4. 호도법(라디안) — 각을 "호 길이"로 재기</h2>
+<div class="row"><div style="flex:0 0 230px">
+<svg viewBox="0 0 230 210" width="100%">
+<circle cx="100" cy="115" r="80" fill="none" stroke="#999" stroke-width="1.5"/>
+<line x1="100" y1="115" x2="180" y2="115" stroke="#123c8c" stroke-width="2.5"/>
+<line x1="100" y1="115" x2="143.2" y2="47.7" stroke="#123c8c" stroke-width="2.5"/>
+<path d="M180 115 A80 80 0 0 0 143.2 47.7" fill="none" stroke="#d33" stroke-width="4"/>
+<text x="135" y="132" font-size="14">r</text><text x="106" y="78" font-size="14">r</text>
+<text x="170" y="68" font-size="13" fill="#d33">호 = r</text>
+<path d="M120 115 A20 20 0 0 0 111 98" fill="none" stroke="#2f6fe0" stroke-width="2"/>
+<text x="20" y="200" font-size="13" fill="#2f6fe0">이 각 = 1 rad ≈ 57.3°</text>
+</svg></div><div>
+<div class="q">반지름과 호가 같을 때 x = 57°.xxx · 3.1415… = π · 180° = π (호도법) ↔ 60분법 · 90 = π/2, 60 = π/3, 30 = π/6 · y = sin x° ← 실수</div>
+<table class="tl">
+<tr><td style="width:60px">정의</td><td>호 길이 = 반지름일 때 중심각 = <b>1 라디안</b> ✓</td></tr>
+<tr><td>환산</td><td>180° = π → 30° = π/6, <b>45° = π/4</b>, 60° = π/3, 90° = π/2, <b>360° = 2π</b></td></tr>
+<tr><td>"실수"</td><td>sin x에 넣는 x는 <b>도(°) 말고 실수(라디안)</b>여야 그래프·미분이 됨 ✓</td></tr>
+</table></div></div>
+<div class="box"><b>왜 라디안? (면접 연결)</b><br>① <b>(sin x)′ = cos x</b>는 x가 라디안일 때만 성립 → 인천대 기출 <b>cos 미분 유도(E14★★)</b>의 전제<br>
+② 교류 v = V<sub>m</sub> sin(<b>ωt</b>), <b>ω = 2πf</b> (한 바퀴 = 2π 라디안 × 1초에 f바퀴) → 60 Hz면 ω = 120π ≈ 377 rad/s (E22 주파수)</div>
+<div class="foot">trig_01-02 · p.2</div></div>
+
+<div class="page">
+<h2 style="margin-top:0">5. 단위원 — 삼각비가 "삼각함수"가 되는 곳</h2>
+<div class="row"><div style="flex:0 0 300px">
+<svg viewBox="0 0 330 300" width="100%">
+<line x1="20" y1="150" x2="310" y2="150" stroke="#333"/><line x1="150" y1="285" x2="150" y2="15" stroke="#333"/>
+<circle cx="150" cy="150" r="100" fill="none" stroke="#999" stroke-width="1.5"/>
+<line x1="150" y1="150" x2="231.9" y2="92.6" stroke="#123c8c" stroke-width="3"/>
+<line x1="231.9" y1="92.6" x2="231.9" y2="150" stroke="#d33" stroke-width="3"/>
+<line x1="150" y1="150" x2="231.9" y2="150" stroke="#2f6fe0" stroke-width="5"/>
+<circle cx="231.9" cy="92.6" r="5" fill="#123c8c"/>
+<text x="236" y="85" font-size="13">(cos θ, sin θ)</text>
+<text x="168" y="113" font-size="13">1</text>
+<text x="237" y="128" font-size="13" fill="#d33">sin θ</text>
+<text x="165" y="168" font-size="13" fill="#2f6fe0">cos θ</text>
+<path d="M175 150 A25 25 0 0 0 170.5 135.7" fill="none" stroke="#333"/><text x="178" y="143" font-size="11">θ</text>
+<text x="40" y="45" font-size="14" fill="#1a8a3a">2사분면 sin +</text>
+<text x="250" y="45" font-size="14" fill="#1a8a3a">all +</text>
+<text x="40" y="270" font-size="14" fill="#1a8a3a">3사분면 tan +</text>
+<text x="240" y="270" font-size="14" fill="#1a8a3a">cos +</text>
+</svg></div><div>
+<div class="q">빗변 1 → 높이 sin θ, 밑변 cos θ · 점 (cos θ, sin θ) · tan θ = 동경의 기울기 ✓ · 부호 S | all / t | C "얼싸안코" ✓</div>
+<p>• 반지름 1이면 빗변 = 1 → <b>x좌표 = cos θ, y좌표 = sin θ</b><br>
+• 그래서 θ가 90°를 넘어도 정의 가능 → 각도 → 숫자 = <b>함수</b><br>
+• tan θ = y ÷ x = 기울기 → <b>미분(기울기)</b>과 같은 말<br>
+• 부호는 외우지 말고 <b>좌표</b>로: 2사분면은 x(−), y(+) → cos −, sin +</p></div></div>
+<h2>6. 2사분면 예제 — <span class="red">부호 확인</span></h2>
+<div class="q">π/2 &lt; θ &lt; π, sin θ = 1/3 → 빗변 3, 높이 1, 밑변 2√2 · cos θ = 2√2/3 · tan θ = 1/(−2√2)</div>
+<table class="tl">
+<tr><td style="width:80px">밑변</td><td>3² − 1² = 8 → √8 = 2√2 ✓ (피타고라스)</td></tr>
+<tr><td>cos θ</td><td><span class="red">−2√2/3</span> — 2사분면이라 x(−). 사진에서 cos에 − 가 안 보임 (tan엔 − 붙임). 둘이 어긋나면 안 됨</td></tr>
+<tr><td>tan θ</td><td>sin ÷ cos = (1/3) ÷ (−2√2/3) = −1/(2√2) = <b>−√2/4</b> ✓ (분모 유리화는 선택)</td></tr>
+</table>
+<h2>7. 음각 공식 ✓ + 전자공학 연결</h2>
+<div class="q">cos(−θ) = cos θ · sin(−θ) = −sin θ · tan(−θ) = −tan θ</div>
+<p>그림으로: −θ는 x축 대칭 → <b>x(cos) 그대로, y(sin) 부호만 반대</b>. tan = sin ÷ cos니까 같이 반대.</p>
+<table class="tl">
+<tr><td style="width:150px">교류 = sin파</td><td>v = V<sub>m</sub> sin(ωt + φ) → <b>진폭 V<sub>m</sub>, (각)주파수 ω, 위상 φ</b> = 정현파 3요소 (후기 4곳에서 나온 페이저 질문!)</td></tr>
+<tr><td>단위원이 돈다</td><td>점 (cos θ, sin θ)가 일정한 속도로 돌면 높이가 sin파 → 이게 <b>페이저</b>(회전하는 화살표)의 그림</td></tr>
+<tr><td>cos 짝 / sin 홀</td><td>cos(−θ) = cos θ (좌우 대칭) → 푸리에(K4)에서 신호를 cos·sin으로 나눌 때 씀</td></tr>
+</table>
+<div class="foot">trig_01-02 · p.3</div></div>
+
+<div class="page">
+<h1 style="font-size:20px">필기 채점 + 꺼내기</h1>
+<div class="warn" style="font-size:13px"><b>채점 ⓑ</b> — 순서·일반각·빗변·sin/cos·호도법·단위원·부호·음각 공식 다 맞음. 그림을 같이 그린 게 좋음.<br>
+<b>틀림 2:</b> ① tan을 "빗변에서 출발"로 적음 → <b>밑변 → 높이 (b/a)</b> ② 2사분면 cos에 − 빠짐 (tan엔 있음)<br>
+<b>빈칸:</b> 특수각 0°·90°, tan 30°·60° → p.2 표 완성 · <b>"왜 라디안?"</b> 한 줄 없음 → p.2 박스<br>
+<b>순서:</b> 계획상 삼각은 2주차(12/14~)인데 먼저 봄 → 괜찮음. 대신 <b>극한 01강은 여전히 0</b> → 내일 극한부터</div>
+<div class="qbox"><b>Q1.</b> 밑변 4, 높이 3인 직각삼각형: sin, cos, tan?<div class="lines" style="height:28px"></div></div>
+<div class="qbox"><b>Q2.</b> 45°, 120°, 360°를 라디안으로<div class="lines" style="height:28px"></div></div>
+<div class="qbox"><b>Q3.</b> 단위원 위의 점 좌표를 θ로 쓰면? tan θ는 그림에서 뭐?<div class="lines" style="height:28px"></div></div>
+<div class="qbox"><b>Q4.</b> tan 90°는 왜 없나? (한 줄)<div class="lines" style="height:28px"></div></div>
+<div class="qbox"><b>Q5 (면접).</b> "삼각함수 배울 때 왜 도(°) 말고 라디안을 쓰나요?" — 20초<div class="lines" style="height:52px"></div></div>
+<h2>정답</h2>
+<div class="ans">Q1. 빗변 5 → sin 3/5 · cos 4/5 · tan 3/4<br>
+Q2. π/4 · 2π/3 (120 = 60 × 2) · 2π<br>
+Q3. (cos θ, sin θ) · tan θ = 동경(반지름 선)의 기울기<br>
+Q4. tan = sin ÷ cos = 1 ÷ 0 → 0으로 나눌 수 없음<br>
+Q5. "라디안은 각을 반지름 대비 호의 길이로 재는 단위라 각이 그냥 실수가 됩니다. 그래서 sin x를 미분하면 cos x처럼 공식이 깔끔하게 성립하고, 교류에서도 ω = 2πf처럼 각속도를 바로 쓸 수 있습니다."</div>
+<div class="foot">trig_01-02 · p.4</div></div>
+</body></html>

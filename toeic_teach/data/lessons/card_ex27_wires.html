@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<div class="page" style="height:auto;padding-bottom:10mm">
+<h1>예제 2.7 · 선마다 정리 (빨강 24V · 파랑 12V · 회색 0V)</h1>
+<h2>그림 1 먼 쪽부터 접기 → 한 줄로</h2>
+<svg width="570" height="242" viewBox="0 0 600 255"><g transform="translate(40,0)"><polyline points="60,96 60,40 90,40" fill="none" stroke="#d22" stroke-width="5" stroke-linejoin="round"/><polyline points="90,40 95.8333,30 107.5,50 119.167,30 130.833,50 142.5,30 154.167,50 160,40" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="160,40 210,40 210,70" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="210,70 220,76.6667 200,90 220,103.333 200,116.667 220,130 200,143.333 210,150" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="210,150 210,190" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><polyline points="60,144 60,190 210,190" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="120" r="24" fill="white" stroke="#222" stroke-width="3"/><text x="60" y="116" font-size="16" fill="#222" text-anchor="middle">+</text><text x="60" y="136" font-size="16" fill="#222" text-anchor="middle">−</text><text x="26" y="126" font-size="17" fill="#222" text-anchor="end">24V</text><text x="125" y="24" font-size="14" fill="#b040b0" text-anchor="middle">R₁ 4Ω (원래 것)</text><text x="224" y="115" font-size="14" fill="#b040b0" text-anchor="start">4Ω</text><text x="224" y="135" font-size="13" fill="#1f5fe0" text-anchor="start">← R₂∥R₃</text><text x="224" y="153" font-size="13" fill="#1f5fe0" text-anchor="start">를 접은 것</text><text x="150" y="222" font-size="14" fill="#222" text-anchor="middle">❶ 6∥12 = 72÷18 = 4Ω</text><text x="150" y="242" font-size="13" fill="#888" text-anchor="middle">(6보다 작나? ✓)</text><text x="300" y="110" font-size="30" fill="#222" text-anchor="middle">→</text><polyline points="400,96 400,40 520,40 520,70" fill="none" stroke="#d22" stroke-width="5" stroke-linejoin="round"/><polyline points="520,70 530,76.6667 510,90 530,103.333 510,116.667 530,130 510,143.333 520,150" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="520,150 520,190 400,190 400,144" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><circle cx="400" cy="120" r="24" fill="white" stroke="#222" stroke-width="3"/><text x="400" y="116" font-size="16" fill="#222" text-anchor="middle">+</text><text x="400" y="136" font-size="16" fill="#222" text-anchor="middle">−</text><text x="366" y="126" font-size="17" fill="#222" text-anchor="end">24V</text><text x="534" y="115" font-size="14" fill="#b040b0" text-anchor="start">8Ω</text><line x1="430" y1="58" x2="490" y2="58" stroke="#1a8a3a" stroke-width="3"/><polygon points="490,58 478,52 478,64" fill="#1a8a3a"/><text x="445" y="82" font-size="16" fill="#1a8a3a" text-anchor="start">3A</text><text x="470" y="222" font-size="14" fill="#222" text-anchor="middle">❷ 직렬 4 + 4 = 8Ω</text><text x="470" y="242" font-size="14" fill="#222" text-anchor="middle">❸ 24 ÷ 8 = 3A</text></g></svg>
+<p>가까운 R₁부터 24 ÷ 4 하면 안 돼. 24V를 R₁이랑 뒤쪽 병렬 덩어리(4Ω)가 <b>나눠 가지거든</b>. 그래서 먼저 접어서 저항 1개(8Ω)로 만든 다음 3A를 구해.</p>
+<h2>그림 2 원래 회로로 돌아가서 선 색칠</h2>
+<svg width="570" height="294" viewBox="0 0 600 310"><g transform="translate(40,0)"><polyline points="60,126 60,60 110,60" fill="none" stroke="#d22" stroke-width="5" stroke-linejoin="round"/><polyline points="110,60 116.667,50 130,70 143.333,50 156.667,70 170,50 183.333,70 190,60" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="190,60 460,60 460,110" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="300,60 300,110" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="300,110 310,118.333 290,135 310,151.667 290,168.333 310,185 290,201.667 300,210" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="460,110 470,118.333 450,135 470,151.667 450,168.333 470,185 450,201.667 460,210" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="300,210 300,270" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><polyline points="460,210 460,270" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><polyline points="60,174 60,270 460,270" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><circle cx="300" cy="60" r="6" fill="#1f5fe0"/><circle cx="300" cy="270" r="6" fill="#888"/><circle cx="60" cy="150" r="24" fill="white" stroke="#222" stroke-width="3"/><text x="60" y="146" font-size="16" fill="#222" text-anchor="middle">+</text><text x="60" y="166" font-size="16" fill="#222" text-anchor="middle">−</text><text x="26" y="156" font-size="17" fill="#222" text-anchor="end">24V</text><text x="150" y="40" font-size="15" fill="#b040b0" text-anchor="middle">R₁ 4Ω</text><text x="316" y="165" font-size="15" fill="#b040b0" text-anchor="start">R₂ 6Ω</text><text x="476" y="165" font-size="15" fill="#b040b0" text-anchor="start">R₃ 12Ω</text><rect x="-30" y="26" width="70" height="24" rx="12" fill="#d22"/><text x="5" y="43" font-size="14" fill="#fff" text-anchor="middle">선① 24V</text><rect x="330" y="22" width="70" height="24" rx="12" fill="#1f5fe0"/><text x="365" y="39" font-size="14" fill="#fff" text-anchor="middle">선② 12V</text><rect x="330" y="280" width="61" height="24" rx="12" fill="#888"/><text x="360.5" y="297" font-size="14" fill="#fff" text-anchor="middle">선③ 0V</text><line x1="220" y1="82" x2="270" y2="82" stroke="#1a8a3a" stroke-width="3"/><polygon points="270,82 258,76 258,88" fill="#1a8a3a"/><text x="218" y="106" font-size="16" fill="#1a8a3a" text-anchor="start">i = 3A</text><line x1="282" y1="115" x2="282" y2="175" stroke="#1a8a3a" stroke-width="3"/><polygon points="282,175 288,163 276,163" fill="#1a8a3a"/><text x="236" y="150" font-size="16" fill="#1a8a3a" text-anchor="start">2A</text><line x1="442" y1="115" x2="442" y2="175" stroke="#1a8a3a" stroke-width="3"/><polygon points="442,175 448,163 436,163" fill="#1a8a3a"/><text x="398" y="150" font-size="16" fill="#1a8a3a" text-anchor="start">1A</text><text x="150" y="95" font-size="13" fill="#b040b0" text-anchor="middle">R₁ 전압 12V</text></g></svg>
+<table><tr><th>선</th><th>전압</th><th>왜</th></tr>
+<tr><td style="color:#d22"><b>선① 빨강</b></td><td>24V</td><td>전원 + 쪽에 바로 붙어 있음</td></tr>
+<tr><td style="color:#1f5fe0"><b>선② 파랑</b></td><td>12V</td><td>R₁에서 3A × 4Ω = 12V 떨어짐 → 24 − 12 = 12V</td></tr>
+<tr><td style="color:#888"><b>선③ 회색</b></td><td>0V</td><td>전원 − 쪽 (기준)</td></tr></table>
+<table style="margin-top:8px"><tr><th>저항</th><th>양 끝 선</th><th>걸린 전압</th><th>전류 = 전압 ÷ 저항</th></tr>
+<tr><td>R₁ 4Ω</td><td>빨강 → 파랑</td><td>24 − 12 = 12V</td><td>12 ÷ 4 = <b>3A</b></td></tr>
+<tr><td>R₂ 6Ω</td><td>파랑 → 회색</td><td>12 − 0 = 12V</td><td>12 ÷ 6 = <b>2A</b></td></tr>
+<tr><td>R₃ 12Ω</td><td>파랑 → 회색</td><td>12 − 0 = 12V</td><td>12 ÷ 12 = <b>1A</b></td></tr></table>
+<div class="box"><b>핵심</b>: R₂와 R₃은 <b>양 끝이 같은 선(파랑·회색)</b>에 붙어 있어 → 그래서 병렬 = 전압이 같다. 검산: 2 + 1 = 3A ✓ (파랑 점에서 들어온 3A = 나간 2A + 1A)</div>
+</div></body></html>

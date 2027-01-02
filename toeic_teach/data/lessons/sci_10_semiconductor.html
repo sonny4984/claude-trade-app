@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<!-- PAGE 1 -->
+<div class="page">
+<h1>반도체 ① 도체 · 부도체 · 반도체</h1>
+<div class="sub">EBSi 50일 통합과학1 10강 「지구 구성 물질의 전기적 성질」 · 동하 필기(12/5) 재구성 + 빈 곳 보충</div>
+
+<h2>1. 전류가 흐르려면? → "움직일 수 있는 전자(자유전자)"가 있어야 함</h2>
+<div class="row"><div>
+<svg width="100%" height="150" viewBox="0 0 300 150">
+  <circle cx="80" cy="75" r="55" fill="none" stroke="#9aa8bf" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="80" cy="75" r="18" fill="#ffe1e1" stroke="#d33" stroke-width="2"/><text x="72" y="81" font-size="16" fill="#d33">+</text>
+  <circle cx="135" cy="75" r="7" fill="#2f6fe0"/><text x="129" y="80" font-size="11" fill="#fff">−</text>
+  <text x="58" y="112" font-size="12">원자핵 (+)</text><text x="150" y="70" font-size="12">전자 (−)</text>
+  <text x="170" y="100" font-size="12" fill="#667">원자 = 핵(+) + 전자(−)</text>
+</svg></div><div>
+<div class="box"><p><b>속박 전자</b>: 원자에 묶여 있어 못 움직임</p><p><b>자유 전자</b>: 원자를 벗어나 물질 속을 돌아다님 → <b>전류를 나름</b></p></div></div></div>
+
+<table><tr><th>구분</th><th>자유전자</th><th>전류</th><th>예</th></tr>
+<tr><td><b>도체</b></td><td>아주 많음</td><td>잘 흐름</td><td>철, 구리, 알루미늄</td></tr>
+<tr><td><b>부도체(절연체)</b></td><td>거의 없음 (전자가 묶여 있음)</td><td>거의 안 흐름</td><td>고무, 유리, 플라스틱</td></tr>
+<tr><td><b>반도체</b></td><td>평소엔 적음</td><td><b>조건</b>에 따라 흐름</td><td>규소(Si), 저마늄(Ge)</td></tr></table>
+
+<div class="warn"><b>★ 반도체 = "스위치처럼 조절할 수 있는 물질"</b><br>
+평소엔 전류가 잘 안 흐르지만 <b>① 빛 ② 열 ③ 불순물 첨가(도핑)</b>로 흐르게 만들 수 있다.<br>
+→ 마음대로 켜고 끌 수 있어서 전자기기의 재료가 된다. (도체는 늘 흐르고, 부도체는 늘 안 흘러서 조절이 안 됨)</div>
+
+<h2>2. 순수 반도체: 규소(Si) — 원자가 전자 4개</h2>
+<div class="row"><div style="flex:0 0 250px">
+<svg width="250" height="200" viewBox="0 0 250 200">
+  <g stroke="#9aa8bf" stroke-width="3">
+  <line x1="45" y1="45" x2="205" y2="45"/><line x1="45" y1="100" x2="205" y2="100"/><line x1="45" y1="155" x2="205" y2="155"/>
+  <line x1="45" y1="45" x2="45" y2="155"/><line x1="125" y1="45" x2="125" y2="155"/><line x1="205" y1="45" x2="205" y2="155"/></g>
+  <g fill="#e3ebfa" stroke="#123c8c" stroke-width="2">
+  <circle cx="45" cy="45" r="17"/><circle cx="125" cy="45" r="17"/><circle cx="205" cy="45" r="17"/>
+  <circle cx="45" cy="100" r="17"/><circle cx="125" cy="100" r="17"/><circle cx="205" cy="100" r="17"/>
+  <circle cx="45" cy="155" r="17"/><circle cx="125" cy="155" r="17"/><circle cx="205" cy="155" r="17"/></g>
+  <g font-size="12" fill="#123c8c"><text x="37" y="50">Si</text><text x="117" y="50">Si</text><text x="197" y="50">Si</text><text x="37" y="105">Si</text><text x="117" y="105">Si</text><text x="197" y="105">Si</text><text x="37" y="160">Si</text><text x="117" y="160">Si</text><text x="197" y="160">Si</text></g>
+  <g fill="#2f6fe0"><circle cx="80" cy="95" r="4"/><circle cx="90" cy="105" r="4"/><circle cx="120" cy="70" r="4"/><circle cx="130" cy="78" r="4"/></g>
+  <text x="62" y="192" font-size="12">선 하나 = 전자 2개를 나눠 가짐</text>
+</svg></div><div>
+<p>Si는 바깥 전자(<b>원자가 전자</b>)가 <b>4개</b> → 이웃 4개와 하나씩 나눠 가짐 = <b>공유 결합</b></p>
+<p>모든 전자가 결합에 쓰여서 <b>남는 전자가 없음</b> → 순수 Si는 전류가 잘 안 흐름</p>
+<div class="box" style="font-size:13px">주기율표 <b>14족</b> = 원자가 전자 4개 (Si, Ge)<br>15족 = 5개 / 13족 = 3개 → 다음 장의 핵심 숫자</div></div></div>
+<div class="foot">sci_10 · p.1 정리</div></div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<h1 style="font-size:19px">반도체 ② n형 · p형 · 다이오드 · LED · 트랜지스터</h1>
+<h2>3. 불순물 반도체 (도핑) — 숫자 4 · 5 · 3 으로 끝</h2>
+<div class="row"><div>
+<svg width="100%" height="170" viewBox="0 0 300 170">
+  <g stroke="#9aa8bf" stroke-width="3"><line x1="40" y1="40" x2="200" y2="40"/><line x1="40" y1="100" x2="200" y2="100"/><line x1="40" y1="40" x2="40" y2="100"/><line x1="120" y1="40" x2="120" y2="100"/><line x1="200" y1="40" x2="200" y2="100"/></g>
+  <g fill="#e3ebfa" stroke="#123c8c" stroke-width="2"><circle cx="40" cy="40" r="16"/><circle cx="200" cy="40" r="16"/><circle cx="40" cy="100" r="16"/><circle cx="120" cy="100" r="16"/><circle cx="200" cy="100" r="16"/></g>
+  <circle cx="120" cy="40" r="17" fill="#ffe9c7" stroke="#e08a00" stroke-width="2"/><text x="114" y="45" font-size="13">P</text>
+  <circle cx="150" cy="18" r="6" fill="#2f6fe0"/><text x="160" y="22" font-size="12" fill="#2f6fe0">남는 전자 1개 → 자유전자</text>
+  <text x="20" y="140" font-size="13">15족(인 P) 원자가 전자 5개</text><text x="20" y="160" font-size="13">4개는 결합, <tspan fill="#2f6fe0" font-weight="bold">1개 남음</tspan></text>
+</svg><p style="text-align:center"><b class="blue">n형</b> (negative): 전자(−)가 전류를 나름</p></div><div>
+<svg width="100%" height="170" viewBox="0 0 300 170">
+  <g stroke="#9aa8bf" stroke-width="3"><line x1="40" y1="40" x2="200" y2="40"/><line x1="40" y1="100" x2="200" y2="100"/><line x1="40" y1="40" x2="40" y2="100"/><line x1="120" y1="40" x2="120" y2="100"/><line x1="200" y1="40" x2="200" y2="100"/></g>
+  <g fill="#e3ebfa" stroke="#123c8c" stroke-width="2"><circle cx="40" cy="40" r="16"/><circle cx="200" cy="40" r="16"/><circle cx="40" cy="100" r="16"/><circle cx="120" cy="100" r="16"/><circle cx="200" cy="100" r="16"/></g>
+  <circle cx="120" cy="40" r="17" fill="#ffe1e1" stroke="#d33" stroke-width="2"/><text x="114" y="45" font-size="13">B</text>
+  <circle cx="160" cy="40" r="7" fill="#fff" stroke="#d33" stroke-width="2" stroke-dasharray="3 2"/><text x="150" y="22" font-size="12" fill="#d33">빈자리 = 양공 (+)</text>
+  <text x="20" y="140" font-size="13">13족(붕소 B) 원자가 전자 3개</text><text x="20" y="160" font-size="13">결합에 <tspan fill="#d33" font-weight="bold">1개 모자람</tspan></text>
+</svg><p style="text-align:center"><b class="red">p형</b> (positive): 양공(+)이 전류를 나름</p></div></div>
+<p style="font-size:12.5px">양공이 움직이는 원리: 옆 전자가 빈자리로 뛰어들면 → 빈자리가 반대쪽으로 옮겨 간 것처럼 보임 (줄 서기에서 빈칸이 뒤로 가는 것과 같음)</p>
+
+<h2>4. 다이오드 = p형 + n형 붙인 것 → 한 방향으로만 흐름 (정류)</h2>
+<svg width="100%" height="130" viewBox="0 0 700 130">
+  <text x="10" y="30" font-size="14" font-weight="bold" fill="#1a8a3a">순방향 (전류 O)</text>
+  <text x="40" y="70" font-size="18">(+)</text><rect x="80" y="45" width="110" height="40" fill="#ffe1e1" stroke="#d33" stroke-width="2"/><rect x="190" y="45" width="110" height="40" fill="#e3ebfa" stroke="#2f6fe0" stroke-width="2"/><text x="315" y="70" font-size="18">(−)</text>
+  <text x="95" y="70" font-size="13">p 양공 →</text><text x="205" y="70" font-size="13">← 전자 n</text>
+  <text x="80" y="110" font-size="12">가운데로 밀려 만남 → 전자가 빈자리를 채우며 넘어감</text>
+  <text x="370" y="30" font-size="14" font-weight="bold" fill="#d33">역방향 (전류 X)</text>
+  <text x="380" y="70" font-size="18">(−)</text><rect x="420" y="45" width="110" height="40" fill="#ffe1e1" stroke="#d33" stroke-width="2"/><rect x="530" y="45" width="110" height="40" fill="#e3ebfa" stroke="#2f6fe0" stroke-width="2"/><text x="655" y="70" font-size="18">(+)</text>
+  <text x="428" y="70" font-size="13">← 양공 p</text><text x="545" y="70" font-size="13">n 전자 →</text>
+  <text x="430" y="110" font-size="12">양 끝으로 끌려가 서로 멀어짐 → 가운데 텅 빔</text>
+</svg>
+<p>→ 교류(방향이 계속 바뀜)를 넣으면 한쪽 방향만 통과 = <b>교류 → 직류</b> 변환 (휴대폰 충전기 안에 들어 있음)</p>
+
+<h2>5. 반도체 소자 3종</h2>
+<table><tr><th>소자</th><th>구조</th><th>하는 일</th><th>어디에</th></tr>
+<tr><td><b>다이오드</b></td><td>p–n (2층)</td><td>한 방향으로만 흐르게 (정류)</td><td>충전기, 전원장치</td></tr>
+<tr><td><b>LED</b> 발광 다이오드</td><td>p–n</td><td>전류 → 빛. 색은 물질의 <b>띠틈</b>(에너지 간격) 크기로 결정 → 빛의 3원색 구현</td><td>영상 표시 장치, 조명</td></tr>
+<tr><td><b>트랜지스터</b></td><td>n–p–n 또는 p–n–p (<b>3층</b>)</td><td>① <b>증폭</b> (작은 신호 → 큰 신호) ② <b>스위칭</b> (켜기/끄기 = 0과 1)</td><td>모든 컴퓨터·스마트폰</td></tr>
+<tr><td colspan="4" style="text-align:left"><b>집적회로(IC)</b> = 트랜지스터·다이오드·저항 <b>수십억 개를 칩 하나에</b> 모은 것 = 흔히 말하는 "반도체 칩"</td></tr></table>
+<div class="foot">sci_10 · p.2 정리</div></div>
+
+<!-- PAGE 3 질문지 -->
+<div class="page">
+<h1 style="font-size:20px">✍ 질문지 — 정리 페이지 덮고 답하기</h1>
+<div class="sub">1차: 오늘 밤 (보면서 OK) · 2차: 내일 아침 (안 보고) · 다 쓰면 p.4로 대조 → 핵심어 개수 세기 → 사진 보내기</div>
+<div class="qbox"><div class="q">Q1. 도체, 부도체, 반도체의 차이를 설명해 보세요.</div><div class="lines"></div></div>
+<div class="qbox"><div class="q">Q2. 반도체에 전류가 흐르게 하는 방법 3가지는? 반도체가 전자기기 재료로 쓰이는 이유는?</div><div class="lines"></div></div>
+<div class="qbox"><div class="q">Q3. n형 반도체와 p형 반도체의 차이를 설명해 보세요. (숫자 넣어서)</div><div class="lines" style="height:104px"></div></div>
+<div class="qbox"><div class="q">Q4. 다이오드에 전류가 흐르려면 p, n에 무엇을 연결해야 하나요? 이유는?</div><div class="lines"></div></div>
+<div class="qbox"><div class="q">Q5. 트랜지스터가 하는 일 두 가지는?</div><div class="lines" style="height:52px"></div></div>
+<div class="qbox"><div class="q">Q6. (꼬리) LED마다 빛의 색이 다른 이유는?</div><div class="lines" style="height:52px"></div></div>
+<div class="foot">sci_10 · p.3 질문지</div></div>
+
+<!-- PAGE 4 답안 -->
+<div class="page">
+<h1 style="font-size:20px">✅ 답안 — 핵심어에 체크하고 개수 세기</h1>
+<div class="sub">채점: 핵심어 다 있으면 ○ · 절반 이상 △ · 절반 미만 X → ○ 3번 연속이면 졸업</div>
+<p><b>Q1</b> <span class="kw">자유전자</span><span class="kw">도체: 많음</span><span class="kw">부도체: 묶여 있음</span><span class="kw">반도체: 조건에 따라</span></p>
+<div class="ans">도체는 자유전자가 많아 전류가 잘 흐르고, 부도체는 전자가 원자에 묶여 있어 거의 흐르지 않습니다. 반도체는 그 중간으로, 평소엔 잘 안 흐르지만 조건에 따라 흐르게 만들 수 있습니다.</div>
+<p><b>Q2</b> <span class="kw">빛</span><span class="kw">열</span><span class="kw">불순물(도핑)</span><span class="kw">조절할 수 있어서</span></p>
+<div class="ans">빛, 열, 불순물 첨가로 전류가 흐르게 할 수 있습니다. 이렇게 전류를 마음대로 조절할 수 있어서 스위치나 신호 처리 소자의 재료로 쓰입니다.</div>
+<p><b>Q3</b> <span class="kw">순수 Si 원자가 전자 4</span><span class="kw">도핑</span><span class="kw">15족 5개 → 전자 1 남음</span><span class="kw">13족 3개 → 1 부족 = 양공</span><span class="kw">n=전자(−) p=양공(+)</span></p>
+<div class="ans">원자가 전자가 4개인 규소에 불순물을 넣어 만듭니다. 원자가 전자가 5개인 15족을 넣으면 결합하고 전자 1개가 남아 그 전자가 전류를 나르는 n형이 되고, 3개인 13족을 넣으면 전자 1개가 모자라 생긴 빈자리, 양공이 전류를 나르는 p형이 됩니다.</div>
+<p><b>Q4</b> <span class="kw">p에 + / n에 −</span><span class="kw">가운데로 밀어 줌</span><span class="kw">전자가 빈자리 채우며 넘어감</span><span class="kw">반대면 멀어져서 X</span></p>
+<div class="ans">p쪽에 +, n쪽에 −를 연결합니다. 그러면 전자와 양공이 가운데로 밀려와 전자가 빈자리를 채우며 넘어가서 전류가 흐르고, 반대로 연결하면 둘이 멀어져 흐르지 않습니다. 그래서 한 방향으로만 흐르는 정류 작용을 합니다.</div>
+<p><b>Q5</b> <span class="kw">증폭</span><span class="kw">스위칭(0과 1)</span><span class="kw">3층 npn/pnp</span></p>
+<div class="ans">n·p형을 3층으로 붙인 소자로, 작은 신호를 크게 만드는 증폭과 전류를 켜고 끄는 스위칭을 합니다. 스위칭이 컴퓨터의 0과 1입니다.</div>
+<p><b>Q6</b> <span class="kw">띠틈(에너지 간격)</span><span class="kw">물질마다 다름</span></p>
+<div class="ans">물질마다 띠틈, 즉 에너지 간격이 달라서 나오는 빛의 에너지와 색이 달라집니다.</div>
+<div class="fix miss"><b>동하가 실제로 틀렸던 것</b> — Q3 "15족 원자를 가지고"(→ Si에 첨가), 숫자 4·5·3 빠뜨림, "전기를 흐르게"(→ 전류를 나름) · Q4 이유를 "그래야 흐르니까"로 답함 · Q5 스위칭 빠뜨림 · 어미 "~입니다/~이다" 섞음</div>
+<div class="foot">sci_10 · p.4 답안</div></div>
+</body></html>

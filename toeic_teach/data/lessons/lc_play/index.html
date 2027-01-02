@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주파수 놀이터</title>
+<meta name="claude:search" content="저항, 코일, 커패시터가 주파수에 따라 어떻게 달라지는지 직접 움직여 보는 한국어 회로 학습 페이지. 막대를 밀면 울퉁불퉁한 길, 쇼핑카트, 물통 그림과 전구 밝기, 방해(옴) 값이 함께 바뀐다. 아래에는 면접 답 문장과 고르기 문제 4개가 있다. 손글씨체, 노랑·분홍·파랑 세 칸. RLC 시뮬레이터, 리액턴스 시각화.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a20);--ink:light-dark(#1c1c1c,#f4f1ea);--y:light-dark(#ffe58a,#4d4215);--p:light-dark(#ffc2d9,#5a2239);--b:light-dark(#bfe3ff,#173f5e);--dim:light-dark(#0002,#fff3);--lamp:#ffb700;--water:light-dark(#2b7bd6,#69b3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.4 Gaegu,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 4px}h2{font-size:30px;line-height:1.1;margin:0}p{margin:0}
+header,main+section,footer{padding:20px max(4vw,16px)}
+.ctl{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px max(4vw,16px) 12px;border-bottom:2px solid var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}output{font-weight:700;font-size:28px;min-width:7.2em}
+button{font:700 19px Gaegu,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:12px 8px 14px 7px;min-height:44px;padding:4px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+input{width:100%;height:44px;accent-color:var(--ink);margin:0;display:block}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}article{padding:16px max(1.6vw,14px) 20px}
+article:nth-child(1){background:var(--y)}article:nth-child(2){background:var(--p)}article:nth-child(3){background:var(--b)}
+svg{display:block;width:100%;height:auto;overflow:hidden}svg g{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.v{display:flex;justify-content:space-between;font-weight:700;margin-top:6px}.bar{height:18px;border-radius:9px;background:var(--dim);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.say{font-weight:700;font-size:21px;line-height:1.25;min-height:3.8em;margin-top:12px}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:12px}.q p{margin-bottom:6px;font-weight:700}.q em{font-style:normal;display:block;min-height:1.4em;margin-top:4px}
+.ans{margin:14px 0 26px;max-width:62ch;font-size:21px}small{font-size:16px}
+@media(max-width:640px){main,.q{grid-template-columns:minmax(0,1fr)}.say{min-height:2.5em}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}article h2,article .say{grid-column:1/-1}.say{margin-top:8px}}
+</style></head><body>
+<header><h1>주파수를 직접 올려 보자</h1><p>막대를 밀면 저항, 코일, 커패시터가 어떻게 달라질까?</p></header>
+<div class="ctl"><div class="row"><output id="out" for="f"></output><button data-f="0">직류</button><button data-f="60">60Hz</button><button data-f="200">200Hz</button></div>
+<input id="f" type="range" min="0" max="200" value="60" aria-label="주파수"></div>
+<main id="m"></main>
+<section><h2>면접에서는 이렇게</h2>
+<p class="ans">"저항은 전류를 방해하고, 그 값은 주파수가 바뀌어도 일정합니다. 코일은 전류의 변화를 방해해서 주파수를 올리면 방해가 커집니다. 커패시터는 전하를 저장하고, 주파수를 올리면 방해가 작아집니다."</p>
+<h2>골라 보기</h2><div class="q" id="q"></div></section>
+<footer><small>세 회로 모두 전원 120V에 60Ω 전구를 직렬로 연결했다고 보고 계산했어. 저항 60Ω, 코일은 60Hz에서 60Ω, 커패시터도 60Hz에서 60Ω이 되는 값이야. 코일 자체의 저항은 0으로 두었고, 직류는 연결하고 시간이 충분히 지난 뒤야. 그림의 움직임은 눈에 보이게 실제보다 훨씬 느리게 그렸어.</small></footer>
+<script>{
+const $=i=>document.getElementById(i),E=60,V=120,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lamp='<circle class="l" cx="222" cy="34" r="18"/><path d="M210 22l24 24M234 22l-24 24"/>';
+const man='<circle cx="0" cy="-46" r="9"/><path d="M-3-47v1M4-47v1M-3-42q4 3 7 0M0-37v22M0-15l-7 15M0-15l8 15"/>';
+const P=[{n:'저항',d:'<path d="M0 128q10-16 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><g id="a0">'+man+'<path d="M0-30l-13 6M0-30l14-5"/></g>'},
+{n:'코일',d:'<path d="M0 134H260"/><g id="a1">'+man+'<path d="M0-30l22-3M22-40l9 4l6 28h40l8-24H34"/><circle cx="43" cy="-3" r="5"/><circle cx="71" cy="-3" r="5"/></g>'},
+{n:'커패시터',d:'<rect id="w" x="87" width="86" style="fill:var(--water);stroke:none"/><path d="M84 44V134H176V44"/><path id="ar" d="M130 8v26M121 25l9 10l9-10"/>'}];
+$('m').innerHTML=P.map((p,i)=>`<article><h2>${p.n}</h2><svg viewBox="0 0 260 142" role="img" aria-label="${p.n} 그림"><g>${p.d}${lamp}</g></svg><div><div class="v"><span>방해</span><span id="x${i}"></span></div><div class="bar"><i id="b${i}"></i></div><div class="v"><span>전류</span><span id="c${i}"></span></div><div class="bar"><i id="d${i}"></i></div></div><p class="say" id="s${i}"></p></article>`).join('');
+const lamps=[...document.querySelectorAll('.l')];let f=60,ph=0,last=0,roll=0;
+const X=()=>[60,f,f?3600/f:Infinity];
+const I=()=>{const[r,l,c]=X();return[V/(E+r),V/Math.hypot(E,l),f?V/Math.hypot(E,c):0]};
+function show(){
+ $('out').textContent=f?`교류 ${f}Hz`:'직류 (0Hz)';$('f').value=f;
+ const x=X(),c=I();x.forEach((v,i)=>{$('x'+i).textContent=v===Infinity?'끊어진 선':v===0?'0Ω':(v>=1000?'1000Ω 넘음':Math.round(v)+'Ω');$('b'+i).style.width=Math.min(100,v/2)+'%';
+  $('c'+i).textContent=c[i].toFixed(1)+'A';$('d'+i).style.width=c[i]/2*100+'%';lamps[i].style.fill=`color-mix(in srgb,var(--lamp) ${Math.round((c[i]/2)**2*100)}%,transparent)`});
+ $('s0').textContent='주파수를 바꿔도 방해는 늘 60Ω. 일정하다.';
+ $('s1').textContent=!f?'전류가 안 변하니 막을 게 없다. 그냥 전선!':f<60?'천천히 흔들면 카트가 잘 움직인다. 방해가 작다.':f<=60?'막대를 오른쪽으로 밀어 봐. 카트가 점점 덜 움직인다.':'빨리 흔들수록 카트가 안 움직인다. 방해가 커진다!';
+ $('s2').textContent=!f?'한쪽으로만 부으니 꽉 찼다. 더 못 흐른다. 끊어진 선!':f<60?'방향이 늦게 바뀌어서 많이 쌓인다. 방해가 크다.':f<=60?'막대를 오른쪽으로 밀어 봐. 물이 점점 덜 쌓인다.':'쌓이기 전에 방향이 바뀐다. 방해가 작아진다!';
+ document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===f));
+}
+function draw(t){
+ const dt=Math.min(.05,(t-last)/1000);last=t;ph+=dt*2*Math.PI*(.25+f/110);roll=(roll+dt*60)%340;
+ const s=still?.6:Math.sin(ph),k=X(),amp=58*60/Math.hypot(60,k[1]);
+ $('a0').setAttribute('transform',`translate(${100+(f?30*s:((still?0:roll*.5)%80)-40)} 118)`);
+ $('a1').setAttribute('transform',`translate(${f?80+amp*s:(still?80:roll-90)} 132)`);
+ const full=f?k[2]/Math.hypot(60,k[2]):1,h=f?86*full*(.55+.45*s):84;$('w').setAttribute('y',132-h);$('w').setAttribute('height',h);
+ $('ar').setAttribute('transform',f&&Math.cos(ph)<0&&!still?'rotate(180 130 21)':'');$('ar').style.opacity=f?1:.25;
+ if(!still)requestAnimationFrame(draw)}
+const set=v=>{f=+v;show();if(still)draw(0)};
+$('f').addEventListener('input',e=>set(e.target.value));document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
+const Q=[['코일이 막는 것은?','전류 자체','전류의 변화',1,'그래서 안 변하는 직류에서는 그냥 전선이야.'],['주파수를 올리면 코일의 인덕턴스는?','커진다','그대로다',1,'2025 기출 함정! 커지는 건 유도 리액턴스야.'],['커패시터가 저장하는 것은?','전하','전류',0,'전류는 흐르는 것, 전하는 쌓이는 것.'],['커패시터만 연결하고 주파수를 올리면 전류는?','늘어난다','줄어든다',0,'방해가 줄어드니 전류는 늘어. 서로 반대야.']];
+$('q').innerHTML=Q.map((q,i)=>`<div><p>${q[0]}</p><div class="row"><button data-q="${i}" data-a="0" aria-pressed="false">${q[1]}</button><button data-q="${i}" data-a="1" aria-pressed="false">${q[2]}</button></div><em id="r${i}" aria-live="polite"></em></div>`).join('');
+$('q').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=Q[b.dataset.q],ok=+b.dataset.a===q[3];b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('r'+b.dataset.q).textContent=(ok?'정답! ':'다시. ')+(ok?q[4]:'위 그림에서 막대를 밀어 보고 골라 봐.')});
+const h=self.claude?.hot;h?.snapshot?.(()=>({f}));const go=d=>{set(d?.f??60);requestAnimationFrame(draw)};h?.ready?h.ready(go):go(h?.data);
+}</script></body></html>

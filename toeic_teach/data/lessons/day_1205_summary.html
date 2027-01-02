@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>
+.flow{display:flex;align-items:stretch;gap:4px;margin:8px 0}
+.flow .st{flex:1;border:2px solid #2f6fe0;border-radius:8px;padding:6px 8px;background:#f7faff;font-size:12.5px;line-height:1.45}
+.flow .st b{display:block;font-size:14px;color:#123c8c;margin-bottom:2px}
+.flow .ar{align-self:center;font-size:20px;color:#2f6fe0}
+.easy td{text-align:left;font-size:13px}
+.easy td:first-child{text-align:center;font-weight:bold;width:70px}
+</style>
+<!-- PAGE A : 한 장 요약 -->
+<div class="page">
+<h1>12/5 오늘 공부 전체 — 한 장으로 먼저 보기</h1>
+<div class="sub">이 묶음 = 오늘 동하가 보낸 필기 4장(회로 3강 · EBSi 01강 · 10강 · 07강) + 아침 꺼내기 + 숫자 연습을 전부 다시 정리한 것 · 순서대로 읽으면 됨</div>
+
+<h2>오늘 배운 것은 사실 "한 줄 이야기"</h2>
+<div class="flow">
+<div class="st"><b>① 원자 (07강)</b>바깥 껍질 전자 = 원자가 전자. 이 전자가 움직이는 게 전부의 시작</div><div class="ar">→</div>
+<div class="st"><b>② 전기 (01강·회로)</b>전하가 흐르면 전류. 밀어주는 힘(에너지 차)이 전압</div><div class="ar">→</div>
+<div class="st"><b>③ 저항 (회로 3강)</b>흐름을 방해. <span class="red">v = R × i</span> → 전류 = 전압 ÷ 저항</div><div class="ar">→</div>
+<div class="st"><b>④ 반도체 (10강)</b>Si(4개)에 15족(5개)·13족(3개)을 섞어 전류를 조절 → 다이오드·트랜지스터</div>
+</div>
+<p style="text-align:center;font-size:13px">→ 면접 한 문장: "<b>원자가 전자 수 차이</b>로 n형·p형을 만들고, 그걸 붙여서 <b>전류의 방향과 크기를 조절</b>하는 게 반도체입니다."</p>
+
+<h2>물로 바꿔서 외우기 (제일 쉬운 버전)</h2>
+<table class="easy">
+<tr><th>개념</th><th>물로 생각하면</th><th>진짜 정의 (면접에서는 이렇게)</th></tr>
+<tr><td>전하</td><td>물 알갱이</td><td>전기의 양, 단위 C(쿨롱). <b>없어지지 않음</b>(보존)</td></tr>
+<tr><td>전압</td><td>물탱크 <b>높이 차이</b></td><td>두 점 사이에서 1 C이 가진 <b>에너지</b> 차이 (V = J/C)</td></tr>
+<tr><td>전류</td><td>1초에 흐르는 물의 양</td><td>1초 동안 지나가는 전하의 양 (A = C/s)</td></tr>
+<tr><td>저항</td><td>관이 좁은 정도</td><td>전류를 방해하는 정도 (Ω). 전류 = 전압 <b>÷</b> 저항</td></tr>
+<tr><td>전력</td><td>1초에 쓰는 물의 힘</td><td>1초 동안 쓰는 <b>에너지</b> (W = J/s = v × i)</td></tr>
+</table>
+<div class="fix"><b>오늘 계속 틀린 것 딱 하나</b> → 전압·전력을 "전하"로 말함. <b>전압·전력 = 에너지 이야기</b>, 전하는 그냥 옮겨지는 알갱이. 쓰이는 건 전하가 아니라 에너지.</div>
+
+<h2>오늘 필기 → 이 묶음 어디에 있나</h2>
+<table>
+<tr><th>쪽</th><th>내용</th><th>네 필기</th><th>지금 상태</th></tr>
+<tr><td>2</td><td>아침 꺼내기 3문제 + v = Ri 숫자 연습</td><td>채팅 답</td><td class="red">배터리 문제 뒤집힘 → 내일 다시</td></tr>
+<tr><td>3–5</td><td>회로 3강: 전원·저항·옴의 법칙</td><td>3강 필기 사진</td><td>숫자 계산 OK, 개념 설명 약함</td></tr>
+<tr><td>6–9</td><td>07강 원자·원자가 전자 (+질문지·답안)</td><td>07강 필기 사진</td><td class="red">받아쓰기, "왜?" 없음</td></tr>
+<tr><td>10–13</td><td>01강 기본량 + 10강 반도체 (+질문지·답안)</td><td>01·10강 필기 사진</td><td>필기 정확 ✅, 숫자 4·5·3 빠짐</td></tr>
+</table>
+<p style="font-size:12.5px">읽는 순서 팁: 07강(원자) → 10강(반도체)이 이어짐. 질문지 쪽은 <b>정리 쪽을 가리고</b> 풀기.</p>
+<div class="foot">12/5 묶음 · p.1 요약</div></div>
+
+<!-- PAGE B : 꺼내기 + 숫자 -->
+<div class="page">
+<h1 style="font-size:20px">아침 꺼내기 3문제 + 옴의 법칙 숫자 연습</h1>
+<div class="sub">노트 안 보고 답한 것 → 어디가 틀렸고 어떻게 말해야 하는지</div>
+
+<h2>꺼내기 ① 전류 vs 전압</h2>
+<table class="easy"><tr><th></th><th>네 답</th><th>고친 답</th></tr>
+<tr><td>전류</td><td>전하가 흐르는 걸 1초당 관측 (△)</td><td>1초 동안 지나가는 전하의 양 (A)</td></tr>
+<tr><td>전압</td><td class="red">두 점 사이 전하의 차이 ✗</td><td>두 점 사이에서 1 C당 <b>에너지</b> 차이 (V)</td></tr></table>
+
+<h2>꺼내기 ② 아무것도 연결 안 한 건전지 — <span class="red">정반대로 답함</span></h2>
+<div class="row"><div style="flex:0 0 250px">
+<svg width="250" height="120" viewBox="0 0 250 120">
+ <rect x="20" y="40" width="90" height="40" rx="5" fill="#fff7e8" stroke="#e08a00" stroke-width="2"/>
+ <text x="30" y="65" font-size="13">+ 건전지 −</text>
+ <line x1="110" y1="50" x2="150" y2="50" stroke="#555" stroke-width="2"/><line x1="110" y1="70" x2="150" y2="70" stroke="#555" stroke-width="2"/>
+ <text x="155" y="55" font-size="12" fill="#d33">끊김 ✂</text><text x="155" y="75" font-size="12" fill="#d33">끊김 ✂</text>
+ <text x="20" y="105" font-size="12">전압 1.5 V 있음 · 전류 0</text>
+</svg></div><div>
+<p>네 답: "전압 0, 전류는 존재" ✗</p>
+<p>맞는 답: <b>전압은 1.5 V 있다</b> (안에서 화학 작용이 +와 −를 갈라놓았으니까). <b>전류는 0</b> (돌아올 길=닫힌 회로가 없으니까).</p>
+<p>물로: 탱크 높이 차는 있는데 관이 막혀서 물이 안 흐름.</p>
+</div></div>
+<div class="box">전구를 연결하면 → 길이 생김 → 전압이 전하를 밀어 <b>전류가 흐름</b>. "전압이 생긴다" ✗, 전압은 원래 있었다.</div>
+
+<h2>꺼내기 ③ 전력 vs 에너지</h2>
+<p>네 답: 전력 = "그 순간 전하의 양" ✗ → <b>그 순간 1초에 쓰는 에너지</b> (p = v × i). 에너지 = 전력 그래프 밑 넓이 ✅ (이건 맞음)</p>
+
+<h2>옴의 법칙 숫자 연습: 전류 = 전압 ÷ 저항</h2>
+<table><tr><th>문제</th><th>네 첫 답</th><th>왜 틀렸나</th><th>정답</th></tr>
+<tr><td>6 V, 2 Ω</td><td>4 A, 18 A</td><td>빼기(6−2), 엉뚱한 계산</td><td><b>3 A</b></td></tr>
+<tr><td>12 V, 4 Ω</td><td>48 A</td><td>곱함(12×4)</td><td><b>3 A</b></td></tr>
+<tr><td>12 V, 8 Ω</td><td>1.5 A ✅</td><td>저항 2배 → 전류 반 "줄었네" 스스로 확인</td><td><b>1.5 A</b></td></tr></table>
+<div class="warn"><b>헷갈린 이유:</b> 중학교 "저항이 커지면 전류가 줄어든다"는 기억은 <b>맞음</b>. 근데 줄어드는 방식이 빼기가 아니라 <b>나누기</b>. 저항 2배 → 전류 절반. <br><b>감각 체크:</b> 전압보다 전류 숫자가 훨씬 크게 나오면(48 A) 의심하기.</div>
+<p style="font-size:13px"><b>01강 기본량</b>: 전류(A)는 길이(m)·질량(kg)·시간(s)처럼 <b>기본량</b>(7개 중 하나). 외우기 강요 X — 회로에 단위 나올 때마다 짚기.</p>
+<p style="font-size:13px"><b>내일 아침 다시 묻는 것</b>: ① 연결 안 한 건전지의 전압·전류 ② 5 Ω에 2 A 흐르면 전압은? (답 숨김)</p>
+<div class="foot">12/5 묶음 · p.2 꺼내기</div></div>
+</body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<div class="page">
+<h1>역률 cosθ 쉽게: "보낸 전기 중 실제로 일한 비율"</h1>
+<div class="sub">훈쌤 역률 영상 2장면 해설 · ⚠ 면접 범위 밖(전기기사용) → 이해만 하고 외우진 마</div>
+<h2>1) 비유: 맥주잔</h2>
+<div style="display:flex;align-items:center;gap:10px"><svg width="380" height="262" viewBox="0 0 380 262"><rect x="40" y="40" width="110" height="190" rx="8" fill="none" stroke="#222" stroke-width="3"/><rect x="43" y="105" width="104" height="122" fill="#f4c542"/><rect x="43" y="43" width="104" height="62" fill="#fff" stroke="#ccc" stroke-dasharray="4 3"/><text x="95" y="80" font-size="15" fill="#888" text-anchor="middle">거품</text><text x="95" y="175" font-size="16" fill="#222" text-anchor="middle">맥주</text><text x="165" y="70" font-size="14" fill="#d22" text-anchor="start">= 무효전력 (자리만 차지)</text><text x="165" y="170" font-size="14" fill="#1a8a3a" text-anchor="start">= 유효전력 (실제로 마심)</text><text x="165" y="250" font-size="14" fill="#1f5fe0" text-anchor="start">잔 전체 = 피상전력</text></svg><div style="font-size:13.5px;line-height:1.7">
+피상전력 = 잔 전체 (맥주 + 거품)<br>유효전력 = 맥주 (진짜 마시는 것)<br>무효전력 = 거품 (잔은 채우는데 마실 게 없음)<br>
+<b>역률 = 맥주 ÷ 잔 전체</b><br>거품 없으면 역률 1 (100%)</div></div>
+<h2>2) 영상 집 그림: 전열기 vs 모터</h2>
+<table><tr><th>부하</th><th>안에 든 것</th><th>유효 P</th><th>무효 Pr</th><th>피상 Pa</th><th>역률 cosθ</th></tr>
+<tr><td>전열기</td><td>저항 R만</td><td>100</td><td>0 (거품 없음)</td><td>100</td><td>100/100 = <b>1</b></td></tr>
+<tr><td>모터</td><td>저항 R + 코일 L</td><td>80</td><td>60</td><td><b>100</b> (80+60 아님!)</td><td>80/100 = <b>0.8</b></td></tr></table>
+<div class="box" style="font-size:13px">무효전력이 뭐냐면: 모터 속 <b>코일</b>은 전기를 잠깐 담아 뒀다가(자기장으로) 다시 돌려보내. 전선을 왔다 갔다만 하고 일은 안 해. 그래도 한전은 그만큼 전선으로 보내야 해서 <b>"보낸 양"이 커짐</b>.</div>
+<h2>3) 왜 80 + 60 = 140이 아니라 100? → 직각삼각형</h2>
+<div style="display:flex;align-items:center;gap:6px"><svg width="420" height="262" viewBox="0 0 420 262"><polygon points="40,230 280,230 280,50" fill="#eef4ff" stroke="none"/><polyline points="40,230 280,230" fill="none" stroke="#1a8a3a" stroke-width="5" stroke-linejoin="round"/><polyline points="280,230 280,50" fill="none" stroke="#d22" stroke-width="5" stroke-linejoin="round"/><polyline points="40,230 280,50" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><rect x="264" y="214" width="16" height="16" fill="none" stroke="#222" stroke-width="1.5"/><text x="160" y="258" font-size="15" fill="#1a8a3a" text-anchor="middle">유효전력 P = 80 (실제 일)</text><text x="292" y="145" font-size="15" fill="#d22" text-anchor="start">무효전력</text><text x="292" y="165" font-size="15" fill="#d22" text-anchor="start">Pr = 60</text><text x="292" y="185" font-size="13" fill="#d22" text-anchor="start">(왔다 갔다)</text><text x="40" y="92" font-size="15" fill="#1f5fe0" text-anchor="start">피상전력 Pa = 100</text><text x="40" y="112" font-size="13" fill="#1f5fe0" text-anchor="start">(한전이 보내는 양)</text><path d="M 95 230 A 55 55 0 0 0 84 197" fill="none" stroke="#222" stroke-width="2"/><text x="100" y="215" font-size="16" fill="#222" text-anchor="start">θ</text></svg><div style="font-size:13.2px;line-height:1.7">
+유효(일)와 무효(왔다 갔다)는 <b>방향이 90° 다른 양</b>이라 그냥 못 더하고 <b>직각삼각형</b>으로 합쳐.<br>
+빗변 = √(80² + 60²) = √10000 = <b>100</b><br>(3 : 4 : 5 삼각형!)<br>
+<b>cosθ = 밑변 ÷ 빗변</b> = P ÷ Pa = 80 ÷ 100 = 0.8<br>→ 판서 식 P/√(P² + Pr²)가 바로 이거</div></div>
+<h2>4) 판서 마지막 R/Z = R/√(R² + X²)는?</h2>
+<p style="font-size:13.2px">같은 모양 삼각형을 <b>저항</b>으로 그린 것: 밑변 = 저항 R(일하는 방해), 높이 = 코일이 만드는 방해 X(리액턴스), 빗변 = 전체 방해 Z(임피던스). 그래서 cosθ = R/Z도 같은 값. → 임피던스·인덕터 영상 보고 나면 연결돼.</p>
+<div class="warn" style="font-size:12.8px"><b>한 줄</b>: 역률 = 실제 일한 전력 ÷ 보낸 전력. 코일(모터)이 있으면 전기가 왔다 갔다 해서(무효) 역률이 1보다 작아짐. 두 전력은 직각이라 피타고라스로 합침.</div>
+<div class="foot">pf_1220 · 1/1</div></div></body></html>

@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"WenQuanYi Zen Hei",sans-serif;color:#1b2430;background:#fff}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:22px;margin:0 0 4px;color:#123c8c}
+.sub{font-size:12px;color:#667;margin-bottom:10px}
+h2{font-size:17px;margin:14px 0 6px;padding:4px 10px;background:#eaf1ff;border-left:5px solid #2f6fe0;border-radius:3px}
+p,li{font-size:13.5px;line-height:1.55;margin:3px 0}
+.box{border:2px solid #2f6fe0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f7faff}
+.formula{font-size:20px;font-weight:bold;text-align:center;color:#123c8c;margin:4px 0}
+.warn{border:2px solid #e08a00;background:#fff7e8;border-radius:8px;padding:6px 12px;margin:8px 0}
+.fix{border:2px solid #d33;background:#fff0f0;border-radius:8px;padding:6px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #9aa8bf;padding:5px 7px;font-size:13px;text-align:center}
+th{background:#e3ebfa}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+.foot{position:absolute;bottom:7mm;right:14mm;font-size:10px;color:#99a}
+.red{color:#d33;font-weight:bold}.blue{color:#2f6fe0;font-weight:bold}
+</style></head><body>
+<style>
+.qbox{border:1.5px solid #9aa8bf;border-radius:8px;padding:8px 12px;margin:8px 0}
+.qbox .q{font-size:14.5px;font-weight:bold;color:#123c8c}
+.lines{height:78px;background:repeating-linear-gradient(#fff 0 25px,#c9d3e3 25px 26px);margin-top:4px}
+.kw{display:inline-block;border:1.5px solid #2f6fe0;border-radius:12px;padding:1px 9px;margin:2px 3px;font-size:12.5px}
+.kw:before{content:"☐ "}
+.ans{border-left:5px solid #1a8a3a;background:#f2fbf4;padding:6px 12px;margin:6px 0;border-radius:4px}
+.miss{font-size:12.5px;color:#b5520a}
+</style>
+<style>.tl td{text-align:left;font-size:12.5px;vertical-align:top}.tl td:first-child{text-align:center;font-weight:bold}
+p,li{font-size:13.5px}.qbox{margin:5px 0}</style>
+<div class="page">
+<h1>예제 4.4 테브난: 왜 12/(4+12)이고, 왜 4∥12야?</h1>
+<div class="sub">색: 빨강 = 24V 선 · 파랑 = 가운데 마디 · 회색 = 0V(바닥) · 오늘 푼 중첩 (b)·(c)랑 똑같은 모양이야</div>
+<h2>① V<sub>Th</sub>: 단자 a-b를 열어둔 채로 전압 재기</h2>
+<svg width="527" height="204" viewBox="-70 0 620 240"><polyline points="60,106 60,50" fill="none" stroke="#d22" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="130" r="24" fill="white" stroke="#222" stroke-width="3"/><text x="60" y="126" font-size="16" fill="#222" text-anchor="middle">+</text><text x="60" y="146" font-size="16" fill="#222" text-anchor="middle">−</text><text x="26" y="136" font-size="17" fill="#222" text-anchor="end">24V</text><polyline points="60,154 60,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><polyline points="60,50 110,50" fill="none" stroke="#d22" stroke-width="5" stroke-linejoin="round"/><polyline points="110,50 116.667,40 130,60 143.333,40 156.667,60 170,40 183.333,60 190,50" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><text x="150" y="32" font-size="15" fill="#b040b0" text-anchor="middle">4Ω</text><polyline points="190,50 310,50" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="250,50 250,85" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="250,85 260,92.5 240,107.5 260,122.5 240,137.5 260,152.5 240,167.5 250,175" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="250,175 250,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><text x="266" y="135" font-size="15" fill="#b040b0" text-anchor="start">12Ω</text><circle cx="250" cy="50" r="6" fill="#1f5fe0"/><polyline points="310,50 316.667,40 330,60 343.333,40 356.667,60 370,40 383.333,60 390,50" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><text x="350" y="32" font-size="15" fill="#b040b0" text-anchor="middle">1Ω</text><polyline points="390,50 433,50" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><circle cx="440" cy="50" r="7" fill="white" stroke="#222" stroke-width="3"/><text x="455" y="55" font-size="16" fill="#222" text-anchor="start">a</text><polyline points="60,210 433,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><circle cx="440" cy="210" r="7" fill="white" stroke="#222" stroke-width="3"/><text x="455" y="215" font-size="16" fill="#222" text-anchor="start">b</text><text x="350" y="80" font-size="14" fill="#1a8a3a" text-anchor="middle">전류 0 → 전압 0</text><text x="150" y="80" font-size="14" fill="#d22" text-anchor="middle">4Ω엔 6V</text><line x1="310" y1="95" x2="310" y2="165" stroke="#1f5fe0" stroke-width="3"/><polygon points="310,165 316,153 304,153" fill="#1f5fe0"/><text x="318" y="135" font-size="16" fill="#1f5fe0" text-anchor="start">18V</text></svg>
+<table class="tl">
+<tr><td style="width:8%">1</td><td>a-b가 <b>열려 있음</b> → 1Ω 쪽으로 갈 길이 끊김 → 1Ω엔 <b>전류 0</b> → V = I × R = 0 × 1 = <b>0V</b>. 그래서 1Ω 양 끝이 <b style="color:#1f5fe0">같은 파랑</b></td></tr>
+<tr><td>2</td><td>a도 파랑, 12Ω 위도 파랑 → <b>V<sub>Th</sub> = 12Ω 양 끝 전압</b></td></tr>
+<tr><td>3</td><td>남은 길: 24V → 4Ω → 12Ω → 바닥. 한 길뿐 → <b>직렬</b> → 전압은 저항비 <b>그대로</b> 4 : 12 = 1 : 3으로 나눔</td></tr>
+<tr><td>4</td><td>12Ω 몫 = <b>내 몫 ÷ 합 × 전원</b> = 12/(4+12) × 24 = 3/4 × 24 = <b>18V</b> ← 동그라미 친 12가 "내 몫"</td></tr>
+<tr><td>검산</td><td>4Ω 몫 = 4/16 × 24 = 6V · 6 + 18 = 24 ✓</td></tr></table>
+<div class="box" style="font-size:13.5px">오늘 푼 중첩 (b)랑 같은 식이야: 3/(6+3) × 12 = 4V. <b>직렬 = 저항비 그대로 = 내 몫/합 × 전원</b></div>
+<div class="foot">ex_4_4 · 1/2</div></div>
+
+<div class="page">
+<h2 style="margin-top:0">② R<sub>Th</sub>: 24V를 끄고(전선) a-b에서 들여다보기</h2>
+<svg width="527" height="204" viewBox="-70 0 620 240"><polyline points="60,50 60,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><text x="48" y="135" font-size="13" fill="#888" text-anchor="end">단락(전선)</text><polyline points="60,50 110,50" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><polyline points="110,50 116.667,40 130,60 143.333,40 156.667,60 170,40 183.333,60 190,50" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><text x="150" y="32" font-size="15" fill="#b040b0" text-anchor="middle">4Ω</text><polyline points="190,50 310,50" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="250,50 250,85" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><polyline points="250,85 260,92.5 240,107.5 260,122.5 240,137.5 260,152.5 240,167.5 250,175" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><polyline points="250,175 250,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><text x="266" y="135" font-size="15" fill="#b040b0" text-anchor="start">12Ω</text><circle cx="250" cy="50" r="6" fill="#1f5fe0"/><polyline points="310,50 316.667,40 330,60 343.333,40 356.667,60 370,40 383.333,60 390,50" fill="none" stroke="#b040b0" stroke-width="3" stroke-linejoin="round"/><text x="350" y="32" font-size="15" fill="#b040b0" text-anchor="middle">1Ω</text><polyline points="390,50 433,50" fill="none" stroke="#1f5fe0" stroke-width="5" stroke-linejoin="round"/><circle cx="440" cy="50" r="7" fill="white" stroke="#222" stroke-width="3"/><text x="455" y="55" font-size="16" fill="#222" text-anchor="start">a</text><polyline points="60,210 433,210" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><circle cx="440" cy="210" r="7" fill="white" stroke="#222" stroke-width="3"/><text x="455" y="215" font-size="16" fill="#222" text-anchor="start">b</text><line x1="530" y1="130" x2="470" y2="130" stroke="#1a8a3a" stroke-width="3"/><polygon points="470,130 482,136 482,124" fill="#1a8a3a"/><text x="0" y="0" font-size="16" fill="#1a8a3a" text-anchor="start"></text><text x="475" y="160" font-size="13" fill="#1a8a3a" text-anchor="start">a-b에서 봄</text></svg>
+<table class="tl">
+<tr><td style="width:8%">1</td><td>전압원 끄기 = 전압 0 = <b>전선</b>. 그러면 4Ω 왼쪽 끝이 바닥이랑 이어져서 <b>회색</b></td></tr>
+<tr><td>2</td><td>4Ω 양 끝 = 회색 ↔ 파랑, 12Ω 양 끝 = 파랑 ↔ 회색. <b>양 끝이 같은 두 선</b> → <b>병렬</b> ← 동그라미 친 (4∥12)</td></tr>
+<tr><td>3</td><td>접기: 4∥12 = 48 ÷ 16 = <b>3Ω</b> (4보다 작나? 3 &lt; 4 ✓)</td></tr>
+<tr><td>4</td><td>a에서 들어가면 1Ω을 먼저 지나고 그다음 3Ω 묶음 → 한 줄로 이어짐 → <b>직렬</b> → 3 + 1 = <b>4Ω</b></td></tr></table>
+<div class="box" style="font-size:13.5px">이것도 오늘 중첩 (c)랑 같아: 전압원 끄면 전선 → 6Ω, 3Ω이 병렬 → 2Ω. <b>전압원 끄기 = 전선 → 양 끝 색 보고 병렬 찾기</b></div>
+<h2>③ 결과: 테브난 등가회로</h2>
+<table><tr><th>V<sub>Th</sub></th><th>R<sub>Th</sub></th><th>부하 R<sub>L</sub> 연결</th></tr>
+<tr><td><b>18V</b> (열고 잼, 직렬 나누기)</td><td><b>4Ω</b> (끄고 봄, 병렬 접기 + 1Ω)</td><td>i<sub>L</sub> = 18 ÷ (4 + R<sub>L</sub>) → 2Ω이면 3A</td></tr></table>
+<h2>바로 확인: 책 연습 4.2</h2>
+<p>10V, 직렬 2Ω, 병렬 2Ω, 단자 a-b. 위 ①②와 같은 순서로 V<sub>Th</sub>, R<sub>Th</sub> 구해서 채팅으로 보내. (답은 책 부록 C)</p>
+<div class="foot">ex_4_4 · 2/2</div></div></body></html>
