@@ -65,3 +65,4 @@ https://www.youtube.com/playlist?list=PLdfBIEMs2V24Wbs_oeBx-R0La_vuunBXT · 동�
 - 분산 naJQNDMbViY 분산·표준편차 구하는 방법, 정승제(EBSi), 12:15, 3년 전, 19만 회
 - 선택: 순열·조합 Pz6qaAAFkIY 수능 끝나도 안 까먹는 순열 조합 개념, N린이 수리능력, 4:08, 5년 전, 15만 회
 - 대학 확통은 안 봄: 기출이 고등학교 확통 공식이고 면접 전에 범위를 넓히지 않기
+- 동하가 보낸 재생목록 「정승제 확률과통계」(PLruCWxb_kJXBqpJ7xgqvCTWyC42AIOTs9, 19개, 합계 약 4시간 30분, 제목·길이만 확인): 볼 것 = 11번 분산 naJQNDMbViY(오늘 추천한 것과 같은 영상). 여유 있으면 1/4에 16번 정규분포 2U-WgTYR0BI(11:28). 나머지(이항정리·조건부확률·독립시행·이항분포·확률밀도함수·추정 등)는 안 봄
