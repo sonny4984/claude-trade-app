@@ -60,3 +60,8 @@ https://www.youtube.com/playlist?list=PLdfBIEMs2V24Wbs_oeBx-R0La_vuunBXT · 동�
 - 2번 9bkheQrgF20 맥스웰의 전자 방정식 수식없이 이해하기, 전기뿌수기, 9:20, 2년 전, 2.9만 회
 - 이미 본(또는 보낸) 것: MDfEXtkopJI, Tq-_iUEOzTc, Xv2CRGTFa8M
 - 이동도 강의(xgkpM07CGN0 물리전자공학, 12:10)는 지금 단계에 어려워서 안 보냄 → morning_0102 6쪽 그림으로
+
+## 1/2 확통 공식용 (제목·길이·시기·조회수만 확인, 내용 미확인)
+- 분산 naJQNDMbViY 분산·표준편차 구하는 방법, 정승제(EBSi), 12:15, 3년 전, 19만 회
+- 선택: 순열·조합 Pz6qaAAFkIY 수능 끝나도 안 까먹는 순열 조합 개념, N린이 수리능력, 4:08, 5년 전, 15만 회
+- 대학 확통은 안 봄: 기출이 고등학교 확통 공식이고 면접 전에 범위를 넓히지 않기
